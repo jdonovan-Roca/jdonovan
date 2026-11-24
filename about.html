@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1C1E21; --ink-2:#47484B; --bg:#F0F2F5; --surface:#FFFFFF; --panel:#E4E6EB;
-    --accent:#0866FF; --link:#0866FF; --link-hover:#0047BA; --line:#CED0D4; --tint:#E7F0FF;
+    --ink:#17243B; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --panel:#F0F3F9;
+    --accent:#1F3FD0; --link:#1F3FD0; --link-hover:#1F3FD0; --line:#DDE2EA; --tint:#E5EBFF;
     --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -22,7 +22,7 @@
   p{margin:0}
   a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .15s,text-decoration-thickness .15s}
   a:hover{color:var(--link-hover);text-decoration-thickness:3px}
-  a:active{color:#002E7A}
+  a:active{color:#142886}
   :focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:2px}
   .skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:10;text-decoration:none}
   .skip:focus{top:16px;color:#fff}
@@ -82,26 +82,26 @@
   .contact .cgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
   .contact h2{color:#fff;font-weight:800;font-size:clamp(2.9rem,7.4vw,5.75rem);line-height:.98;letter-spacing:-.045em;max-width:none}
   .contact h2 span{display:block;white-space:nowrap}
-  .contact h2 .l2{color:#B0B3B8}
-  .contact .cbody p{color:#C9CCD1;font-size:clamp(1.08rem,1.4vw,1.2rem);max-width:42ch}
-  .contact a{color:#fff;text-decoration-color:#8AB4FF}
+  .contact h2 .l2{color:#A9B4C7}
+  .contact .cbody p{color:#CBD3E1;font-size:clamp(1.08rem,1.4vw,1.2rem);max-width:42ch}
+  .contact a{color:#fff;text-decoration-color:#9DB2FF}
   .contact a:hover{color:#fff}
-  .contact :focus-visible{outline-color:#8AB4FF}
+  .contact :focus-visible{outline-color:#9DB2FF}
   .mailrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
   .mail{font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,1.9vw,1.4rem)}
   .copybtn{font:inherit;font-family:var(--head);font-weight:700;font-size:.95rem;line-height:1;padding:12px 18px;border-radius:999px;border:2px solid #fff;color:#fff;background:transparent;cursor:pointer;min-height:44px;transition:background-color .15s}
   .copybtn:hover{background:rgba(255,255,255,.12)}
   .copybtn:active{background:rgba(255,255,255,.2)}
-  .copied{color:#C9CCD1;margin-top:10px;min-height:1.5em;font-size:.95rem}
+  .copied{color:#CBD3E1;margin-top:10px;min-height:1.5em;font-size:.95rem}
   .meta-links{list-style:none;margin:12px 0 0;padding:0;display:flex;gap:28px}
   .meta-links a{font-weight:700}
-  .rule{height:1px;background:#3A3B3F;margin:clamp(56px,7vw,88px) 0 24px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#C9CCD1;font-size:.95rem}
+  .rule{height:1px;background:#2C3A55;margin:clamp(56px,7vw,88px) 0 24px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#CBD3E1;font-size:.95rem}
   @media (max-width:760px){.contact .cgrid{grid-template-columns:1fr;align-items:start}}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,6vw,80px);align-items:center}
   .photo{width:100%;height:auto;aspect-ratio:4/5;border-radius:20px;object-fit:cover;display:block}
   .photo-placeholder{background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-  .photo-placeholder span{font-family:var(--head);font-weight:800;font-size:4.5rem;letter-spacing:-.04em;color:#B0B3B8}
+  .photo-placeholder span{font-family:var(--head);font-weight:800;font-size:4.5rem;letter-spacing:-.04em;color:#A9B4C7}
   @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.photo{max-width:160px;order:-1}.photo-placeholder span{font-size:3rem}}
   /* interactions */
   nav.top a:hover{color:var(--link-hover)}
@@ -115,25 +115,50 @@
     .work li:hover h3{text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:4px}
     .work li:hover a{color:var(--link-hover);text-decoration-thickness:3px}
   }
-  .work li:active{background:#DADDE3}
+  .work li:active{background:#E5EBFF}
   .work a:focus-visible{outline:none}
   .work li:has(a:focus-visible){outline:3px solid var(--link);outline-offset:-3px}
 
   /* ---- Palette update: AAA ---- */
-  .btn-primary,a.btn-primary{background:#0047BA!important;border-color:#0047BA!important;color:#fff!important}
-  .btn-primary:hover,a.btn-primary:hover{background:#003A99!important;border-color:#003A99!important}
-  .btn-primary:active,a.btn-primary:active{background:#002E7A!important;border-color:#002E7A!important}
-  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#0866FF 35%,transparent)!important}
-  .toc a[aria-current="true"]{border-left-color:#0866FF!important}
-  .quote,.pull{border-left-color:#0866FF!important}
+  .btn-primary,a.btn-primary{background:#1F3FD0!important;border-color:#1F3FD0!important;color:#fff!important}
+  .btn-primary:hover,a.btn-primary:hover{background:#1A35B0!important;border-color:#1A35B0!important}
+  .btn-primary:active,a.btn-primary:active{background:#142886!important;border-color:#142886!important}
+  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#1F3FD0 35%,transparent)!important}
+  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
+  .quote,.pull{border-left-color:#1F3FD0!important}
   .tag.inprog,.tag:not(.plain){}
 
   /* ---- One accent only: blue ---- */
   .metrics li::before,.impact li::before,.results li::before,
-  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#0866FF!important}
-  .toc a[aria-current="true"]{border-left-color:#0866FF!important}
-  .quote,.pull{border-left-color:#0866FF!important}
-  .other .tag,.tag{background:#E7F0FF!important;color:#0047BA!important}
+  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#1F3FD0!important}
+  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
+  .quote,.pull{border-left-color:#1F3FD0!important}
+  .other .tag,.tag{background:#E5EBFF!important;color:#1F3FD0!important}
+  /* Secondary text on secondary surfaces: darker shade for AAA */
+  .panel,.panel *,.now,.now *,.toc a:hover{--ink-2:#3F4B5E}
+
+  /* What I do: icon instead of top rule */
+  .skills li{border-top:0!important;padding-top:0!important}
+  .sk-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#E5EBFF;color:#1F3FD0;margin-bottom:14px}
+  .sk-ic svg{width:22px;height:22px}
+  .skills{row-gap:40px!important}
+  .now .label{margin:0 0 8px}
+  .now h3{font-size:clamp(1.3rem,2.2vw,1.6rem);letter-spacing:-.02em;line-height:1.2;max-width:30ch}
+  .now h3 + p{margin-top:14px}
+  .now p + p{margin-top:12px}
+
+  /* Cool palette: brand blue for large/non-text marks; framed panels get a hairline so they read on white */
+  .ps-v{color:#2448E8!important}
+  .ps-key dt::before{background:#2448E8!important}
+  .sk-ic{color:#2448E8!important}
+  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DDE2EA}
+  :focus-visible{outline-color:#2448E8}
+  .tag{color:#1C39BD!important}
+
+  /* Sections separated by alternating background bands instead of divider lines */
+  section.block{border-top:0!important;background:#FFFFFF;padding:clamp(72px,10vw,128px) 0}
+  section.block + section.block{padding-top:0}
+  .now{background:#F0F3F9;border:1px solid #DDE2EA}
 </style>
 </head>
 <body>
@@ -143,20 +168,13 @@
   <div class="container">
     <nav class="top" aria-label="Main">
       <a class="name" href="index.html">Juliana Donovan Agudelo</a>
-      <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul>
     </nav>
     <div class="hero-inner" id="main">
       <div class="hero-grid">
       <div>
       <h1>Hi, I'm Juliana.</h1>
-      <p class="lede">I'm a Senior UX/UI Designer based in Boston, originally from Medellín, Colombia. For the past 5 years, I've designed digital services for the City of Boston: everyday tools that residents and employees rely on, like finding city information, scheduling a pickup, or updating the name they go by at work.</p>
-      <ul class="facts" aria-label="Quick facts">
-        <li>Senior UX/UI Designer</li>
-        <li>City of Boston</li>
-        <li>Based in Boston</li>
-        <li>From Medellín, Colombia</li>
-        <li>Open to full-time roles</li>
-      </ul>
+      <p class="lede">I'm a Senior UX/UI Designer based in Boston, originally from Medellín, Colombia. I have 4 years of experience designing digital products and services. Since 2024, I've worked with the City of Boston, helping improve how people access information, navigate services, and get things done online.</p>
       </div>
       <!-- PHOTO: replace this div with
            <img class="photo" src="images/juliana.jpg" width="800" height="1000" alt="Portrait of Juliana Donovan Agudelo">
@@ -172,12 +190,12 @@
     <div class="container split">
       <div>
         <p class="label">My approach</p>
-        <h2 id="approach-h">Simple on the screen, honest underneath.</h2>
+        <h2 id="approach-h">Looking beyond the interface.</h2>
       </div>
       <div class="text">
-        <p>Most of my work starts with something that looks simple on the screen but isn't underneath. A name change touches systems across departments. An AI answer is only as trustworthy as the content behind it. A pickup date depends on rules tied to every address.</p>
-        <p>I like to look beyond the interface, mapping the people, systems, and policies involved, so the experience can feel simple <strong>without pretending the complexity isn't there</strong>.</p>
-        <p>Accessibility and inclusion shape my decisions from the start, not at the end. Designing for a city as diverse as Boston, in multiple languages, across devices, and for people with very different levels of comfort with technology, has taught me that good design removes barriers and helps people feel confident and in control.</p>
+        <p>I believe good design starts with understanding the bigger picture. Before thinking about screens or features, I want to understand the problem, the people involved, and what's happening behind the scenes. Often, the challenge isn't just the interface but everything that connects to it.</p>
+        <p>I enjoy figuring out how all these pieces fit together. By understanding the people, processes, and systems involved, I can find ways to make services easier to navigate and use.</p>
+        <p>Accessibility and inclusion are part of that process from the beginning. Working on services for Boston residents has taught me that people use technology in different ways, speak different languages, and have different levels of comfort online. Good design should remove barriers, make things easier to understand, and help people feel confident using a service.</p>
       </div>
     </div>
   </section>
@@ -185,12 +203,12 @@
   <section class="block" aria-labelledby="how-h">
     <div class="container">
       <p class="label">How I work</p>
-      <h2 id="how-h">Four habits that show up in every project.</h2>
+      <h2 id="how-h">Four things that guide my work.</h2>
       <ul class="grid2">
-        <li><h3>Map the system before designing the screen</h3><p>Workflow maps and service blueprints show where an experience really breaks, and give product, engineering, and operations a shared picture.</p></li>
-        <li><h3>Design for different realities</h3><p>When systems behave differently for different people, I design paths that are honest about it instead of forcing one flow on everyone.</p></li>
-        <li><h3>Bring partners in early in the flow</h3><p>HR, IT, content, and operational teams know where the hard problems are. Involving them early leads to designs that can actually ship.</p></li>
-        <li><h3>Test with real people, then fix what they find</h3><p>Usability testing turns assumptions into evidence, and every finding gets an answer before launch.</p></li>
+        <li><h3>Understand the problem first</h3><p>Before jumping into solutions, I take time to understand the problem and how things work today. Mapping workflows and talking with the people involved helps me see what's working, where things break down, and what needs to change.</p></li>
+        <li><h3>Keep different needs in mind</h3><p>People have different needs, circumstances, and ways of using technology. I try to understand those differences and consider them throughout the design process, rather than assuming one solution works for everyone.</p></li>
+        <li><h3>Make it a team effort</h3><p>Good solutions come from different perspectives. I work closely with product, engineering, content, and operational teams to share ideas, understand challenges, and make sure what we design works in practice.</p></li>
+        <li><h3>Test, learn, and make it better</h3><p>I use prototypes and usability testing to see how people interact with a design. Their feedback helps me understand what's working, what isn't, and what I can improve before launch.</p></li>
       </ul>
     </div>
   </section>
@@ -198,14 +216,14 @@
   <section class="block" aria-labelledby="do-h">
     <div class="container">
       <p class="label">What I do</p>
-      <h2 id="do-h">End-to-end design, from research to handoff.</h2>
+      <h2 id="do-h">From early ideas to finished experiences.</h2>
       <ul class="skills">
-        <li><h3>Research and discovery</h3><p>Rapid qualitative research, stakeholder interviews, and problem framing.</p></li>
-        <li><h3>Service design</h3><p>Workflow mapping, service blueprints, and designing across policies and systems.</p></li>
-        <li><h3>Interaction and UI design</h3><p>User flows, information architecture, wireframes, and high-fidelity UI.</p></li>
-        <li><h3>Prototyping and testing</h3><p>Interactive prototypes, usability testing, and iteration based on findings.</p></li>
-        <li><h3>Accessibility</h3><p>WCAG 2.1 AA, keyboard and screen reader support, and multilingual content.</p></li>
-        <li><h3>Design systems</h3><p>Leading a shared design system for the City of Boston's digital products.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><h3>Research and discovery</h3><p>Talking with users and stakeholders, understanding problems, and finding opportunities to improve.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.2 8.2l4.6 7.6M17.8 8.2l-4.6 7.6"/></svg></span><h3>Service design</h3><p>Mapping workflows and understanding how people, processes, and systems connect.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><h3>Interaction and UI design</h3><p>Creating user flows, organizing information, and designing clear, easy-to-use interfaces.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 18.5 12 5 20.5z"/></svg></span><h3>Prototyping and testing</h3><p>Building interactive prototypes, testing ideas, and improving designs based on feedback.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg></span><h3>Accessibility and inclusion</h3><p>Designing with accessibility in mind, including WCAG 2.1 AA, keyboard navigation, and multilingual content.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><h3>Design systems</h3><p>Helping shape a shared design system that makes digital services more consistent and easier to build and maintain.</p></li>
       </ul>
     </div>
   </section>
@@ -221,10 +239,15 @@
         <li><h3>Boston Family Pass</h3><p>Self-service signup for free family access to the City's cultural institutions.</p><a href="https://www.boston.gov/family-days-signup" aria-label="Boston Family Pass live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><h3>Citywide Project Tracker</h3><p>One place to explore and follow City-led projects across Boston.</p><a href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="Citywide Project Tracker live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><h3>Boston Property Lookup</h3><p>Property data that's easier to search and understand.</p><a href="https://properties.boston.gov/" aria-label="Boston Property Lookup live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Property Tax Relief Calculator</h3><p>Helping homeowners see how proposed property tax relief would affect their bill, from just an address.</p><a href="https://www.boston.gov/departments/assessing/mayor-wus-2026-property-tax-relief-calculator" aria-label="Property Tax Relief Calculator live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Death Certificate Ordering</h3><p>Searching Boston death records and ordering certified copies online.</p><a href="https://registry.boston.gov/death" aria-label="Death Certificate Ordering live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Recycling Cart Requests</h3><p>Requesting a new, replacement, or pickup of a recycling cart online.</p><a href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts" aria-label="Recycling Cart Requests live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
       <div class="now">
-        <h3>What I'm working on now</h3>
-        <p>I'm leading the design of a shared design system for the City of Boston, bringing consistency and accessibility to its digital products. I'm also open to full-time product design roles where clarity and trust really matter.</p>
+        <p class="label">What I'm working on now</p>
+        <h3>Improving the way people interact with city services.</h3>
+        <p>I'm currently helping shape a shared design system for the City of Boston, making it easier to create consistent and accessible digital experiences.</p>
+        <p>Alongside that, I'm working on bringing older city services and applications up to date. From redesigning the Dog License application to improving the OPAT complaint form, the goal is to make these services easier to use, more accessible, and better for both residents and the teams who support them.</p>
       </div>
     </div>
   </section>
@@ -242,7 +265,7 @@
       </div>
     </div>
     <div class="rule" aria-hidden="true"></div>
-    <div class="foot"><p>© 2026 Juliana Donovan Agudelo</p><p>Designed and built with accessibility in mind. Meets WCAG 2.1 AA, with AAA color contrast.</p></div>
+    <div class="foot"><p>© 2026 Juliana Donovan Agudelo</p></div>
   </div>
 </section>
 

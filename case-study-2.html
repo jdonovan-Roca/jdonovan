@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Specialty Pickup Scheduling — Juliana Donovan Agudelo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:            #f5f1eb;
+      --ink:              #1a1a1a;
+      --navy:             #0f2444;
+      --terracotta:       #c0614a;
+      --terracotta-text:  #7a3526;
+      --terracotta-dark:  #8a3e2c;
+      --muted:            #4a4540;
+      --rule:             #d8d2c8;
+      --card-bg:          #ffffff;
+      --light-bg:         #f0ece4;
+      --radius:           12px;
+      --serif: 'Outfit', sans-serif;
+      --sans:  'DM Sans', sans-serif;
+      --max: 780px;
+      --max-wide: 1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: 0.4;
+    }
+
+    /* ─── SKIP LINK ─── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--terracotta); color: #fff;
+      padding: 0.6rem 1.2rem; font-size: 0.85rem; font-weight: 500;
+      z-index: 9999; border-radius: 0 0 4px 4px; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem clamp(1.5rem, 5vw, 4rem);
+      background: rgba(245, 241, 235, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 1.1rem;
+      font-weight: 600; letter-spacing: 0.02em; color: var(--navy);
+    }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--terracotta); }
+    .nav-back svg { transition: transform 0.2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    /* ─── HERO ─── */
+    .cs-hero {
+      padding-top: 7rem; padding-bottom: 5rem;
+      padding-left: clamp(1.5rem, 5vw, 4rem);
+      padding-right: clamp(1.5rem, 5vw, 4rem);
+      background: var(--navy); color: #fff;
+    }
+    .cs-hero-inner { max-width: var(--max-wide); margin: 0 auto; }
+    .cs-tag {
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #f4a98f;
+      margin-bottom: 1.2rem; font-weight: 500;
+    }
+    .cs-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 800; letter-spacing: -0.01em;
+      line-height: 1.08; color: #fff; margin-bottom: 1.5rem;
+    }
+    .cs-hero-title em { font-style: normal; color: var(--terracotta); }
+    .cs-hero-summary {
+      font-size: 1.05rem; color: #b8bec8;
+      max-width: 58ch; line-height: 1.75; margin-bottom: 3rem;
+    }
+    .cs-hero-meta {
+      display: flex; flex-wrap: wrap; gap: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .cs-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .cs-meta-label {
+      font-size: 0.7rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #8d97a8;
+    }
+    .cs-meta-value { font-size: 0.92rem; color: #b8bec8; font-weight: 400; }
+
+    /* ─── OUTCOME BAR ─── */
+    .outcome-bar {
+      background: var(--terracotta-dark);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+    }
+    .outcome-bar-inner {
+      max-width: var(--max-wide); margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 0;
+    }
+    .outcome-stat {
+      flex: 1; min-width: 160px;
+      padding: 1rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .outcome-stat:last-child { border-right: none; }
+    .outcome-num {
+      font-family: var(--serif); font-size: 3rem;
+      font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1; color: #fff;
+    }
+    .outcome-label {
+      font-size: 0.78rem; color: #f4c4b4;
+      margin-top: 0.3rem; letter-spacing: 0.04em;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem, 5vw, 2rem);
+    }
+
+    /* ─── SECTIONS ─── */
+    .cs-section { margin-bottom: 5rem; }
+    .cs-section-label {
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--terracotta-text);
+      margin-bottom: 0.75rem; font-weight: 500;
+    }
+    .cs-section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.01em;
+      color: var(--navy); line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .cs-rule {
+      width: 2.5rem; height: 2px;
+      background: var(--terracotta); margin-bottom: 2rem;
+    }
+    .cs-body { color: var(--muted); line-height: 1.85; font-size: 0.97rem; }
+    .cs-body p + p { margin-top: 1.2rem; }
+    .cs-body strong { color: var(--ink); font-weight: 500; }
+
+    /* ─── STAKEHOLDER GRID ─── */
+    .stakeholder-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--rule);
+      margin-top: 2rem; border-radius: var(--radius); overflow: hidden;
+    }
+    .stakeholder-card {
+      background: var(--card-bg); padding: 1.8rem;
+    }
+    .stakeholder-icon {
+      font-size: 1.4rem; margin-bottom: 0.75rem; display: block;
+    }
+    .stakeholder-title {
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--navy);
+      font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .stakeholder-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── PULL QUOTE ─── */
+    .pull-quote {
+      border-left: 3px solid var(--terracotta);
+      padding: 1.5rem 2rem; margin: 3rem 0;
+      background: var(--card-bg);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .pull-quote p {
+      font-family: var(--serif); font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      font-weight: 600; letter-spacing: -0.01em;
+      color: var(--navy); line-height: 1.5;
+    }
+    .pull-quote cite {
+      display: block; margin-top: 0.75rem;
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.06em; font-style: normal;
+    }
+
+    /* ─── METHOD CARDS ─── */
+    .method-list {
+      display: flex; flex-direction: column;
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .method-item {
+      display: grid; grid-template-columns: 2.5rem 1fr;
+      gap: 1rem; align-items: start;
+    }
+    .method-num {
+      font-family: var(--serif); font-size: 1.8rem;
+      font-weight: 700; color: var(--rule); line-height: 1;
+      padding-top: 0.1rem;
+    }
+    .method-title {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--navy); margin-bottom: 0.3rem;
+    }
+    .method-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── CONSTRAINT TAGS ─── */
+    .constraint-list {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .constraint-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--navy); background: var(--card-bg);
+      border: 1px solid var(--rule); border-radius: 999px;
+      padding: 0.35rem 1rem;
+    }
+    .constraint-tag::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    /* ─── ITERATION LIST ─── */
+    .iteration-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .iteration-card {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius); padding: 1.8rem;
+    }
+    .iteration-label {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta-text);
+      margin-bottom: 0.5rem; font-weight: 500;
+    }
+    .iteration-title {
+      font-size: 0.92rem; font-weight: 500;
+      color: var(--navy); margin-bottom: 0.5rem;
+    }
+    .iteration-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── IMAGE BLOCK ─── */
+    .cs-image-block {
+      margin: 3rem 0; background: #0f1e38;
+      padding: 2rem; border-radius: var(--radius);
+    }
+    .cs-image-block img {
+      width: 100%; border-radius: 2px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .cs-image-caption {
+      font-size: 0.78rem; color: rgba(255,255,255,0.4);
+      margin-top: 1rem; text-align: center; letter-spacing: 0.06em;
+    }
+    /* Placeholder for missing images */
+    .cs-image-placeholder {
+      width: 100%; min-height: 280px;
+      background: rgba(255,255,255,0.04);
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.5rem;
+    }
+    .cs-image-placeholder span {
+      font-size: 0.78rem; color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ─── REFLECTION ─── */
+    .reflection-box {
+      background: var(--navy); color: #fff;
+      padding: 3rem; margin-top: 2rem;
+      border-radius: var(--radius);
+    }
+    .reflection-box p {
+      font-family: var(--serif); font-size: clamp(1rem, 1.6vw, 1.3rem);
+      font-weight: 600; letter-spacing: -0.01em;
+      line-height: 1.65; color: rgba(255,255,255,0.9);
+    }
+    .reflection-box p + p { margin-top: 1rem; }
+
+    /* ─── NEXT PROJECT ─── */
+    .next-project {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center;
+      justify-content: space-between; background: var(--cream);
+    }
+    .next-project a {
+      display: flex; align-items: center;
+      justify-content: space-between; width: 100%;
+    }
+    .next-label {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .next-title {
+      font-family: var(--serif); font-size: 1.3rem;
+      font-weight: 700; color: var(--navy);
+    }
+    .next-arrow {
+      font-size: 1.5rem; color: var(--terracotta);
+      transition: transform 0.2s;
+    }
+    .next-project:hover .next-arrow { transform: translateX(5px); }
+
+    /* ─── REVEAL ─── */
+    .js-ready .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .js-ready .reveal.visible { opacity: 1; transform: none; }
+    .js-ready .reveal-delay-1 { transition-delay: 0.1s; }
+    .js-ready .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .stakeholder-grid { grid-template-columns: 1fr; }
+      .iteration-grid { grid-template-columns: 1fr; }
+      .outcome-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+      .outcome-stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ── NAV ── -->
+  <nav aria-label="Site navigation">
+    <a href="index.html" class="nav-logo">Juliana Donovan Agudelo</a>
+    <a href="index.html#work" class="nav-back" aria-label="Back to all work">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      All work
+    </a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="cs-hero" role="banner">
+    <div class="cs-hero-inner">
+      <p class="cs-tag reveal">City of Boston · Service Design · 2024</p>
+      <h1 class="cs-hero-title reveal reveal-delay-1">
+        Specialty Pickup<br/>
+        <em>Scheduling</em><br/>
+        Redesign
+      </h1>
+      <p class="cs-hero-summary reveal reveal-delay-2">
+        Modernizing the City of Boston's legacy sanitation scheduling system — giving residents the ability to book, reschedule, and cancel specialty pickups while reducing missed appointments, contractor inefficiencies, and operational overhead.
+      </p>
+      <div class="cs-hero-meta reveal reveal-delay-2">
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">My role</span>
+          <span class="cs-meta-value">Lead UX Designer</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Team</span>
+          <span class="cs-meta-value">Design, Engineering, Policy, Operations</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Platform</span>
+          <span class="cs-meta-value">Web (Boston.gov embedded)</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-meta-label">Type</span>
+          <span class="cs-meta-value">Multi-phase redesign</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── OUTCOME BAR ── -->
+  <div class="outcome-bar" role="region" aria-label="Project outcomes">
+    <div class="outcome-bar-inner">
+      <div class="outcome-stat">
+        <div class="outcome-num">3</div>
+        <div class="outcome-label">User groups served — residents, contractors, operations</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-num">10</div>
+        <div class="outcome-label">Languages supported via multilingual interface</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-num">AA</div>
+        <div class="outcome-label">WCAG accessibility standard met</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-num">↓</div>
+        <div class="outcome-label">Missed pickups and contractor wasted trips</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <main id="main">
+
+    <!-- CONTEXT -->
+    <section class="cs-section reveal" aria-labelledby="context-heading">
+      <p class="cs-section-label">Background</p>
+      <h2 class="cs-section-title" id="context-heading">A system that wasn't working — for anyone</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>The Department of Sanitation coordinates specialty waste pickup services across the city — including mattress disposal and bulky item collection for appliances, electronics, and large household items. Residents schedule these services online based on eligibility rules tied to their home address and the department's operational schedule.</p>
+        <p>The existing system was built within a legacy 311 CRM and hadn't kept pace with resident expectations or operational needs. The result was friction at every level — for the people trying to use the service, the contractors trying to deliver it, and the city staff trying to manage it.</p>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="cs-section reveal" aria-labelledby="problem-heading">
+      <p class="cs-section-label">The problem</p>
+      <h2 class="cs-section-title" id="problem-heading">Friction on all sides</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>The legacy scheduling system created a cascade of problems that affected three distinct groups — each with different needs but equally valid frustrations.</p>
+      </div>
+
+      <div class="stakeholder-grid" role="list">
+        <div class="stakeholder-card" role="listitem">
+          <span class="stakeholder-icon" aria-hidden="true">🏠</span>
+          <div class="stakeholder-title">Residents</div>
+          <p class="stakeholder-desc">No way to reschedule or cancel. Unclear eligibility rules. Backlogs up to one month for mattress pickups. No feedback after booking — residents were left guessing.</p>
+        </div>
+        <div class="stakeholder-card" role="listitem">
+          <span class="stakeholder-icon" aria-hidden="true">🚛</span>
+          <div class="stakeholder-title">Contractors</div>
+          <p class="stakeholder-desc">Frequent wasted trips arriving to find no items available. Unpredictable pickup volume and missing item confirmations made planning impossible.</p>
+        </div>
+        <div class="stakeholder-card" role="listitem">
+          <span class="stakeholder-icon" aria-hidden="true">🏛️</span>
+          <div class="stakeholder-title">City Operations</div>
+          <p class="stakeholder-desc">Minimal back-office reporting, limited visibility into completed vs. missed pickups, and reliance on manual communication to fill the gaps.</p>
+        </div>
+      </div>
+
+      <div class="pull-quote" style="margin-top: 2.5rem;">
+        <p>Both end-users and operations lacked control, insight, and flexibility — leading to higher friction, unnecessary costs, and reduced service effectiveness.</p>
+        <cite>— Problem framing</cite>
+      </div>
+    </section>
+
+    <!-- ROLE -->
+    <section class="cs-section reveal" aria-labelledby="role-heading">
+      <p class="cs-section-label">My role</p>
+      <h2 class="cs-section-title" id="role-heading">End-to-end design ownership</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>As Lead UX Designer, I owned the full design process — from initial discovery through prototyping, testing, and handoff. This wasn't just a UI project. It required untangling complex policy rules, aligning stakeholders across departments, and translating operational constraints into a resident experience that actually made sense.</p>
+        <p>Close collaboration with engineers and policy leaders was essential throughout — every design decision had to respect the system's constraints while still pushing toward meaningful service improvements.</p>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="cs-section reveal" aria-labelledby="research-heading">
+      <p class="cs-section-label">Research & discovery</p>
+      <h2 class="cs-section-title" id="research-heading">Grounding decisions in operational reality</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>With limited time before solutioning began, I initiated a rapid discovery process grounded in a design sprint approach — the goal was to quickly surface what we knew, identify unknowns, and build shared understanding across product, engineering, and operations before a single wireframe was drawn.</p>
+      </div>
+
+      <div class="method-list">
+        <div class="method-item">
+          <div class="method-num" aria-hidden="true">01</div>
+          <div>
+            <div class="method-title">User flow mapping</div>
+            <p class="method-desc">I created initial scheduling flows to visualize the ideal end-to-end journey for mattress pickup — identifying friction points, decision logic tied to address eligibility, and dependencies before any design work began.</p>
+          </div>
+        </div>
+        <div class="method-item">
+          <div class="method-num" aria-hidden="true">02</div>
+          <div>
+            <div class="method-title">Low-fidelity sketching</div>
+            <p class="method-desc">Quick sketches evaluated layout and flow variations early. Presenting these to stakeholders before investing in high-fidelity work enabled rapid iteration and early alignment on direction.</p>
+          </div>
+        </div>
+        <div class="method-item">
+          <div class="method-num" aria-hidden="true">03</div>
+          <div>
+            <div class="method-title">Service blueprinting</div>
+            <p class="method-desc">In collaboration with a developer, I facilitated a live blueprinting session mapping customer-facing interactions, backend processes, and cross-departmental touchpoints — revealing technical constraints, contractor workflows, and gaps in communication that weren't visible from the frontend alone.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-image-block" style="margin-top: 2.5rem;">
+        <div class="cs-image-placeholder" role="img" aria-label="Service blueprint placeholder — image coming soon">
+          <span>Service blueprint</span>
+          <span style="font-size:0.65rem; opacity:0.6;">sanitation-service-blueprint.jpg — coming soon</span>
+        </div>
+        <p class="cs-image-caption">Service blueprint — mapping resident interactions, backend processes, and contractor touchpoints</p>
+      </div>
+    </section>
+
+    <!-- CONSTRAINTS -->
+    <section class="cs-section reveal" aria-labelledby="constraints-heading">
+      <p class="cs-section-label">Constraints</p>
+      <h2 class="cs-section-title" id="constraints-heading">Designing within real boundaries</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>The research phase didn't just surface user needs — it clarified the technical and policy boundaries the design had to work within. These weren't obstacles; they were requirements that shaped every decision.</p>
+      </div>
+      <div class="constraint-list" role="list">
+        <span class="constraint-tag" role="listitem">Boston.gov embed (iFrame / script tag)</span>
+        <span class="constraint-tag" role="listitem">Drupal ecosystem compatibility</span>
+        <span class="constraint-tag" role="listitem">WCAG AA accessibility</span>
+        <span class="constraint-tag" role="listitem">10 languages supported</span>
+        <span class="constraint-tag" role="listitem">Desktop & mobile responsive</span>
+        <span class="constraint-tag" role="listitem">Address-based eligibility logic</span>
+        <span class="constraint-tag" role="listitem">Legacy 311 CRM constraints</span>
+      </div>
+    </section>
+
+    <!-- DESIGN PROCESS -->
+    <section class="cs-section reveal" aria-labelledby="design-heading">
+      <p class="cs-section-label">Design process</p>
+      <h2 class="cs-section-title" id="design-heading">Testing early, iterating often</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>Once a functional prototype was developed, I facilitated iterative usability testing with residents and internal stakeholders — evaluating whether the new scheduling experience improved clarity, reduced booking errors, and held up against real-world operational constraints.</p>
+        <p>Testing covered the full journey: address lookup and eligibility logic, scheduling flows for mattress vs. bulky pickup, rescheduling and cancellation, confirmation messages, and multilingual interface behavior.</p>
+      </div>
+
+      <div class="cs-body" style="margin-top: 2rem;">
+        <p><strong>Three recurring themes emerged from testing:</strong></p>
+      </div>
+
+      <div class="iteration-grid" style="margin-top: 1.5rem;">
+        <div class="iteration-card">
+          <div class="iteration-label">Finding</div>
+          <div class="iteration-title">Clarity</div>
+          <p class="iteration-desc">Residents misunderstood pickup rules and eligibility when dates were blocked or unavailable — the system provided no explanation for why.</p>
+        </div>
+        <div class="iteration-card">
+          <div class="iteration-label">Finding</div>
+          <div class="iteration-title">Flexibility</div>
+          <p class="iteration-desc">Users expected more control over date selection and appointment changes. The rigid flow felt like it was designed for the system, not the person.</p>
+        </div>
+        <div class="iteration-card">
+          <div class="iteration-label">Finding</div>
+          <div class="iteration-title">Feedback</div>
+          <p class="iteration-desc">Confirmation messages were being overlooked, leading to missed preparation requirements — especially mattress bagging instructions.</p>
+        </div>
+        <div class="iteration-card">
+          <div class="iteration-label">Iteration</div>
+          <div class="iteration-title">What changed</div>
+          <p class="iteration-desc">Improved helper text, date-picker logic showing why dates were unavailable, simplified cancellation flows, enhanced confirmation messages, and mobile-first booking adjustments.</p>
+        </div>
+      </div>
+
+      <div class="cs-image-block" style="margin-top: 2.5rem;">
+        <div class="cs-image-placeholder" role="img" aria-label="Scheduling flow wireframes placeholder — image coming soon">
+          <span>Scheduling flow wireframes</span>
+          <span style="font-size:0.65rem; opacity:0.6;">sanitation-wireframes.jpg — coming soon</span>
+        </div>
+        <p class="cs-image-caption">Low-fidelity wireframes — scheduling flow for mattress and bulky item pickup</p>
+      </div>
+    </section>
+
+    <!-- FINAL DESIGN -->
+    <section class="cs-section reveal" aria-labelledby="final-heading">
+      <p class="cs-section-label">Final design</p>
+      <h2 class="cs-section-title" id="final-heading">A system that works for everyone</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>The redesigned scheduling system gave residents full control over their specialty pickup appointments for the first time — booking, rescheduling, and cancellation in a single, accessible interface. Address-based eligibility logic replaced the rigid CRM rules, and clearer confirmation messages reduced missed pickups by ensuring residents knew exactly how to prepare.</p>
+        <p>The design also improved the experience beyond the resident-facing interface — enhanced reporting architecture gave city operations better visibility into pickup status, and more reliable item confirmations reduced wasted contractor trips.</p>
+      </div>
+
+      <div class="cs-image-block">
+        <div class="cs-image-placeholder" role="img" aria-label="Final scheduling UI placeholder — image coming soon">
+          <span>Final UI — scheduling flow</span>
+          <span style="font-size:0.65rem; opacity:0.6;">sanitation-final-screen.png — coming soon</span>
+        </div>
+        <p class="cs-image-caption">Final design — booking flow with address eligibility, date selection, and confirmation</p>
+      </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section class="cs-section reveal" aria-labelledby="outcomes-heading">
+      <p class="cs-section-label">Outcomes & impact</p>
+      <h2 class="cs-section-title" id="outcomes-heading">What we built — and what it means</h2>
+      <div class="cs-rule"></div>
+      <div class="cs-body">
+        <p>The project delivered a redesigned scheduling flow supporting booking, rescheduling, and cancellation; improved UI patterns aligned with WCAG AA; a scalable framework for 10-language multilingual support; and enhanced architecture for future analytics and reporting.</p>
+        <p>Full deployment metrics are still being gathered, but the design targets are clear: reduced backlog for mattress appointments, fewer wasted contractor trips, increased resident self-service completion, and improved operational transparency. This project also demonstrates something I care about beyond any single metric — that accessibility, multilingual support, and operational efficiency aren't trade-offs. They're the same goal.</p>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="cs-section reveal" aria-labelledby="reflection-heading">
+      <p class="cs-section-label">Reflection</p>
+      <h2 class="cs-section-title" id="reflection-heading">What I learned</h2>
+      <div class="cs-rule"></div>
+      <div class="reflection-box">
+        <p>The most important shift in this project was moving from thinking about the resident experience in isolation to understanding it as one layer of a larger system. The real design challenge wasn't the booking form — it was the contractor dispatch logic, the CRM constraints, and the reporting gaps that made a simple form so hard to get right.</p>
+        <p>Service blueprinting early in the process was what made that visible. It turned individual pain points into a shared map — one that engineers, operations staff, and policy stakeholders could all stand around and point at. That shared understanding is what made the iterations meaningful rather than cosmetic.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── NEXT PROJECT ── -->
+  <nav class="next-project" aria-label="Next case study">
+    <a href="case-study-3.html">
+      <div>
+        <p class="next-label">Next up</p>
+        <p class="next-title">Boston.gov AI Search Experience →</p>
+      </div>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <script>
+    // ── SCROLL REVEAL ──
+    document.documentElement.classList.add('js-ready');
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+    document.querySelectorAll('header .reveal').forEach(el => el.classList.add('visible'));
+  </script>
+</body>
+</html>

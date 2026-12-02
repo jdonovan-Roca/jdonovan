@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanitation Scheduling case study | Juliana Donovan Agudelo</title>
-<meta name="description" content="How I designed online scheduling, canceling, and rescheduling for Boston's mattress and bulky-item pickups.">
+<meta name="description" content="How I designed online scheduling, canceling, and rescheduling for Boston's mattress and special collection item pickups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -256,6 +256,15 @@
   /* Built to scale: links sit at the bottom of both cards */
   .two .path{display:flex;flex-direction:column}
   .two .path p:has(> .live2){margin-top:auto!important;padding-top:14px}
+  /* Built to scale screens: one frame size, one label style (Dec 2) */
+  .carts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important;align-items:stretch!important}
+  .carts li{display:flex;flex-direction:column;margin:0}
+  .carts img.screen{display:block;width:100%;height:auto;aspect-ratio:11 / 10;object-fit:contain;object-position:center;padding:clamp(12px,2vw,20px);box-sizing:border-box;background:#fff}
+  .carts p{margin:12px 0 0!important;font-family:"Manrope",system-ui,sans-serif!important;font-weight:700!important;font-size:.95rem!important;line-height:1.4;text-align:left;color:#0F2444}
+  @media (max-width:560px){.carts{grid-template-columns:minmax(0,1fr)!important}}
+  /* Phone overflow fix (Dec 2): let grid columns shrink and cap fixed-width screenshots */
+  .layout > *,.pair2 > *,.pair3 > *,.flow3 > *,.flow3 li,.step > *,.two > *,.carts > *,.phones > *,.cs-facts > *,figure{min-width:0}
+  img[style*="max-width:560px"]{max-width:min(100%,560px)!important}
 </style>
 </head>
 <body>
@@ -272,7 +281,7 @@
     <div class="container">
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Giving residents control of specialty waste pickups</h1>
-      <p class="lede">Creating a new online experience for Boston residents to book and manage mattress and bulky-item pickups.</p>
+      <p class="lede">Creating a new online experience for Boston residents to book and manage mattress and special collection item pickups.</p>
       <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" aria-label="Sanitation Scheduling live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
       <div class="panel">
@@ -298,7 +307,7 @@
           <ul class="cs-impact-list">
             <li><strong>111,859</strong><span>mattress bookings since launch</span></li>
             <li><strong>46,180</strong><span>mattress bookings in 2026</span></li>
-            <li><strong>3 services</strong><span>mattresses, bulky items, and recycling carts built on one pattern</span></li>
+            <li><strong>3 services</strong><span>mattresses, special collection items, and recycling carts built on one pattern</span></li>
           </ul>
         </section>
       </div>
@@ -481,7 +490,7 @@
         <ul class="outcomes">
           <li><strong>More control:</strong> Residents can cancel or reschedule mattress pickups online without calling 311.</li>
           <li><strong>Accessible:</strong> The experience is responsive, meets WCAG 2.1 AA standards, and is available in 10 languages.</li>
-          <li><strong>A foundation for other services:</strong> The reusable patterns and components were later adapted for bulky-item and recycling cart services. Those services are not included in the booking metrics above.</li>
+          <li><strong>A foundation for other services:</strong> The reusable patterns and components were later adapted for special collection items and recycling cart services. Those services are not included in the booking metrics above.</li>
         </ul>
       </section>
 

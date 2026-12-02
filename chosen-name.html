@@ -220,6 +220,54 @@
     .cs-impact-list li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}
     .cs-impact-list li:first-child{padding-top:0;border-top:0}
   }
+  /* Phone overflow fix (Dec 2): let grid columns shrink and cap fixed-width screenshots */
+  .layout > *,.pair2 > *,.pair3 > *,.flow3 > *,.flow3 li,.step > *,.two > *,.carts > *,.phones > *,.cs-facts > *,figure{min-width:0}
+  img[style*="max-width:560px"]{max-width:min(100%,560px)!important}
+  /* Mapping the system: what the map revealed (Dec 2) */
+  .map-list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid #DCE2EA}
+  .map-list li{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-bottom:1px solid #DCE2EA}
+  .map-list strong{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444;font-size:1.05rem}
+  .map-list span{color:#434F62;line-height:1.55}
+  @media (max-width:760px){.map-list{grid-template-columns:minmax(0,1fr)}}
+  /* Usability testing (Dec 2) */
+  .t-stats{list-style:none;margin:40px 0 0;padding:28px 0 0;border-top:1px solid #DCE2EA;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t-stats li{display:flex;flex-direction:column;gap:2px;padding:0 clamp(16px,2.5vw,32px);border-left:1px solid #DCE2EA}
+  .t-stats li:first-child{padding-left:0;border-left:0}
+  .t-stats strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.125rem);line-height:1.1;letter-spacing:-.02em;color:#0F2444;margin-bottom:6px}
+  .t-stats b{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
+  .t-stats span{color:#434F62;font-size:.95rem}
+  .t-bullets{margin:14px 0 0;padding-left:1.2em;color:#434F62}
+  .t-bullets li+li{margin-top:6px}
+  .t-find{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .t-find li{display:flex;flex-direction:column;border:1px solid #DCE2EA;border-radius:16px;padding:24px;background:#fff;min-width:0}
+  .t-find h4{margin:0;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:1.1rem;line-height:1.35;color:#0F2444}
+  .t-find p{margin:8px 0 0;color:#434F62;line-height:1.6}
+  .t-find p.fx{margin-top:auto;padding-top:16px;border-top:1px solid #DCE2EA;display:flex;gap:10px;align-items:flex-start;color:#0F2444;font-weight:600}
+  .t-find li > p:nth-of-type(1){margin-bottom:16px}
+  .fx-ic{flex:none;width:22px;height:22px;border-radius:50%;background:#E5EBFF;color:#1C39BD;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .fx-ic svg{width:13px;height:13px}
+  .t-result{margin-top:48px;padding-top:32px;border-top:1px solid #DCE2EA;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+  .t-score{display:flex;flex-direction:column;gap:6px}
+  .t-score strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.05;letter-spacing:-.02em;color:#0F2444}
+  .t-score span{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#434F62}
+  .t-copy p{margin:0;color:#434F62;line-height:1.65}
+  .t-copy p+p{margin-top:12px}
+  .t-copy strong{color:#0F2444}
+  @media (max-width:760px){
+    .t-stats{grid-template-columns:minmax(0,1fr);row-gap:18px}
+    .t-stats li{padding:18px 0 0;border-left:0;border-top:1px solid #DCE2EA}
+    .t-stats li:first-child{padding-top:0;border-top:0}
+    .t-find{grid-template-columns:minmax(0,1fr)}
+    .t-result{grid-template-columns:minmax(0,1fr)}
+  }
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* The impact: four outcome highlights (Dec 2) */
+  .o-high{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);border-top:1px solid #DCE2EA}
+  .o-high li{display:flex;flex-direction:column;gap:4px;padding:28px 0;border-bottom:1px solid #DCE2EA;min-width:0}
+  .o-high strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.125rem);line-height:1.15;letter-spacing:-.02em;color:#0F2444;margin-bottom:6px}
+  .o-high b{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
+  .o-high p{margin:0;color:#434F62;line-height:1.6;max-width:44ch}
+  @media (max-width:760px){.o-high{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -237,7 +285,7 @@
     <div class="container">
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Simplifying the chosen-name update experience</h1>
-      <p class="lede">Turning a complex, manual process into a simple self-service workflow for City of Boston employees.</p>
+      <p class="lede">Turning a manual, fragmented process into a simple self-service experience for City of Boston employees.</p>
 
       <div class="panel">
         <ol class="flow3" aria-label="The workflow in three screens">
@@ -281,95 +329,97 @@
         <li><a href="#wireframes">Wireframes</a></li>
         <li><a href="#testing">Testing</a></li>
         <li><a href="#final">Final design</a></li>
-        <li><a href="#result">Results</a></li>
+        <li><a href="#result">Impact</a></li>
         <li><a href="#learned">What I learned</a></li>
       </ol>
     </nav>
 
     <article>
       <section id="overview" aria-labelledby="overview-h">
-        <p class="label" id="overview-h">A small decision with a big impact</p>
-        <blockquote class="quote">
-          <p>Updating a chosen name doesn't necessarily mean someone wants to change their email address.</p>
-          <p>Rather than making that assumption for employees, I designed the experience to give them a choice when their system configuration allows it.</p>
-        </blockquote>
+        <p class="label" id="overview-h">Overview</p>
         <figure>
           <div class="panel"><img class="screen" src="images/chosen-name/email.jpg" width="1440" height="960" alt="Email choice screen showing the chosen name with an Edit button, two options, Use new email (camila.donovan@boston.gov) or Keep current email (juliana.donovan@boston.gov, selected), and a consent checkbox"></div>
           <figcaption>Employees choose between a new email that matches their chosen name or keeping their current one. Here, the employee keeps their current email.</figcaption>
         </figure>
         <div class="text">
-          <p>Employees previously had no simple way to update their chosen name across the City's internal systems. What should have been a straightforward change required manual requests, coordination across teams, and updates across multiple applications.</p>
-          <p>I led the end-to-end UX/UI design of a new self-service workflow within Access Boston, giving employees a faster and more transparent way to update their chosen name while accounting for differences across departments, systems, and identity providers.</p>
+          <p>I led the end-to-end UX/UI design of a new self-service workflow within Access Boston, giving employees a clearer way to update their chosen name across City systems while accounting for differences in departmental processes, applications, and identity providers.</p>
         </div>
       </section>
 
       <section id="problem" aria-labelledby="problem-h">
         <p class="label">The problem</p>
         <h2 id="problem-h">A simple change had become a complex process.</h2>
-        <div class="text"><p>Before this project, employees who wanted to update their chosen name often had to navigate a manual process involving service desk requests, HR, application owners, and multiple internal systems.</p><p>Everything happened over email: employees created a ticket, then waited to hear back. A single name change could take <strong>weeks</strong>.</p></div>
+        <div class="text"><p>Employees who wanted to update their chosen name often had to navigate a manual process involving service desk requests, HR, application owners, and multiple internal systems.</p><p>Everything happened over email. Employees submitted a ticket and waited for updates, while HR and IT teams coordinated changes across systems. A single name change could take <strong>weeks</strong>.</p></div>
         <div class="two">
           <div><h3>For employees</h3><ul>
-            <li>They didn't know where to start or which systems needed to be updated.</li>
-            <li>Changes could take time to propagate.</li>
-            <li>There was limited visibility into the status of their request.</li>
-            <li>New employees could have accounts created with a name they did not use.</li></ul></div>
+            <li>They didn't know where to start or which systems needed updating.</li>
+            <li>Changes could take time to appear across applications.</li>
+            <li>They had limited visibility into the status of their request.</li>
+            <li>New employees could have accounts created with a name they didn't use.</li></ul></div>
           <div><h3>For HR and IT</h3><ul>
-            <li>Requests required manual coordination.</li>
-            <li>Different systems had different requirements and ownership.</li>
-            <li>Changes were not always synchronized the same way across departments.</li></ul></div>
+            <li>Requests required manual coordination across teams.</li>
+            <li>Different systems had different requirements and owners.</li>
+            <li>Updates weren't always synchronized across departments.</li></ul></div>
         </div>
         <div class="hmw"><p>The design challenge</p><p>How might we give employees a simple, predictable way to update their chosen name while accounting for different systems, permissions, and departmental constraints?</p></div>
       </section>
 
       <section id="research" aria-labelledby="research-h">
         <p class="label">Understanding the current experience</p>
-        <h2 id="research-h">Rapid research to find where the process broke down.</h2>
+        <h2 id="research-h">Finding where the process broke down.</h2>
         <div class="text">
-          <p>Because the project had a short timeline, I used rapid qualitative research. I spoke with employees who had previously tried to change their name or email and asked them to walk through their experience from start to finish. I also worked with HR, IT, and other stakeholders to understand the operational and technical side.</p>
+          <p>With a short project timeline, I used rapid qualitative research to understand the existing experience. I spoke with employees who had previously tried to change their chosen name or email and asked them to walk me through the process. I also worked with HR, IT, and other stakeholders to understand the operational and technical constraints.</p>
         </div>
-        <div class="two">
-          <div><h3>Employees were doing the coordination themselves.</h3><p>People had to figure out which teams or systems to contact instead of having one place to start.</p></div>
-          <div><h3>There was little visibility into what was happening.</h3><p>Employees weren't sure whether a request had been processed or when changes would appear.</p></div>
-          <div><h3>The experience started too late for some new employees.</h3><p>Preferred names weren't consistently captured before accounts were created.</p></div>
-          <div><h3>The experience depended on the employee's systems.</h3><p>Not everyone had the same permissions, applications, or identity-provider configuration.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">What the research revealed</h3>
+        <div class="two" style="margin-top:20px">
+          <div><h3>Employees were coordinating the process themselves.</h3><p>Employees had to figure out which teams and systems to contact instead of having one clear place to start.</p></div>
+          <div><h3>There was little visibility into request status.</h3><p>Employees weren't sure whether their request had been processed or when changes would appear across systems.</p></div>
+          <div><h3>The process started too late for some new employees.</h3><p>Preferred names weren't consistently captured before accounts were created, sometimes resulting in accounts using a name employees didn't identify with.</p></div>
+          <div><h3>The experience varied across systems and departments.</h3><p>Permissions, applications, and identity-provider configurations differed, meaning the same process didn't work for everyone.</p></div>
         </div>
-        <h3 style="margin-top:56px">Four core user needs</h3>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Four core user needs</h3>
+        <p style="margin-top:8px;color:var(--ink-2)">These findings pointed to four needs that guided the design:</p>
         <ul class="cards">
-          <li><h3>Clarity</h3><p>Know what will change and what won't.</p></li>
-          <li><h3>Autonomy</h3><p>Make the change without unnecessary manual steps.</p></li>
-          <li><h3>Speed</h3><p>Complete the request quickly.</p></li>
-          <li><h3>Consistency</h3><p>See information reflected accurately across systems.</p></li>
+          <li><h3>Clarity</h3><p>Understand what will change, where, and when.</p></li>
+          <li><h3>Autonomy</h3><p>Make choices and complete the request without unnecessary manual steps.</p></li>
+          <li><h3>Speed</h3><p>Complete updates without weeks of manual coordination.</p></li>
+          <li><h3>Consistency</h3><p>Have chosen-name information reflected accurately across supported systems.</p></li>
         </ul>
       </section>
 
       <section id="system" aria-labelledby="system-h">
         <p class="label">Mapping the system</p>
         <h2 id="system-h">The interface was simple. The system behind it wasn't.</h2>
-        <div class="text"><p>I mapped the complete workflow to understand what happened after an employee submitted a change: backend dependencies, system ownership, departmental differences, and potential points of failure. The map became a shared view for design, product, engineering, and HR.</p></div>
+        <div class="text"><p>I mapped the end-to-end process to understand what happened after an employee submitted a change. This included backend dependencies, system ownership, departmental differences, and potential points of failure.</p><p>The map gave design, product, engineering, and HR a shared view of how the process worked and where things could break down.</p></div>
         <figure>
           <div class="panel"><img class="screen" src="images/chosen-name/workflow.jpg" width="2400" height="1440" alt="Workflow map for existing users with two paths. The main path goes from sign-in to a welcome screen, chosen name entry, a generated email with the chosen name, decisions to confirm the new email and update the name, then a confirmation screen and email. A second path for Boston Public Library and Boston Public Health Commission users updates the name only, with no email step."></div>
           <figcaption>Workflow for existing users, including the separate path for Boston Public Library and Boston Public Health Commission employees. Internal meeting notes are blurred. <a href="images/chosen-name/workflow.jpg">Open full size</a></figcaption>
         </figure>
-        <h3 style="margin-top:40px">What the map revealed</h3>
-        <ul class="tags">
-          <li>Multiple systems involved</li><li>Different employee and system configurations</li><li>Manual dependencies</li><li>Potential propagation delays</li>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">What the map revealed</h3>
+        <ul class="map-list">
+          <li><strong>Multiple systems involved</strong><span>A single request could trigger updates across several applications.</span></li>
+          <li><strong>Different system configurations</strong><span>Employee permissions and identity-provider setups varied across departments.</span></li>
+          <li><strong>Manual dependencies</strong><span>Some updates still required coordination between teams.</span></li>
+          <li><strong>Propagation delays</strong><span>Changes didn't necessarily appear across all applications at the same time.</span></li>
         </ul>
-        <div class="two">
-          <div><h3>How long will changes take to propagate?</h3><p>Employees needed realistic expectations about when their updated information would appear across applications.</p></div>
-          <div><h3>Where can the systems behave differently?</h3><p>Different employee groups had different configurations, so the same interaction couldn't always produce the same outcome. This changed the direction of the design.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Two questions shaped the design</h3>
+        <div class="two" style="margin-top:20px">
+          <div><h3>How long would changes take to appear across systems?</h3><p>Employees needed realistic expectations about when their updated information would be reflected across applications.</p></div>
+          <div><h3>Where could the same request lead to different outcomes?</h3><p>Different employee groups had different system configurations, meaning the same interaction couldn't always produce the same result. The experience needed to account for these differences rather than assume a one-size-fits-all process.</p></div>
         </div>
       </section>
 
       <section id="paths" aria-labelledby="paths-h">
         <p class="label">Designing for different system realities</p>
-        <h2 id="paths-h">One experience, two honest paths.</h2>
+        <h2 id="paths-h">One experience, two paths.</h2>
         <div class="text">
-          <p>It was tempting to create one universal workflow. But some employees could have their email updated automatically, while employees at organizations such as the Boston Public Library and the Boston Public Health Commission had different identity-provider and system constraints. Rather than showing everyone an option that wouldn't work for them, I designed two paths. The only difference is the email step.</p>
+          <p>It was tempting to create one universal workflow, but not every department had the same system capabilities. Some employees could update their email automatically alongside their chosen name, while employees at Boston Public Library and Boston Public Health Commission had different identity-provider and system constraints.</p>
+          <p>Rather than offering an option that wouldn't work for everyone, I designed two paths. The only difference between them is whether employees see the email step.</p>
         </div>
         <div class="two">
-          <div class="path"><span class="tag">Workflow A</span><h3>Name and email</h3><p>Where systems supported it, employees choose whether their email changes along with their chosen name.</p>
+          <div class="path"><span class="tag">Workflow A</span><h3>Name and email</h3><p>For employees whose systems supported it, the workflow included the option to update their email along with their chosen name.</p>
             <ol class="mini" aria-label="Workflow A steps"><li>Welcome</li><li>Chosen name</li><li class="hl">Email choice</li><li>Confirmation</li></ol></div>
-          <div class="path"><span class="tag">Workflow B</span><h3>Name only</h3><p>For Boston Public Library and Boston Public Health Commission employees, the email step doesn't appear. They update their chosen name and go straight to confirmation, so they're never offered a choice their system can't support.</p>
+          <div class="path"><span class="tag">Workflow B</span><h3>Name only</h3><p>For Boston Public Library and Boston Public Health Commission employees, the email step was removed. They could update their chosen name and move directly to confirmation without being offered an option their systems couldn't support.</p>
             <ol class="mini" aria-label="Workflow B steps"><li>Welcome</li><li>Chosen name</li><li>Confirmation</li></ol></div>
         </div>
       </section>
@@ -378,8 +428,8 @@
         <p class="label">From workflow to interface</p>
         <h2 id="wire-h">Structure and logic first, visual design second.</h2>
         <div class="text">
-          <p>I started with low-fidelity wireframes to focus on structure, decision points, and system logic before investing in visual design. They helped the team see where employees needed more context, which decisions needed to be explicit, where system differences had to be communicated, and how to handle edge cases.</p>
-          <p>Once the flows were aligned with stakeholders and engineering, I moved into high-fidelity design.</p>
+          <p>I started with low-fidelity wireframes to work through the structure, decision points, and system logic before moving into visual design. This helped align the team on what employees needed to know, where system differences affected the experience, and how to handle situations that didn't follow the standard path.</p>
+          <p>Once the workflows were validated with stakeholders and engineering, I moved into high-fidelity designs.</p>
         </div>
         <figure>
           <div class="panel">
@@ -389,12 +439,12 @@
           </div>
           <div class="hint"><span>Scroll sideways to see both flows.</span><a href="images/chosen-name/wireframes.jpg">Open full size</a></div>
         </figure>
-        <h3 style="margin-top:48px">Design principles</h3>
-        <div class="two">
-          <div><h3>Make the experience predictable</h3><p>Employees understand what they're changing and what happens next.</p></div>
-          <div><h3>Give users control</h3><p>Employees decide whether to update their email when the system allows it.</p></div>
-          <div><h3>Reduce cognitive load</h3><p>The interface explains complexity instead of asking employees to understand the systems.</p></div>
-          <div><h3>Design accessibly</h3><p>Hierarchy, contrast, typography, interaction patterns, and responsive behavior were considered throughout.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Design principles</h3>
+        <div class="two" style="margin-top:20px">
+          <div><h3>Make the experience predictable</h3><p>Help employees understand what they're changing, what to expect, and what happens next.</p></div>
+          <div><h3>Give employees control</h3><p>Let employees decide whether to update their email when their system supports it.</p></div>
+          <div><h3>Reduce cognitive load</h3><p>Explain system limitations in plain language instead of expecting employees to understand the underlying complexity.</p></div>
+          <div><h3>Design accessibly</h3><p>Apply accessible typography, contrast, hierarchy, interaction patterns, and responsive layouts throughout the experience.</p></div>
         </div>
       </section>
 
@@ -402,22 +452,35 @@
         <p class="label">Usability testing</p>
         <h2 id="test-h">Testing every step with real employees.</h2>
         <div class="text">
-          <p>Before launch, about 10 City employees tested the workflow in a staging version of Access Boston. Each person had one task, <strong>update your chosen name</strong>, and followed a 24-step script covering the full journey: signing in, finding the link, reading the welcome screen, entering a name, choosing an email, submitting, then logging out and back in to check that the change had carried through.</p>
-          <p>For every step, participants marked whether it worked and added comments, then answered a short anonymous survey.</p>
+          <p>Before launch, about 10 City employees tested the workflow in a staging version of Access Boston. Each participant was asked to complete one task: update their chosen name.</p>
+          <p>I created a 24-step script covering the full journey, from signing in and finding the workflow to submitting the change and logging back in to verify the result.</p>
+          <p>At each step, participants marked whether the task worked and could leave comments. They also completed a short anonymous survey about their experience.</p>
         </div>
-        <ul class="cards cards3">
-          <li><h3>About 10 participants</h3><p>City employees working through the real flow in a test environment.</p></li>
-          <li><h3>24-step script</h3><p>A pass or fail check and comments for each step, from sign-in to logging back in.</p></li>
-          <li><h3>Anonymous survey</h3><p>Participants shared how the experience felt once they finished.</p></li>
+        <ul class="t-stats">
+          <li><strong>~10</strong><b>Participants</b><span>City employees</span></li>
+          <li><strong>24</strong><b>Test steps</b><span>Full user journey</span></li>
+          <li><strong>1</strong><b>Core task</b><span>Update chosen name</span></li>
         </ul>
-        <h3 style="margin-top:56px">What testing surfaced</h3>
-        <div class="two">
-          <div><h3>Button states weren't always right</h3><p>In testing, Continue was active before the name fields were complete. <strong>Fixed:</strong> Continue now waits until both fields are filled.</p></div>
-          <div><h3>A help link led to a dead end</h3><p>The Chosen Name Support Documentation link sent a participant to a Google sign-in page instead of the Access Boston help page. <strong>Fixed:</strong> the link now opens the help page directly.</p></div>
-          <div><h3>Email options didn't always match reality</h3><p>A participant with an older account saw a variation of their email as the "keep" option instead of the address they actually use. <strong>Fixed:</strong> the options now show each employee's actual current email.</p></div>
-          <div><h3>Changes took longer than expected to appear</h3><p>One participant logged back in after 5 minutes, and again an hour later, and still saw their old name in the banner. This confirmed what the system map predicted: employees need clear expectations about propagation time. <strong>Fixed:</strong> the update now appears as expected, and the confirmation screen tells employees to log out and back in to see it.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">How feedback was collected</h3>
+        <ul class="t-bullets">
+          <li>Pass/fail checks and comments at each step.</li>
+          <li>Short anonymous survey after completing the workflow.</li>
+        </ul>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">What testing surfaced</h3>
+        <ul class="t-find">
+          <li><h4>Button states weren't always right</h4><p>Continue was active before both name fields were completed.</p><p class="fx"><span class="fx-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span><span class="vh">Fixed: </span>Continue now stays disabled until both fields are filled.</span></p></li>
+          <li><h4>A help link led to a dead end</h4><p>The Chosen Name Support Documentation link sent a participant to a Google sign-in page instead of the Access Boston help page.</p><p class="fx"><span class="fx-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span><span class="vh">Fixed: </span>The link now opens the correct help page directly.</span></p></li>
+          <li><h4>Email options didn't always match reality</h4><p>A participant with an older account saw a variation of their email address as the “keep” option instead of the address they actually used.</p><p class="fx"><span class="fx-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span><span class="vh">Fixed: </span>The options now display each employee's actual current email address.</span></p></li>
+          <li><h4>Changes took longer than expected to appear</h4><p>One participant logged back in after five minutes, then again an hour later, but still saw their old name in the banner. This confirmed what the system map had highlighted: employees needed clear expectations about when changes would appear.</p><p class="fx"><span class="fx-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span><span class="vh">Fixed: </span>The confirmation screen now explains that employees need to log out and back in to see their updated information.</span></p></li>
+        </ul>
+        <div class="t-result">
+          <div class="t-score"><strong>21 of 24</strong><span>Steps passed during testing</span></div>
+          <div class="t-copy">
+            <p>Participants successfully completed most of the tested steps, including finding the workflow, understanding the welcome screen, and submitting their request.</p>
+            <p>The issues that surfaced were concentrated around interactions between the interface and other systems, reinforcing the importance of designing for those dependencies.</p>
+            <p><strong>All issues identified during testing were addressed before launch.</strong></p>
+          </div>
         </div>
-        <div class="text"><p>In the results I reviewed, 21 of 24 steps passed: participants found the link, understood the language on the welcome screen, and completed the submission. The issues clustered where the interface depended on other systems, which is exactly where the design needed to be most honest. <strong>Every issue found in testing was fixed before launch.</strong></p></div>
       </section>
 
       <section id="final" aria-labelledby="final-h">
@@ -426,30 +489,30 @@
 
         <div class="step">
           <p class="num">01</p><h3>Easy to find, clear from the start</h3>
-          <div class="text"><p>Employees open <strong>Update Chosen Name</strong> from their account settings instead of filing a service request. The first screen explains what is changing, what isn't, and how a chosen name differs from a legal name.</p></div>
+          <div class="text"><p>Employees can open <strong>Update Chosen Name</strong> from their account settings instead of submitting a service request. The welcome screen explains what will change, what won't, and how a chosen name differs from a legal name.</p></div>
           <figure><div class="panel"><img class="screen" src="images/chosen-name/welcome.jpg" width="1440" height="960" alt="Welcome to Chosen Name screen explaining what a chosen name is, what is changing (chosen name and email address), what is not changing (legal name), and a note that changes apply across City systems"></div></figure>
         </div>
 
         <div class="step">
           <p class="num">02</p><h3>Clear choices</h3>
-          <div class="text"><p>Employees see their current name and enter the chosen first and last name they want to appear. Both fields are required, and a link to support documentation is always close by.</p></div>
+          <div class="text"><p>Employees see their current name and enter the chosen first and last name they want displayed. Both fields are required, and support documentation is easy to access if they need help.</p></div>
           <figure><div class="panel"><img class="screen" src="images/chosen-name/name.jpg" width="1440" height="960" alt="Update Chosen Name screen showing the current name, Juliana Donovan, with required fields for chosen first and last name, a support documentation link, and Clear and Continue buttons"></div></figure>
         </div>
 
         <div class="step">
-          <p class="num">03</p><h3>Clear expectations</h3>
-          <div class="text"><p>Where supported, employees choose between a new email that matches their chosen name or keeping their current one. A consent checkbox confirms they understand the change applies across City of Boston accounts.</p></div>
+          <p class="num">03</p><h3>Control over email changes</h3>
+          <div class="text"><p>Where supported, employees can choose between an email address that matches their chosen name or keeping their current one. A consent checkbox confirms they understand how the change applies across City accounts.</p></div>
           <figure><div class="panel"><img class="screen" src="images/chosen-name/email.jpg" width="1440" height="960" alt="Email choice screen showing the chosen name with an Edit button, two options, Use new email (camila.donovan@boston.gov) or Keep current email (juliana.donovan@boston.gov, selected), and a consent checkbox"></div></figure>
         </div>
 
         <div class="step">
-          <p class="num">04</p><h3>Immediate feedback</h3>
-          <div class="text"><p>After submitting, employees see a clear confirmation of their new chosen name and email, and receive a confirmation email. Because updates can take time to reach every system, the screen also asks them to log out and back in to see the change everywhere.</p></div>
+          <p class="num">04</p><h3>Clear confirmation</h3>
+          <div class="text"><p>After submitting, employees see a confirmation of their updated name and email and receive a confirmation email. The screen also explains that they may need to log out and back in to see the changes across systems.</p></div>
           <figure><div class="panel"><img class="screen" src="images/chosen-name/confirmation.jpg" width="1440" height="660" alt="Confirmation screen with a success message, Your chosen name and email has been updated, showing the new chosen name and email address, a note to log out and back in to see the update, and a Log out button"></div></figure>
         </div>
         <div class="step">
           <p class="num">05</p><h3>Designed for different contexts</h3>
-          <div class="text"><p>The experience works on desktop and mobile, with accessibility considered throughout the interaction and UI design. On a phone, the same steps stack into a single column with full-width buttons, and Continue stays disabled until both name fields are filled.</p></div>
+          <div class="text"><p>The experience works across desktop and mobile, with accessibility considered throughout. On mobile, the steps adapt to a single-column layout with full-width buttons. Continue remains disabled until both name fields are complete.</p></div>
           <figure><div class="panel">
             <ul class="phones" aria-label="Mobile screens">
               <li><img class="screen" src="images/chosen-name/mobile-name-empty.jpg" width="568" height="1230" alt="Mobile name entry with empty fields and a disabled Continue button"><p>Empty form, Continue disabled</p></li>
@@ -461,23 +524,22 @@
       </section>
 
       <section id="result" aria-labelledby="result-h">
-        <p class="label">The result</p>
+        <p class="label">The impact</p>
         <h2 id="result-h">From a fragmented manual process to self-service.</h2>
-        <ul class="results">
-          <li><strong>1,000+</strong><p>employees have used the workflow to update their chosen name.</p></li>
-          <li><strong>Weeks to ~40 seconds</strong><p>From emails and tickets to a single self-service flow.</p></li>
-          <li><strong>Self-service</strong><p>Employees start the change in Access Boston, not through a manual request.</p></li>
-          <li><strong>Consistent</strong><p>Where supported, updates reach connected applications automatically.</p></li>
+        <ul class="o-high">
+          <li><strong>1,000+</strong><b>Employees reached</b><p>Employees have used the workflow to update their chosen name.</p></li>
+          <li><strong>Weeks → ~40 seconds</strong><b>A faster process</b><p>From email requests and manual coordination to a self-service workflow.</p></li>
+          <li><strong>Self-service</strong><p>Employees can initiate and complete their request directly through Access Boston, without starting a manual service request.</p></li>
+          <li><strong>Connected systems</strong><p>Where supported, chosen-name updates are automatically reflected across connected applications.</p></li>
         </ul>
       </section>
 
       <section id="learned" aria-labelledby="learn-h">
-        <p class="label">What I learned</p>
-        <h2 id="learn-h">Simple on the surface, honest underneath.</h2>
+        <p class="label" id="learn-h">What I learned</p>
         <div class="lessons">
-          <div><h3>The visible experience is only part of the product.</h3><p>Simplifying the interface didn't mean eliminating complexity. It meant handling it in the right place, so the interface could feel simple without pretending the process was simple.</p></div>
-          <div><h3>A single experience doesn't always mean a single workflow.</h3><p>Different paths for different system capabilities gave us a clearer, more honest experience than forcing everyone through the same one.</p></div>
-          <div><h3>Accessibility and empathy shaped the product, not just the UI.</h3><p>For something as personal as a chosen name, language, control, privacy, and clarity mattered as much as the visual interface.</p></div>
+          <div><h3>The visible experience is only part of the product.</h3><p>Simplifying the interface didn't mean eliminating complexity. It meant addressing it in the right places so the experience could feel simple without hiding how the underlying systems worked.</p></div>
+          <div><h3>One experience doesn't always mean one workflow.</h3><p>Designing different paths around system capabilities created a clearer, more honest experience than forcing everyone through the same process.</p></div>
+          <div><h3>Accessibility and empathy shaped the product.</h3><p>For something as personal as a chosen name, language, control, privacy, and clarity mattered just as much as the visual interface.</p></div>
         </div>
         <p class="closing">The goal wasn't only to make the process faster. It was to make a personal change feel straightforward, respectful, and within the employee's control.</p>
       </section>

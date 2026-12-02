@@ -250,6 +250,9 @@
     .cs-impact-list li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}
     .cs-impact-list li:first-child{padding-top:0;border-top:0}
   }
+  /* Phone overflow fix (Dec 2): let grid columns shrink and cap fixed-width screenshots */
+  .layout > *,.pair2 > *,.pair3 > *,.flow3 > *,.flow3 li,.step > *,.two > *,.carts > *,.phones > *,.cs-facts > *,figure{min-width:0}
+  img[style*="max-width:560px"]{max-width:min(100%,560px)!important}
 </style>
 </head>
 <body>

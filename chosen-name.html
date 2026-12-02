@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#17243B; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --warm:#F1F2F4;
-    --panel:#F0F3F9; --accent:#1F3FD0; --link:#1F3FD0; --link-hover:#1F3FD0; --line:#DDE2EA; --tint:#E5EBFF;
+    --ink:#0F2444; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --warm:#F1F2F4;
+    --panel:#F0F3F9; --accent:#2445DB; --link:#2445DB; --link-hover:#2445DB; --line:#DCE2EA; --tint:#E5EBFF;
     --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -41,7 +41,7 @@
   .hero h1{font-size:clamp(2.3rem,5vw,3.75rem);font-weight:800;letter-spacing:-.035em;max-width:18ch}
   .lede{margin-top:20px;font-size:clamp(1.15rem,1.6vw,1.3rem);color:var(--ink-2);max-width:54ch}
   .panel{background:var(--panel);border-radius:20px;padding:clamp(16px,3.2vw,40px)}
-  .screen{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 14px 32px -22px rgba(23,36,59,.4)}
+  .screen{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 14px 32px -22px rgba(15,36,68,.4)}
   .hero .panel{margin-top:48px}
   .flow3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
   .flow3 p{margin-top:14px;font-family:var(--head);font-weight:700;font-size:.98rem}
@@ -153,23 +153,23 @@
   .back{transition:color .15s}
 
   /* ---- Palette update: AAA ---- */
-  .btn-primary,a.btn-primary{background:#1F3FD0!important;border-color:#1F3FD0!important;color:#fff!important}
+  .btn-primary,a.btn-primary{background:#2445DB!important;border-color:#2445DB!important;color:#fff!important}
   .btn-primary:hover,a.btn-primary:hover{background:#1A35B0!important;border-color:#1A35B0!important}
   .btn-primary:active,a.btn-primary:active{background:#142886!important;border-color:#142886!important}
-  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#1F3FD0 35%,transparent)!important}
-  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
-  .quote,.pull{border-left-color:#1F3FD0!important}
+  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#2445DB 35%,transparent)!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
   .tag.inprog,.tag:not(.plain){}
 
   /* ---- Impact tiles ---- */
   .metrics,.impact,.results{list-style:none;padding:0;display:grid!important;gap:12px!important}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:28px!important;max-width:460px}
   .metrics li,.impact li,.results li{position:relative;background:#F1F2F4;border:0!important;border-radius:16px;padding:20px 20px 18px 24px!important;display:flex;flex-direction:column;gap:4px;overflow:hidden}
-  .metrics li::before,.impact li::before,.results li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#1F3FD0}
-  .metrics li:nth-child(2)::before,.impact li:nth-child(2)::before,.results li:nth-child(2)::before{background:#1F3FD0}
-  .impact li:nth-child(3)::before,.results li:nth-child(3)::before{background:#1F3FD0}
-  .results li:nth-child(4)::before{background:#17243B}
-  .metrics .mv,.impact strong,.results strong{font-family:var(--head);font-weight:800;font-size:clamp(1.75rem,2.6vw,2.25rem)!important;letter-spacing:-.03em;line-height:1.1;color:#17243B;box-shadow:none!important}
+  .metrics li::before,.impact li::before,.results li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#2445DB}
+  .metrics li:nth-child(2)::before,.impact li:nth-child(2)::before,.results li:nth-child(2)::before{background:#2445DB}
+  .impact li:nth-child(3)::before,.results li:nth-child(3)::before{background:#2445DB}
+  .results li:nth-child(4)::before{background:#0F2444}
+  .metrics .mv,.impact strong,.results strong{font-family:var(--head);font-weight:800;font-size:clamp(1.75rem,2.6vw,2.25rem)!important;letter-spacing:-.03em;line-height:1.1;color:#0F2444;box-shadow:none!important}
   .metrics .ml,.impact span,.results p{color:#434F62;font-size:.98rem;margin:0!important;line-height:1.45}
   .impact{grid-template-columns:repeat(3,minmax(0,1fr))!important;border-top:0!important;padding-top:0!important;margin-top:40px!important}
   .results{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -184,19 +184,19 @@
 
   /* ---- One accent only: blue ---- */
   .metrics li::before,.impact li::before,.results li::before,
-  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#1F3FD0!important}
-  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
-  .quote,.pull{border-left-color:#1F3FD0!important}
-  .other .tag,.tag{background:#E5EBFF!important;color:#1F3FD0!important}
+  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#2445DB!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
+  .other .tag,.tag{background:#E5EBFF!important;color:#2445DB!important}
   /* Secondary text on secondary surfaces: darker shade for AAA */
   .panel,.panel *,.now,.now *,.toc a:hover{--ink-2:#3F4B5E}
 
   /* Cool palette: brand blue for large/non-text marks; framed panels get a hairline so they read on white */
-  .ps-v{color:#2448E8!important}
-  .ps-key dt::before{background:#2448E8!important}
-  .sk-ic{color:#2448E8!important}
-  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DDE2EA}
-  :focus-visible{outline-color:#2448E8}
+  .ps-v{color:#2445DB!important}
+  .ps-key dt::before{background:#2445DB!important}
+  .sk-ic{color:#2445DB!important}
+  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DCE2EA}
+  :focus-visible{outline-color:#2445DB}
   .tag{color:#1C39BD!important}
 </style>
 </head>

@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#17243B; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --panel:#F0F3F9;
-    --accent:#1F3FD0; --link:#1F3FD0; --link-hover:#1F3FD0; --line:#DDE2EA; --tint:#E5EBFF;
+    --ink:#0F2444; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --panel:#F0F3F9;
+    --accent:#2445DB; --link:#2445DB; --link-hover:#2445DB; --line:#DCE2EA; --tint:#E5EBFF;
     --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -120,26 +120,26 @@
   .work li:has(a:focus-visible){outline:3px solid var(--link);outline-offset:-3px}
 
   /* ---- Palette update: AAA ---- */
-  .btn-primary,a.btn-primary{background:#1F3FD0!important;border-color:#1F3FD0!important;color:#fff!important}
+  .btn-primary,a.btn-primary{background:#2445DB!important;border-color:#2445DB!important;color:#fff!important}
   .btn-primary:hover,a.btn-primary:hover{background:#1A35B0!important;border-color:#1A35B0!important}
   .btn-primary:active,a.btn-primary:active{background:#142886!important;border-color:#142886!important}
-  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#1F3FD0 35%,transparent)!important}
-  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
-  .quote,.pull{border-left-color:#1F3FD0!important}
+  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#2445DB 35%,transparent)!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
   .tag.inprog,.tag:not(.plain){}
 
   /* ---- One accent only: blue ---- */
   .metrics li::before,.impact li::before,.results li::before,
-  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#1F3FD0!important}
-  .toc a[aria-current="true"]{border-left-color:#1F3FD0!important}
-  .quote,.pull{border-left-color:#1F3FD0!important}
-  .other .tag,.tag{background:#E5EBFF!important;color:#1F3FD0!important}
+  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#2445DB!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
+  .other .tag,.tag{background:#E5EBFF!important;color:#2445DB!important}
   /* Secondary text on secondary surfaces: darker shade for AAA */
   .panel,.panel *,.now,.now *,.toc a:hover{--ink-2:#3F4B5E}
 
   /* What I do: icon instead of top rule */
   .skills li{border-top:0!important;padding-top:0!important}
-  .sk-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#E5EBFF;color:#1F3FD0;margin-bottom:14px}
+  .sk-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#E5EBFF;color:#2445DB;margin-bottom:14px}
   .sk-ic svg{width:22px;height:22px}
   .skills{row-gap:40px!important}
   .now .label{margin:0 0 8px}
@@ -148,17 +148,17 @@
   .now p + p{margin-top:12px}
 
   /* Cool palette: brand blue for large/non-text marks; framed panels get a hairline so they read on white */
-  .ps-v{color:#2448E8!important}
-  .ps-key dt::before{background:#2448E8!important}
-  .sk-ic{color:#2448E8!important}
-  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DDE2EA}
-  :focus-visible{outline-color:#2448E8}
+  .ps-v{color:#2445DB!important}
+  .ps-key dt::before{background:#2445DB!important}
+  .sk-ic{color:#2445DB!important}
+  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DCE2EA}
+  :focus-visible{outline-color:#2445DB}
   .tag{color:#1C39BD!important}
 
   /* Sections separated by alternating background bands instead of divider lines */
   section.block{border-top:0!important;background:#FFFFFF;padding:clamp(72px,10vw,128px) 0}
   section.block + section.block{padding-top:0}
-  .now{background:#F0F3F9;border:1px solid #DDE2EA}
+  .now{background:#F0F3F9;border:1px solid #DCE2EA}
 </style>
 </head>
 <body>
@@ -235,7 +235,7 @@
       <ul class="work">
         <li><h3>AI-Powered Search</h3><p>Natural-language search across Boston.gov, connected to official sources.</p><a href="ai-search.html" aria-label="AI-Powered Search case study">Case study</a></li>
         <li><h3>Chosen Name</h3><p>A self-service workflow that took a name change from weeks to about 40 seconds.</p><a href="chosen-name.html" aria-label="Chosen Name case study">Case study</a></li>
-        <li><h3>Sanitation Scheduling</h3><p>Online booking, rescheduling, and canceling for specialty pickups: 111,859 bookings since launch.</p><a href="sanitation.html" aria-label="Sanitation Scheduling case study">Case study</a></li>
+        <li><h3>Sanitation Scheduling</h3><p>Online booking, rescheduling, and canceling for specialty pickups: 111,859 mattress bookings since launch.</p><a href="sanitation.html" aria-label="Sanitation Scheduling case study">Case study</a></li>
         <li><h3>Boston Family Pass</h3><p>Self-service signup for free family access to the City's cultural institutions.</p><a href="https://www.boston.gov/family-days-signup" aria-label="Boston Family Pass live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><h3>Citywide Project Tracker</h3><p>One place to explore and follow City-led projects across Boston.</p><a href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="Citywide Project Tracker live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><h3>Boston Property Lookup</h3><p>Property data that's easier to search and understand.</p><a href="https://properties.boston.gov/" aria-label="Boston Property Lookup live project (opens Boston.gov)">Live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>

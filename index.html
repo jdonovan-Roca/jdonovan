@@ -1,1574 +1,760 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juliana Donovan Agudelo — UX/UI Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juliana Donovan Agudelo | Senior UX/UI Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  .site{
+    --bg:#F1F2F4; --ink:#0F2444; --ink-2:#434F62; --deep:#0F2444; --card:#283463; --on-dark:#F1F2F4; --on-dark-2:#CBD3E1;
+    --accent:#2445DB; --on-accent:#0F2444; --chip-accent:rgba(15,36,68,.12); --line:#DCE2EA; --v1:#DCE2EA; --v2:#8E99B3;
+    --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  }
+  .site[data-palette=teal]{ --bg:#F3F6F7; --ink:#14394A; --ink-2:#3F5A66; --deep:#14394A; --card:#1E4B60; --on-dark:#F3F6F7; --on-dark-2:#C5D7DE;
+    --accent:#F2C98A; --on-accent:#14394A; --chip-accent:rgba(20,57,74,.12); --line:#CFDDE2; --v1:#CFDDE2; --v2:#7FA0AD; }
+  .site[data-palette=brick]{ --bg:#F6F6F4; --ink:#0F2444; --ink-2:#4A4F57; --deep:#0F2444; --card:#2D3239; --on-dark:#F6F6F4; --on-dark-2:#CBD3E1;
+    --accent:#B5472F; --on-accent:#FFFFFF; --chip-accent:rgba(255,255,255,.18); --line:#DADBD8; --v1:#DADBD8; --v2:#9A9EA5; }
+  :root{--head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);background:#F1F2F4;color:#0F2444;line-height:1.55}
+  :focus-visible{outline:3px solid #0F2444;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-  <style>
-    /* ─── TOKENS ─── */
-    :root {
-      --cream:    #f5f1eb;
-      --ink:      #1a1a1a;
-      --navy:     #0f2444;
-      --terracotta: #c0614a;         /* decorative only — borders, backgrounds, icons */
-      --terracotta-text: #7a3526;    /* AAA-safe terracotta for text on light bg — 7.7:1 on cream */
-      --terracotta-dark: #8a3e2c;    /* darker terracotta bg — white text = 7.2:1 AAA */
-      --muted:    #4a4540;           /* AAA body text on cream — 8.1:1 */
-      --rule:     #d8d2c8;
-      --card-bg:  #ffffff;
-      --radius:   12px;              /* global card radius token */
+  .picker{max-width:1120px;margin:0 auto;padding:28px 24px 0}
+  .picker h1{font-family:var(--head);font-size:1.25rem;margin:0 0 4px}
+  .picker p{margin:0 0 14px;max-width:70ch;color:#434F62}
+  .palettes{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .palettes legend{font-weight:700;margin-right:8px;float:left;padding:10px 0}
+  .pnote{margin:12px 0 0!important;font-weight:500}
+  .palettes label{display:inline-flex;align-items:center;gap:8px;border:2px solid #0F2444;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+  .palettes input{position:absolute;opacity:0;width:1px;height:1px}
+  .palettes input:checked + label{background:#0F2444;color:#fff}
+  .palettes input:focus-visible + label{outline:3px solid #0F2444;outline-offset:3px}
+  .sw{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0F2444}
 
-      --serif: 'Outfit', sans-serif;
-      --sans:  'DM Sans', sans-serif;
+  .frame{max-width:1120px;margin:20px auto 48px;padding:0 24px}
+  .site{font-family:var(--body);background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+  h2,h3,h4,.name{font-family:var(--head)}
 
-      --max: 1100px;
-      --gap: clamp(2rem, 6vw, 5rem);
-    }
+  nav.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:16px}
+  nav.top .name{font-weight:800;font-size:1.05rem}
+  nav.top ul{list-style:none;display:flex;gap:24px;margin:0;padding:0}
+  nav.top a{color:inherit;font-weight:500}
 
-    /* ─── RESET ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: clamp(15px, 1.6vw, 17px);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
+  .hero{position:relative;padding:64px 0 0;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h2{margin:0;font-size:clamp(2.4rem,5.4vw,4.25rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;max-width:15ch}
+  .hero p{max-width:56ch;font-size:1.15rem;margin:24px 0 0;color:var(--ink-2)}
+  .reveal{font:inherit;font-family:var(--head);font-weight:700;margin-top:32px;padding:12px 20px;border:2px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;cursor:pointer}
+  .reveal[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .site :focus-visible{outline-color:var(--ink)}
+  .work :focus-visible{outline-color:var(--on-dark)}
+  .v1{fill:var(--v1)}.v2{fill:var(--v2)}.v3{fill:var(--deep)}.sun{fill:var(--accent)}
+  .valley{display:block;width:100%;height:auto;margin:56px 0 -2px}
 
-    /* ─── NOISE TEXTURE OVERLAY ─── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 1000;
-      opacity: 0.4;
-    }
+  .work{background:var(--deep);color:var(--on-dark);padding:8px 0 72px}
+  .work h3{font-size:1.6rem;margin:0 0 28px;font-weight:700;letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+  .card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .card.featured{grid-row:span 2;background:var(--accent);color:var(--on-accent)}
+  .shot{display:block;width:100%;height:auto;background:#fff}
+  .featured .shot{flex:1 1 auto;min-height:280px}
+  .card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h4{margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
+  .card.featured h4{font-size:1.9rem}
+  .card a{color:inherit;text-decoration:none}
+  .card a::after{content:"";position:absolute;inset:0}
+  .card{position:relative}
+  .card:hover h4,.card:focus-within h4{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+  .card:focus-within{outline:3px solid var(--on-dark);outline-offset:3px}
+  .card p{margin:0}
+  .meta{color:var(--on-dark-2);font-size:.98rem}
+  .featured .meta{color:inherit;opacity:1;font-weight:700}
 
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 1100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.4rem clamp(1.5rem, 5vw, 4rem);
-      background: rgba(245, 241, 235, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--navy);
-    }
-    .nav-links {
-      display: flex; gap: 2.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.82rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--terracotta); }
+  .under{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+  .under > div{overflow:hidden}
+  .shown .under{grid-template-rows:1fr}
+  .under p.lbl{margin:14px 0 8px;font-family:var(--head);font-weight:700;font-size:.95rem}
+  .under ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .under li{background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;font-size:.92rem}
+  .featured .under li{background:var(--chip-accent)}
 
-    /* ─── SECTIONS ─── */
-    section { padding: var(--gap) clamp(1.5rem, 5vw, 4rem); }
-    .container { max-width: var(--max); margin: 0 auto; }
+  .other{padding:72px 0 24px}
+  .other h3,.about h3{font-size:1.6rem;margin:0 0 20px;font-weight:700}
+  .other ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .other li{border-top:1px solid var(--line);padding:18px 0}
+  .other li a{font-family:var(--head);font-weight:700;color:var(--ink);font-size:1.1rem}
+  .other li p{margin:4px 0 0;color:var(--ink-2)}
+  .about{padding:48px 0 80px}
+  .about p{max-width:62ch;font-size:1.08rem;margin:0}
 
-    /* ─── HERO ─── */
-    #hero {
-      min-height: 100svh;
-      display: flex; align-items: center;
-      padding-top: 8rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .hero-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-    }
-    .hero-headline {
-      font-family: var(--serif);
-      font-size: clamp(2.8rem, 5.5vw, 5rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      color: var(--navy);
-      margin-bottom: 2rem;
-    }
-    .hero-headline em {
-      font-style: normal;
-      color: var(--terracotta);
-    }
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 46ch;
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      background: var(--navy);
-      color: #fff;
-      padding: 0.85rem 2rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .hero-cta:hover { background: var(--terracotta); transform: translateY(-2px); }
+  @media (max-width:760px){
+    .featured .shot{flex:none;min-height:0}
+    .grid,.other ul{grid-template-columns:1fr}
+    .card.featured{grid-row:auto}
+    nav.top ul{gap:16px}
+  }
 
-    .hero-visual {
-      position: relative;
-      display: flex; justify-content: flex-end;
-    }
-    .hero-card {
-      background: var(--navy);
-      color: #fff;
-      padding: 3rem 2.5rem;
-      max-width: 320px;
-      position: relative;
-      border-radius: var(--radius);
-    }
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 1rem; right: -1rem;
-      width: 100%; height: 100%;
-      border: 2px solid var(--terracotta);
-      z-index: -1;
-      border-radius: var(--radius);
-    }
-    .hero-stat {
-      display: flex; flex-direction: column;
-      margin-bottom: 2rem;
-    }
-    .hero-stat:last-child { margin-bottom: 0; }
-    .hero-stat-number {
-      font-family: var(--serif);
-      font-size: 3.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      color: var(--terracotta);
-    }
-    .hero-stat-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.6);
-      margin-top: 0.3rem;
-    }
-    .hero-divider {
-      border: none;
-      border-top: 1px solid rgba(255,255,255,0.15);
-      margin: 1.5rem 0;
-    }
+  /* ---- Selected work layouts ---- */
+  .site{--surface:#FFFFFF;--tint:color-mix(in srgb,var(--v1) 55%,#fff)}
+  .v3{fill:var(--surface)!important}
+  .work{background:var(--surface)!important;color:var(--ink)!important;padding:24px 0 72px!important}
+  .work :focus-visible{outline-color:var(--ink)!important}
+  .cases{display:grid}
+  .cs{position:relative}
+  .cs-img{background:var(--tint);border-radius:16px;padding:28px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+  .cs-img .shot{width:100%;height:100%;background:transparent;border-radius:10px}
+  .cs h4{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+  .cs h4 a{color:inherit;text-decoration:none}
+  .cs h4 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .cs:hover h4 a,.cs:focus-within h4 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .cs:focus-within{outline:3px solid var(--ink);outline-offset:8px;border-radius:16px}
+  .cs h4 a:focus-visible{outline:none}
+  .sum{margin:12px 0 0;color:var(--ink-2);font-size:1.08rem;max-width:52ch}
+  .metrics{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:40px;flex-wrap:wrap}
+  .metrics li{display:flex;flex-direction:column}
+  .mv{font-family:var(--head);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+  .ml{color:var(--ink-2);font-size:.95rem}
+  .metrics li:first-child .mv{box-shadow:inset 0 -.35em 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+  .more{margin:24px 0 0;font-family:var(--head);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent);text-decoration-thickness:3px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{background:var(--tint);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:.92rem}
 
-    /* ─── SECTION LABEL ─── */
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--terracotta-text);
-      margin-bottom: 1rem;
-      font-weight: 500;
-    }
-    .section-heading {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--navy);
-      line-height: 1.1;
-      margin-bottom: 2rem;
-    }
-    .section-rule {
-      width: 3rem; height: 2px;
-      background: var(--terracotta);
-      margin-bottom: 2.5rem;
-    }
+  /* A: Side by side */
+  [data-layout=rows] .cases{gap:0}
+  [data-layout=rows] .cs{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+  [data-layout=rows] .cs:first-child{border-top:0;padding-top:8px}
+  [data-layout=rows] .cs-img{order:2}
 
-    /* ─── ABOUT ─── */
-    #about { background: var(--navy); color: #fff; }
-    #about .container { max-width: 1200px; }
-    #about .section-label { color: #f4a98f; }
-    #about .section-heading { color: #fff; }
+  /* B: Showcase */
+  [data-layout=stack] .cases{gap:72px}
+  [data-layout=stack] .cs-img{aspect-ratio:21/9;padding:36px 15%}
+  [data-layout=stack] .cs-text{display:grid;grid-template-columns:1.2fr 1fr;column-gap:56px;margin-top:28px;align-items:start}
+  [data-layout=stack] .cs-text > *{grid-column:1}
+  [data-layout=stack] .cs-text .metrics{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end}
+  [data-layout=stack] .cs h4{font-size:2rem}
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .about-left {}
-    .about-intro {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 2vw, 1.6rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.45;
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 2rem;
-    }
-    .about-body {
-      color: #b8bec8;
-      font-size: 0.95rem;
-      line-height: 1.8;
-      max-width: 58ch;
-    }
-    .about-right {}
-    .about-skills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: rgba(255,255,255,0.1);
-      margin-top: 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .skill-item {
-      background: var(--navy);
-      padding: 1.5rem;
-    }
-    .skill-item strong {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f4a98f; /* 7.3:1 on navy AAA */
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-    }
-    .skill-item span {
-      font-size: 0.88rem;
-      color: #b8bec8; /* 8.5:1 on navy AAA */
-    }
+  /* C: Compact index */
+  [data-layout=list] .cases{gap:0}
+  [data-layout=list] .cs{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
+  [data-layout=list] .cs:last-child{border-bottom:1px solid var(--line)}
+  [data-layout=list] .cs-img{order:2;padding:14px;border-radius:12px}
+  [data-layout=list] .metrics{margin-top:14px;gap:28px}
+  [data-layout=list] .mv{font-size:1.15rem}
+  [data-layout=list] .more{display:none}
 
-    /* ─── WORK ─── */
-    #work { background: var(--cream); }
-    .work-intro {
-      max-width: 58ch;
-      color: var(--muted);
-      margin-bottom: 4rem;
-    }
+  @media (max-width:760px){
+    [data-layout] .cs{grid-template-columns:1fr!important;gap:24px}
+    [data-layout] .cs-img{order:0!important}
+    [data-layout=stack] .cs-text{display:block}
+    [data-layout=stack] .cs-text .metrics{margin-top:20px;justify-content:flex-start}
+    [data-layout=stack] .cs-img{aspect-ratio:16/10;padding:20px}
+  }
 
-    /* ─── CASE STUDY CARD ─── */
-    .case-study {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 0;
-      background: var(--card-bg);
-      margin-bottom: 3rem;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: box-shadow 0.3s;
-    }
-    .case-study:hover { box-shadow: 0 8px 40px rgba(15,36,68,0.08); }
-    a.case-study { display: grid; cursor: pointer; color: inherit; }
-    .case-study.reverse { grid-template-columns: 0.9fr 1.1fr; }
-    .case-study.reverse .cs-image { order: -1; }
+  /* Mixed: showcase first, then side by side */
+  [data-layout=mixed] .cases{gap:0}
+  [data-layout=mixed] .cs:first-child{padding-bottom:56px}
+  [data-layout=mixed] .cs:first-child .cs-img{aspect-ratio:21/9;padding:36px 15%}
+  [data-layout=mixed] .cs:first-child .cs-text{display:grid;grid-template-columns:1.2fr 1fr;column-gap:56px;margin-top:28px;align-items:start}
+  [data-layout=mixed] .cs:first-child .cs-text > *{grid-column:1}
+  [data-layout=mixed] .cs:first-child .cs-text .metrics{grid-column:2;grid-row:1 / span 2;margin:0;justify-content:flex-end}
+  [data-layout=mixed] .cs:first-child h4{font-size:2rem}
+  [data-layout=mixed] .cs:not(:first-child){display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+  [data-layout=mixed] .cs:not(:first-child) .cs-img{order:2}
 
-    .cs-content { padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; }
-    .cs-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--terracotta-text);
-      margin-bottom: 1rem;
-      font-weight: 500;
-    }
-    .cs-title {
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--navy);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .cs-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.75;
-      margin-bottom: 2rem;
-    }
-    .cs-meta {
-      display: flex; gap: 2rem;
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .cs-meta-item { display: flex; flex-direction: column; }
-    .cs-meta-item span:first-child {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
-    .cs-meta-item span:last-child {
-      font-size: 0.88rem;
-      color: var(--navy);
-      font-weight: 500;
-    }
-    .cs-outcomes { display: flex; gap: 2rem; }
-    .cs-outcome { display: flex; flex-direction: column; }
-    .cs-outcome-num {
-      font-family: var(--serif);
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--terracotta);
-      line-height: 1;
-    }
-    .cs-outcome-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
+  /* Other projects cards */
+  .other{background:var(--bg);padding:72px 0 40px!important}
+  .other .pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .other .pcard{padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .pimg{background:var(--tint);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:18px}
+  .pimg svg{width:100%;height:100%}
+  .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .pcard h4{margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+  .pcard .desc{margin:0;color:var(--ink-2)}
+  .pcard .role{margin:6px 0 0;font-size:.92rem;color:var(--ink-2)}
+  .pcard .role b{color:var(--ink);font-weight:700}
+  .pcard .live{margin-top:auto;padding-top:14px;font-family:var(--head);font-weight:700;color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--accent);text-decoration-thickness:3px;align-self:flex-start}
+  .pcard .live:hover{text-decoration-thickness:4px}
+  .pcard .live:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
+  .tag{display:inline-block;align-self:flex-start;background:var(--tint);color:var(--ink);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .pcard .soon{margin-top:auto;padding-top:14px;color:var(--ink-2);font-size:.95rem}
+  @media (max-width:900px){.other .pgrid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){
+    .other .pgrid{grid-template-columns:1fr}
+    [data-layout=mixed] .cs:first-child .cs-text{display:block}
+    [data-layout=mixed] .cs:first-child .cs-text .metrics{margin-top:20px;justify-content:flex-start}
+    [data-layout=mixed] .cs:first-child .cs-img{aspect-ratio:16/10;padding:20px}
+  }
 
-    .cs-image {
-      background: #e8e4de;
-      position: relative;
-      overflow: hidden;
-      min-height: 500px;
-    }
-    .cs-image img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: top;
-      transition: transform 0.5s ease;
-    }
-    .case-study:hover .cs-image img { transform: scale(1.02); }
+  /* ---- Links & buttons: tokens and states ---- */
+  .site,.states{--link:#2445DB;--link-hover:#2445DB;--ink-hover:#1A35B0;--ink-press:#142886;--disabled-bg:#F0F3F9;--disabled-ink:#64748B;--hover-tint:#E5EBFF}
+  /* text links */
+  .site a,.more{color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--link)!important;text-decoration-thickness:2px!important;text-underline-offset:5px;transition:color .15s,text-decoration-thickness .15s}
+  .site a:hover,.cs:hover .more,.is-hover.tlink{color:var(--link-hover);text-decoration-thickness:3px!important}
+  .site a:active,.is-active.tlink{color:var(--ink-press)}
+  .site a:focus-visible,.is-focus.tlink{outline:3px solid var(--link)!important;outline-offset:4px;border-radius:2px}
+  .cs h4 a{text-decoration:none}
+  .cs:hover h4 a,.cs:focus-within h4 a{text-decoration-line:underline}
+  .cs:focus-within{outline-color:var(--link)!important}
+  .metrics li:first-child .mv{box-shadow:inset 0 -.35em 0 color-mix(in srgb,var(--accent) 45%,transparent)}
 
-    /* Image placeholder */
-    .cs-placeholder {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 3rem;
-      background: linear-gradient(135deg, #1a3a6b 0%, #0f2444 60%, #1d4a7a 100%);
-      min-height: 500px;
-    }
-    .cs-placeholder-screen {
-      background: #fff;
-      border-radius: 4px;
-      width: 100%;
-      max-width: 340px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .mock-bar {
-      background: #0f2444;
-      padding: 0.6rem 1rem;
-      font-size: 0.65rem;
-      color: rgba(255,255,255,0.7);
-      letter-spacing: 0.05em;
-      font-family: var(--sans);
-    }
-    .mock-body { padding: 1.5rem; }
-    .mock-h {
-      font-family: var(--sans);
-      font-size: 1rem;
-      font-weight: 700;
-      color: #0f2444;
-      margin-bottom: 0.8rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid #0f2444;
-    }
-    .mock-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: #333;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.2rem;
-      margin-top: 0.8rem;
-    }
-    .mock-value { font-size: 0.72rem; color: #555; margin-bottom: 0.4rem; }
-    .mock-radio-group { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.6rem; }
-    .mock-radio {
-      display: flex; align-items: flex-start; gap: 0.5rem;
-      border: 1px solid #ccc;
-      padding: 0.5rem 0.6rem;
-      font-size: 0.65rem;
-      color: #333;
-      border-radius: 2px;
-    }
-    .mock-radio.active { border-color: #1a6aaa; background: #eaf3fb; }
-    .mock-radio-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      border: 2px solid #1a6aaa;
-      margin-top: 1px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .mock-radio.active .mock-radio-dot::after {
-      content: ''; width: 5px; height: 5px;
-      background: #1a6aaa; border-radius: 50%;
-    }
-    .mock-radio small { display: block; color: #888; font-size: 0.58rem; margin-top: 0.15rem; }
-    .mock-btns {
-      display: flex; justify-content: flex-end; gap: 0.5rem;
-      margin-top: 1rem; padding-top: 0.8rem;
-      border-top: 1px solid #eee;
-    }
-    .mock-btn {
-      font-size: 0.62rem; padding: 0.3rem 0.8rem;
-      border: 1px solid #0f2444;
-      font-family: var(--sans);
-      cursor: default;
-    }
-    .mock-btn.primary { background: #0f2444; color: #fff; border-color: #0f2444; }
-    .mock-caption {
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.5);
-      margin-top: 1.2rem;
-      text-align: center;
-    }
+  /* buttons */
+  .btn{font:inherit;font-family:var(--head);font-weight:700;font-size:1rem;line-height:1;padding:14px 22px;border-radius:999px;border:2px solid var(--ink);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,transform .05s;min-height:44px}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover,.btn-primary.is-hover{background:var(--ink-hover);border-color:var(--ink-hover)}
+  .btn-primary:active,.btn-primary.is-active{background:var(--ink-press);border-color:var(--ink-press);transform:translateY(1px)}
+  .btn-secondary{background:transparent;color:var(--ink)}
+  .btn-secondary:hover,.btn-secondary.is-hover{background:var(--hover-tint)}
+  .btn-secondary:active,.btn-secondary.is-active{background:#CFD9FF;transform:translateY(1px)}
+  .btn-secondary[aria-pressed=true],.btn-secondary.is-pressed{background:var(--ink);color:#fff}
+  .btn-secondary[aria-pressed=true]:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
+  .btn:focus-visible,.btn.is-focus{outline:3px solid var(--link);outline-offset:3px}
+  .btn:disabled,.btn.is-disabled{background:var(--disabled-bg);border-color:var(--disabled-bg);color:var(--disabled-ink);cursor:not-allowed;transform:none}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero .actions .btn{margin:0}
 
-    .cs-cta {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-    }
-    .cs-cta-link {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.82rem; font-weight: 500;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--terracotta-text);
-      transition: gap 0.2s, color 0.2s;
-    }
-    a.case-study:hover .cs-cta-link {
-      gap: 0.7rem;
-      color: var(--terracotta);
-    }
-    .cs-coming {
-      border: 1px dashed var(--rule);
-      border-radius: var(--radius);
-      padding: 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.5rem;
-    }
-    .cs-coming-left { }
-    .cs-coming-tag {
-      font-size: 0.72rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-    .cs-coming-title {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      color: var(--muted);
-      font-weight: 300;
-    }
-    .cs-badge {
-      font-size: 0.72rem; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 0.4rem 1rem;
-      border: 1px solid var(--rule);
-      color: var(--muted);
-    }
+  /* states sheet */
+  .states{--ink:#0F2444;--bg:#F1F2F4;--accent:#2445DB;max-width:1120px;margin:0 auto 64px;padding:0 24px;font-family:var(--body);color:#0F2444}
+  .states .panel{background:#fff;border-radius:12px;padding:32px}
+  .states h2{font-family:var(--head);font-size:1.4rem;margin:0 0 4px}
+  .states > .panel > p{margin:0 0 24px;color:#434F62;max-width:70ch}
+  .states table{border-collapse:collapse;width:100%;min-width:720px}
+  .states .btn{display:inline-flex;align-items:center;white-space:nowrap}
+  .states th,.states td{text-align:left;padding:14px 12px;border-top:1px solid #F0F3F9;vertical-align:middle}
+  .states thead th{border-top:0;font-family:var(--head);font-size:.92rem;color:#434F62}
+  .states tbody th{font-family:var(--head);font-weight:700;width:28%}
+  .states tbody th small{display:block;margin-top:4px;font-family:var(--body);font-weight:400;color:#434F62;font-size:.85rem}
+  .states td small{display:block;color:#434F62;margin-top:6px;font-size:.82rem}
+  .states .tlink{font-family:var(--head);font-weight:700;color:#0F2444;text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:5px}
+  .states .wrapx{overflow-x:auto}
+  .states .tlink.is-disabled{color:var(--disabled-ink);text-decoration-color:#B8C2D3}
+  .other .intro{margin:-8px 0 32px;max-width:62ch;font-size:1.08rem;color:var(--ink-2)}
+  .pimg.photo{padding:0;background:#fff;border-bottom:1px solid var(--line)}
+  .pimg.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 
-    /* ─── MORE PROJECTS SECTION ─── */
-    #more-projects {
-      background: var(--navy);
-      padding: 6rem clamp(1.5rem, 5vw, 4rem);
-    }
-    #more-projects .section-label { color: #f4a98f; }
-    #more-projects .section-heading { color: #fff; }
-    .mp-intro {
-      font-size: 0.97rem; color: #b8bec8;
-      max-width: 52ch; line-height: 1.75;
-      margin-top: 0.75rem; margin-bottom: 3rem;
-    }
-    .mp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-    .mp-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: border-color 0.25s, transform 0.25s;
-      text-decoration: none; color: inherit;
-    }
-    .mp-card:hover {
-      border-color: rgba(255,255,255,0.25);
-      transform: translateY(-4px);
-    }
-    .mp-thumb {
-      width: 100%; aspect-ratio: 16/9;
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden; position: relative;
-    }
-    .mp-thumb img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.4s ease; display: block;
-    }
-    .mp-card:hover .mp-thumb img { transform: scale(1.04); }
-    .mp-thumb-placeholder {
-      width: 100%; height: 100%; min-height: 140px;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 0.4rem;
-    }
-    .mp-thumb-placeholder span {
-      font-size: 0.65rem; color: rgba(255,255,255,0.2);
-      letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .mp-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-    .mp-tag {
-      font-size: 0.65rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #f4a98f; font-weight: 500;
-    }
-    .mp-title {
-      font-family: var(--serif); font-size: 1.05rem;
-      font-weight: 700; color: #fff; line-height: 1.3;
-    }
-    .mp-desc {
-      font-size: 0.82rem; color: #8d97a8;
-      line-height: 1.65; flex: 1;
-    }
-    .mp-meta {
-      padding-top: 1rem; margin-top: 0.75rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-direction: column; gap: 0.3rem;
-    }
-    .mp-role {
-      font-size: 0.72rem; color: #6d7a8a; letter-spacing: 0.03em;
-    }
-    .mp-impact {
-      font-size: 0.78rem; color: #b8bec8; font-weight: 500;
-    }
-    .mp-link {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      font-size: 0.72rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--terracotta);
-      margin-top: 0.75rem; transition: gap 0.2s;
-    }
-    .mp-card:hover .mp-link { gap: 0.55rem; }
-    .mp-placeholder-card {
-      background: rgba(255,255,255,0.02);
-      border: 1px dashed rgba(255,255,255,0.08);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 0.5rem; min-height: 260px;
-    }
-    .mp-placeholder-label {
-      font-size: 0.72rem; color: rgba(255,255,255,0.18);
-      letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    @media (max-width: 900px) { .mp-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .mp-grid { grid-template-columns: 1fr; } }
+  /* ---- Contact ---- */
+  .contact{--warm:#F1F2F4;background:var(--warm);color:var(--ink);padding:clamp(88px,12vw,148px) 0 clamp(72px,9vw,112px);position:relative;overflow:hidden}
+  .contact .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
+  .contact h2{font-family:var(--head);font-weight:800;font-size:clamp(2.9rem,7.4vw,5.75rem);line-height:.98;letter-spacing:-.045em;margin:0}
+  .contact h2 span{display:block;white-space:nowrap}
+  .contact h2 .l2{color:var(--ink-2);font-weight:700}
+  .contact .cbody p{margin:0;font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.6;color:var(--ink-2);max-width:42ch}
+  .contact .mail{display:inline-block;margin-top:36px;font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,1.9vw,1.4rem);letter-spacing:-.01em;color:var(--ink)!important;overflow-wrap:normal}
+  .contact .meta-links{list-style:none;margin:28px 0 0;padding:0;display:flex;gap:28px;flex-wrap:wrap}
+  .contact .meta-links a{font-weight:700;color:var(--ink)}
+  .contact .rule{height:1px;background:#2C3A55;margin:clamp(64px,8vw,104px) 0 24px}
+  .contact .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.95rem;color:var(--ink-2)}
+  .contact .foot p{margin:0}
+  .contact .sun2{position:absolute;right:9%;top:-70px;width:140px;height:140px;border-radius:50%;background:var(--accent);opacity:.9}
+  @media (max-width:760px){.contact .grid2{grid-template-columns:1fr;align-items:start}.contact .sun2{width:96px;height:96px;right:24px;top:-48px}}
+  .contact .mailrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}
+  .contact .mailrow .mail{margin-top:0}
+  .contact .copybtn{padding:10px 18px;font-size:.95rem}
+  .contact .copied{margin:10px 0 0;min-height:1.5em;font-size:.95rem;color:var(--ink-2)}
+  .contact .meta-links{margin-top:12px!important}
+  @media (max-width:520px){nav.top{flex-direction:column;align-items:flex-start;gap:12px}nav.top .name{white-space:nowrap}}
+  .hero{padding-bottom:clamp(72px,9vw,120px)}
+  /* Contact: Midnight */
+  .contact{background:#0F2444!important;color:#fff!important}
+  .contact h2{color:#fff}
+  .contact h2 .l2{color:#A9B4C7!important}
+  .contact .cbody p,.contact .foot,.contact .copied{color:#CBD3E1!important}
+  .contact a,.contact .mail{color:#fff!important;text-decoration-color:#9DB2FF!important}
+  .contact a:hover{color:#fff!important}
+  .contact .copybtn{color:#fff;border-color:#fff;background:transparent}
+  .contact .copybtn:hover{background:rgba(255,255,255,.12)}
+  .contact .copybtn:active{background:rgba(255,255,255,.2)}
+  .contact .rule{background:#2C3A55!important}
+  .contact :focus-visible{outline-color:#9DB2FF!important}
+  .contact .sun2{display:none}
+  /* Selected work: split (text left, large image right, image bleeds off the bottom) */
+  [data-layout=split] .cases{gap:clamp(64px,8vw,104px)}
+  [data-layout=split] .cs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+  [data-layout=split] .cs-img{order:2;aspect-ratio:16/10.5;padding:clamp(24px,3.2vw,40px) clamp(20px,3vw,36px) 0;border-radius:24px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+  [data-layout=split] .cs-img > img,[data-layout=split] .cs-img > svg{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:12px 12px 0 0!important;border:1px solid var(--line)!important;border-bottom:0!important;box-shadow:0 18px 40px -24px rgba(15,36,68,.45)!important;background:#fff}
+  [data-layout=split] .cs h4{font-size:clamp(1.75rem,2.6vw,2.25rem)}
+  [data-layout=split] .sum{margin-top:14px}
+  [data-layout=split] .metrics{margin-top:28px}
+  @media (max-width:860px){
+    [data-layout=split] .cs{grid-template-columns:1fr;gap:24px}
+    [data-layout=split] .cs-img{order:0;aspect-ratio:16/10.5;padding:20px 16px 0}
+  }
 
-    /* ─── PROCESS SECTION ─── */
-    #process { background: #f0ece4; }
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-    .process-item {
-      background: var(--card-bg);
-      padding: 2.5rem 1.8rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--rule);
-    }
-    .process-num {
-      font-family: var(--serif);
-      font-size: 3rem;
-      font-weight: 300;
-      color: var(--rule);
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-    .process-name {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--navy);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-    .process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  /* ---------- Interaction review ---------- */
+  /* Focus outlines show for keyboard only, never after a mouse click */
+  .cs:focus-within{outline:none!important}
+  .cs:has(a:focus-visible){outline:3px solid var(--link)!important;outline-offset:8px;border-radius:24px}
+  .cs h4 a:focus-visible{outline:none!important}
 
-    /* ─── RESUME ─── */
-    #resume {
-      background: var(--terracotta-dark); /* white text = 7.2:1 AAA */
-      color: #fff;
-      text-align: center;
-    }
-    #resume .section-label { color: #f4c4b4; } /* 7.1:1 on terracotta-dark AAA */
-    #resume .section-heading { color: #fff; margin-bottom: 1rem; }
-    .resume-sub { color: #f4c4b4; margin-bottom: 2.5rem; max-width: 46ch; margin-left: auto; margin-right: auto; }
-    .btn-resume {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      background: #fff;
-      color: var(--terracotta);
-      padding: 0.9rem 2.2rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-resume:hover { background: var(--navy); color: #fff; }
+  /* Selected work: the whole row reacts, including the image under the mouse */
+  .cs{cursor:pointer}
+  .cs-img{transition:background-color .2s ease}
+  .cs-img > img,.cs-img > svg{transition:transform .3s ease,box-shadow .3s ease}
+  .more{transition:color .15s,text-decoration-thickness .15s}
+  @media (hover:hover){
+    .cs:hover .cs-img{background:#E5EBFF}
+    .cs:hover .cs-img > img,.cs:hover .cs-img > svg{transform:translateY(-8px);box-shadow:0 26px 48px -26px rgba(15,36,68,.55)!important}
+    .cs:hover h4 a{text-decoration-line:underline;text-decoration-color:var(--link)}
+    .cs:hover .more{color:var(--link-hover);text-decoration-thickness:4px!important}
+  }
+  .cs:active .cs-img > img,.cs:active .cs-img > svg{transform:translateY(-3px)}
 
-    /* ─── CONTACT ─── */
-    #contact { background: var(--cream); }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-left .section-heading { margin-bottom: 1rem; }
-    .contact-sub { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.75; }
-    .contact-email {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      color: var(--terracotta);
-      font-style: italic;
-    }
-    .contact-right { padding-top: 1rem; }
+  /* Other projects: whole card is clickable when it has a live link */
+  .other .pcard{position:relative;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+  .pcard .live{display:inline-flex;align-items:center;gap:6px}
+  .pcard .live::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .pcard .ext{width:14px;height:14px;flex:none}
+  .pimg.photo img{transition:transform .35s ease}
+  .other .pcard:has(.live){cursor:pointer}
+  @media (hover:hover){
+    .other .pcard:has(.live):hover{border-color:#A9B4C7;box-shadow:0 18px 36px -24px rgba(15,36,68,.45);transform:translateY(-4px)}
+    .other .pcard:has(.live):hover .pimg.photo img{transform:scale(1.03)}
+    .other .pcard:has(.live):hover h4{text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:4px}
+    .other .pcard:has(.live):hover .live{color:var(--link-hover);text-decoration-thickness:4px!important}
+  }
+  .other .pcard:has(.live):active{transform:translateY(-1px)}
+  .pcard .live:focus-visible{outline:none!important}
+  .other .pcard:has(.live:focus-visible){outline:3px solid var(--link);outline-offset:4px}
+  .pimg.photo{overflow:hidden}
 
-    form { display: flex; flex-direction: column; gap: 1.2rem; }
-    label {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-    input, textarea {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--rule);
-      padding: 0.6rem 0;
-      font-family: var(--sans);
-      font-size: 0.95rem;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s;
-      -webkit-appearance: none;
-    }
-    input:focus, textarea:focus { border-color: var(--terracotta); }
-    textarea { min-height: 100px; resize: vertical; }
-    .btn-send {
-      align-self: flex-start;
-      background: var(--navy);
-      color: #fff;
-      padding: 0.85rem 2rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      font-family: var(--sans);
-      transition: background 0.2s;
-    }
-    .btn-send:hover { background: var(--terracotta); }
+  /* Nav links: clear hover */
+  nav.top a:hover{color:var(--link-hover)}
 
-    /* ─── FOOTER ─── */
-    footer {
-      border-top: 1px solid var(--rule);
-      padding: 2rem clamp(1.5rem, 5vw, 4rem);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .footer-name {
-      font-family: var(--serif);
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
-    .footer-links a {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--terracotta); }
+  @media (prefers-reduced-motion:reduce){
+    .cs:hover .cs-img > img,.cs:hover .cs-img > svg,.other .pcard:hover,.other .pcard:hover .pimg.photo img,.cs:active .cs-img > img{transform:none!important}
+  }
 
-    /* ─── SCREEN GALLERY ─── */
-    .cs-gallery {
-      position: relative;
-      background: #0f1e38;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 2.5rem 2rem 1.5rem;
-      min-height: 520px;
-    }
-    .gallery-inner { position: relative; flex: 1; }
-    .gallery-screen {
-      display: none;
-      animation: fadeSlide 0.35s ease;
-    }
-    .gallery-screen--active { display: block; }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: none; }
-    }
-    .gallery-screen img {
-      width: 100%;
-      border-radius: 3px;
-      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
-    }
-    .gallery-controls {
-      display: flex; gap: 0.5rem;
-      margin-top: 1.2rem;
-      justify-content: center;
-    }
-    .gallery-btn {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: rgba(255,255,255,0.5);
-      font-family: var(--sans);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      padding: 0.35rem 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .gallery-btn:hover,
-    .gallery-btn.active {
-      border-color: var(--terracotta);
-      color: var(--terracotta);
-    }
-    .gallery-label {
-      text-align: center;
-      margin-top: 0.6rem;
-    }
-    .gallery-caption {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.35);
-      letter-spacing: 0.06em;
-    }
+  /* ---- Palette update: AAA ---- */
+  .btn-primary,a.btn-primary{background:#2445DB!important;border-color:#2445DB!important;color:#fff!important}
+  .btn-primary:hover,a.btn-primary:hover{background:#1A35B0!important;border-color:#1A35B0!important}
+  .btn-primary:active,a.btn-primary:active{background:#142886!important;border-color:#142886!important}
+  .metrics li:first-child .mv,.impact li:first-child strong,.impact div:first-child strong{box-shadow:inset 0 -.32em 0 color-mix(in srgb,#2445DB 35%,transparent)!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
+  .tag.inprog,.tag:not(.plain){}
+  .frame{max-width:none!important;margin:0!important;padding:0!important}
+  .site{border-radius:0!important}
+  .wrap{max-width:1120px!important;padding:0 32px!important}
+  @media (max-width:600px){.wrap{padding:0 20px!important}}
+  .other .tag{background:#E5EBFF;color:#2445DB}
+  .cs-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+  .cs-actions .more{margin:0!important}
+  .live2{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;color:var(--ink)!important;text-decoration:underline;text-decoration-color:#2445DB;text-decoration-thickness:2px;text-underline-offset:5px}
+  .live2:hover{color:#2445DB!important;text-decoration-thickness:4px}
+  .live2:active{color:#142886!important}
+  .live2:focus-visible{outline:3px solid #2445DB!important;outline-offset:4px;border-radius:2px}
+  .live2 .ext{width:14px;height:14px}
+  .internal{font-size:.95rem;color:var(--ink-2)}
 
-    /* ─── SCROLL REVEAL ─── */
-    /* Content visible by default — JS adds animation as enhancement */
-    .js-ready .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .js-ready .reveal.visible { opacity: 1; transform: none; }
-    .js-ready .reveal-delay-1 { transition-delay: 0.1s; }
-    .js-ready .reveal-delay-2 { transition-delay: 0.2s; }
-    .js-ready .reveal-delay-3 { transition-delay: 0.3s; }
+  /* ---- Impact tiles ---- */
+  .metrics,.impact,.results{list-style:none;padding:0;display:grid!important;gap:12px!important}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:28px!important;max-width:460px}
+  .metrics li,.impact li,.results li{position:relative;background:#F1F2F4;border:0!important;border-radius:16px;padding:20px 20px 18px 24px!important;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .metrics li::before,.impact li::before,.results li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#2445DB}
+  .metrics li:nth-child(2)::before,.impact li:nth-child(2)::before,.results li:nth-child(2)::before{background:#2445DB}
+  .impact li:nth-child(3)::before,.results li:nth-child(3)::before{background:#2445DB}
+  .results li:nth-child(4)::before{background:#0F2444}
+  .metrics .mv,.impact strong,.results strong{font-family:var(--head);font-weight:800;font-size:clamp(1.75rem,2.6vw,2.25rem)!important;letter-spacing:-.03em;line-height:1.1;color:#0F2444;box-shadow:none!important}
+  .metrics .ml,.impact span,.results p{color:#434F62;font-size:.98rem;margin:0!important;line-height:1.45}
+  .metrics li:first-child .mv,.impact li:first-child strong,.results li:first-child strong,.impact div:first-child strong{box-shadow:none!important}
+  .metrics .mv,.impact strong{white-space:nowrap}
+  @media (max-width:600px){.metrics .mv,.impact strong,.results strong{font-size:1.5rem!important}.metrics li{padding:16px 14px 14px 18px!important}}
 
-    /* ─── RESPONSIVE ─── */
-    /* ─── HAMBURGER BUTTON ─── */
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      border-radius: 2px;
-      /* visible focus ring for keyboard users */
-      outline: 2px solid transparent;
-      outline-offset: 3px;
-      transition: outline-color 0.2s;
-    }
-    .nav-toggle:focus-visible {
-      outline-color: var(--terracotta);
-    }
-    .hamburger-bar {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--navy);
-      border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-      transform-origin: center;
-    }
-    /* Animate to X when open */
-    .nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    .nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    .nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
+  /* ---- One accent only: blue ---- */
+  .metrics li::before,.impact li::before,.results li::before,
+  .metrics li:nth-child(n)::before,.impact li:nth-child(n)::before,.results li:nth-child(n)::before{background:#2445DB!important}
+  .toc a[aria-current="true"]{border-left-color:#2445DB!important}
+  .quote,.pull{border-left-color:#2445DB!important}
+  .other .tag,.tag{background:#E5EBFF!important;color:#2445DB!important}
+  /* Other projects: consistent framed screenshots */
+  .other .pimg.photo{background:#F0F3F9;padding:20px 20px 0;aspect-ratio:16/10;display:block;border-bottom:1px solid var(--line)}
+  .other .pimg.photo img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:8px 8px 0 0;border:1px solid #DCE2EA;border-bottom:0;box-shadow:0 10px 24px -16px rgba(15,36,68,.45);background:#fff}
+  @media (hover:hover){.other .pcard:has(.live):hover .pimg.photo img{transform:translateY(-4px)}}
 
-    /* ─── MOBILE MENU DRAWER ─── */
-    .mobile-menu {
-      position: fixed;
-      top: 0; right: 0;
-      width: min(320px, 85vw);
-      height: 100dvh;
-      background: var(--cream);
-      border-left: 1px solid var(--rule);
-      z-index: 200;
-      padding: 6rem 2.5rem 3rem;
-      transform: translateX(100%);
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow-y: auto;
-    }
-    .mobile-menu:not([hidden]) {
-      display: block; /* override hidden */
-    }
-    .mobile-menu.is-open {
-      transform: translateX(0);
-    }
-    .mobile-menu ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .mobile-link {
-      display: block;
-      padding: 1.1rem 0;
-      font-family: var(--serif);
-      font-size: 1.7rem;
-      font-weight: 300;
-      color: var(--navy);
-      border-bottom: 1px solid var(--rule);
-      transition: color 0.2s, padding-left 0.2s;
-      outline: 2px solid transparent;
-      outline-offset: 3px;
-    }
-    .mobile-link:hover { color: var(--terracotta); padding-left: 0.5rem; }
-    .mobile-link:focus-visible { outline-color: var(--terracotta); }
+  /* ===== Selected work: editorial layout ===== */
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .work{background:#fff!important;padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px)!important}
+  .work h3#work-h{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:800;letter-spacing:-.02em;margin:0 0 clamp(8px,2vw,16px)}
+  .projs{display:block}
+  .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"text media" "metrics metrics";column-gap:clamp(40px,6vw,88px);row-gap:clamp(28px,3.5vw,40px);align-items:center;padding:clamp(48px,7vw,96px) 0;border-top:1px solid #DCE2EA}
+  .proj:first-child{border-top:0;padding-top:clamp(24px,3vw,40px)}
+  .proj.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"media text" "metrics metrics"}
+  .p-text{grid-area:text;max-width:46ch}
+  .p-media{grid-area:media}
+  .p-metrics{grid-area:metrics}
+  .proj h4{margin:0;font-family:var(--head);font-weight:800;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.03em;color:#0F2444}
+  .p-desc{margin:16px 0 0;font-size:clamp(1.05rem,1.3vw,1.15rem);line-height:1.6;color:#434F62}
+  .p-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:24px}
+  .pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--head);font-weight:700;font-size:1rem;color:#0F2444!important;text-decoration:underline;text-decoration-color:#2445DB!important;text-decoration-thickness:2px!important;text-underline-offset:6px;transition:color .15s,text-decoration-thickness .15s}
+  .pl:hover{color:#2445DB!important;text-decoration-thickness:3px!important}
+  .pl:active{color:#142886!important}
+  .pl:focus-visible{outline:3px solid #2445DB!important;outline-offset:3px;border-radius:2px}
+  .pl svg{width:15px;height:15px;flex:none}
+  .pl-main .arr{transition:transform .15s}
+  .pl-main:hover .arr{transform:translateX(3px)}
+  .pl-note{margin:0;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem;color:#434F62}
+  .p-media{display:block;aspect-ratio:16/11;background:#F1F2F4;border-radius:8px;padding:clamp(18px,2.6vw,32px) clamp(18px,2.6vw,32px) 0;overflow:hidden}
+  .p-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;border:1px solid #DCE2EA;border-bottom:0;border-radius:6px 6px 0 0;background:#fff;transition:transform .3s ease}
+  .proj:hover .p-media img{transform:translateY(-6px)}
+  .p-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding-top:24px;border-top:1px solid #DCE2EA}
+  .p-metrics div{margin:0}
+  .p-metrics dd{margin:0;display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:3px solid #2445DB}
+  .p-metrics div:last-child dd{border-left-color:#DCE2EA}
+  .pm-v{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;color:#0F2444}
+  .pm-role{font-family:var(--head);font-weight:700;font-size:1rem;line-height:1.75;color:#0F2444}
+  .pm-l{font-size:.98rem;line-height:1.45;color:#434F62}
+  @media (max-width:1024px){
+    .proj,.proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px}
+  }
+  @media (max-width:760px){
+    .proj,.proj.flip{grid-template-columns:1fr;grid-template-areas:"text" "media" "metrics";row-gap:24px}
+    .p-text{max-width:none}
+    .p-metrics{grid-template-columns:1fr 1fr;gap:20px}
+    .p-metrics div:last-child{grid-column:1 / -1}
+  }
+  @media (max-width:340px){.p-metrics{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.p-media img,.pl-main .arr{transition:none}.proj:hover .p-media img,.pl-main:hover .arr{transform:none}}
 
-    /* ─── OVERLAY ─── */
-    .mobile-overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(15, 36, 68, 0.5);
-      z-index: 150;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    .mobile-overlay.is-visible {
-      display: block;
-    }
-    .mobile-overlay.is-open {
-      opacity: 1;
-    }
+  /* ===== Selected work: stacked showcase ===== */
+  .proj2{padding:clamp(48px,7vw,96px) 0;border-top:1px solid #DCE2EA}
+  .proj2:first-child{border-top:0;padding-top:clamp(24px,3vw,40px)}
+  .p2-head{max-width:68ch}
+  .p2-head h4{margin:0;font-family:var(--head);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.1;letter-spacing:-.03em}
+  .p2-head h4 a{color:#0F2444!important;text-decoration:none!important}
+  .p2-head h4 a:hover{text-decoration:underline!important;text-decoration-color:#2445DB!important;text-decoration-thickness:3px!important;text-underline-offset:8px}
+  .p2-head h4 a:focus-visible{outline:3px solid #2445DB;outline-offset:4px;border-radius:2px}
+  .p2-desc{margin:14px 0 0;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;color:#434F62}
+  .p2-fig{margin:clamp(24px,3vw,36px) 0 0}
+  .p2-media{aspect-ratio:16/9;background:#F1F2F4;border-radius:12px;padding:clamp(20px,4vw,48px) clamp(20px,4vw,48px) 0;overflow:hidden}
+  .p2-media img{display:block;width:100%;height:auto;border:1px solid #DCE2EA;border-bottom:0;border-radius:6px 6px 0 0;background:#fff;transition:transform .3s ease}
+  .p2-media.multi{display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start;justify-content:center}
+  .p2-media.multi img{width:auto;flex:1 1 0;min-width:0;border-bottom:1px solid #DCE2EA;border-radius:6px}
+  .p2-media.multi img:nth-child(1){flex-grow:1.2}
+  .proj2:hover .p2-media img{transform:translateY(-6px)}
+  .p2-fig figcaption{margin-top:12px;font-size:.95rem;color:#434F62}
+  .p2-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(24px,3vw,36px) 0 0;padding:0}
+  .p2-metrics div{margin:0}
+  .p2-metrics dd{margin:0;display:flex;flex-direction:column;gap:6px;padding-left:16px;border-left:3px solid #2445DB}
+  .p2-metrics div:last-child dd{border-left-color:#DCE2EA}
+  .p2-metrics .pm-v{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+  .p2-links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;margin-top:clamp(24px,3vw,32px);padding-top:16px;border-top:1px solid #DCE2EA}
+  .p2-links .pl{font-size:1.05rem}
+  @media (max-width:760px){
+    .p2-media{aspect-ratio:auto}
+    .p2-media.multi{aspect-ratio:4/3}
+    .p2-metrics{grid-template-columns:1fr 1fr;gap:20px}
+    .p2-metrics div:last-child{grid-column:1 / -1}
+    .p2-links{flex-direction:column;align-items:flex-start;gap:0}
+  }
+  @media (max-width:340px){.p2-metrics{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.p2-media img{transition:none}.proj2:hover .p2-media img{transform:none}}
 
-    /* ─── SKIP LINK (accessibility) ─── */
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 1rem;
-      background: var(--terracotta);
-      color: #fff;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      z-index: 9999;
-      border-radius: 0 0 4px 4px;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 0; }
+  /* ===== Selected work: summary + actions (new palette) ===== */
+  .p2-media{background:#F0F3F9!important}
+  .p2-sum{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin:clamp(28px,3.5vw,40px) 0 0;padding:clamp(24px,3vw,32px) 0 0;border-top:1px solid #DCE2EA}
+  .p2-sum > div{margin:0;padding:0 clamp(20px,3vw,40px);border-left:1px solid #DCE2EA;display:flex;flex-direction:column;gap:10px}
+  .p2-sum > div:first-child{padding-left:0;border-left:0}
+  .p2-sum dt{font-family:var(--body);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62;display:flex;align-items:center;gap:8px}
+  .ps-key dt::before{content:"";width:8px;height:8px;border-radius:50%;background:#9DB2FF;flex:none}
+  .p2-sum dd{margin:0;display:flex;flex-direction:column;gap:6px}
+  .ps-v{font-family:var(--head);font-weight:800;font-size:clamp(2.25rem,4.2vw,3.25rem);line-height:1;letter-spacing:-.035em;color:#2445DB;white-space:nowrap}
+  .ps-v2{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;color:#0F2444}
+  .ps-v3{font-family:var(--head);font-weight:700;font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.3;color:#0F2444}
+  .ps-l{font-size:.98rem;line-height:1.5;color:#434F62;max-width:30ch}
+  .p2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:clamp(28px,3.5vw,40px)}
+  .p2-btn{display:inline-flex!important;align-items:center;gap:10px;min-height:48px;padding:14px 24px!important;text-decoration:none!important;font-size:1rem}
+  .p2-btn svg{width:16px;height:16px;flex:none;transition:transform .15s}
+  .p2-btn.btn-primary:hover .arr{transform:translateX(3px)}
+  .p2-btn.btn-secondary{background:transparent;color:#2445DB!important;border-color:#2445DB}
+  .p2-btn.btn-secondary:hover{background:#E5EBFF;color:#1A35B0!important;border-color:#1A35B0}
+  .p2-btn.btn-secondary:active{background:#CFD9FF;color:#142886!important;border-color:#142886;transform:translateY(1px)}
+  .p2-btn:focus-visible{outline:3px solid #2445DB!important;outline-offset:3px}
+  .p2-note{margin:0;min-height:48px;display:inline-flex;align-items:center;padding:0 8px;font-size:.95rem;color:#434F62}
+  @media (max-width:760px){
+    .p2-media{aspect-ratio:auto!important}.p2-media.multi{aspect-ratio:4/3!important}
+    .p2-sum{grid-template-columns:1fr 1fr;row-gap:28px}
+    .p2-sum > div:first-child{grid-column:1 / -1;padding-bottom:4px}
+    .p2-sum > div:nth-child(2){padding-left:0;border-left:0}
+    .p2-actions{flex-direction:column;align-items:stretch}
+    .p2-btn{justify-content:center}
+    .p2-note{justify-content:center}
+  }
+  @media (max-width:420px){
+    .p2-sum{grid-template-columns:1fr}
+    .p2-sum > div{padding-left:0!important;border-left:0!important}
+  }
+  @media (prefers-reduced-motion:reduce){.p2-btn svg{transition:none}.p2-btn.btn-primary:hover .arr{transform:none}}
+  ::selection{background:#CFD9FF;color:#0F2444}
 
-    /* ─── GLOBAL FOCUS STYLES ─── */
-    :focus-visible {
-      outline: 2px solid var(--terracotta);
-      outline-offset: 3px;
-    }
+  /* Cool palette: brand blue for large/non-text marks; framed panels get a hairline so they read on white */
+  .ps-v{color:#2445DB!important}
+  .ps-key dt::before{background:#2445DB!important}
+  .sk-ic{color:#2445DB!important}
+  .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DCE2EA}
+  :focus-visible{outline-color:#2445DB}
+  .tag{color:#1C39BD!important}
 
-    @media (max-width: 860px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .case-study, .case-study.reverse { grid-template-columns: 1fr; }
-      .case-study.reverse .cs-image { order: 0; }
-      .cs-image { min-height: 280px; }
-      .cs-placeholder { min-height: 280px; }
-      .process-grid { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .nav-links { display: none; }
-      .nav-toggle { display: flex; }
-    }
-    @media (max-width: 540px) {
-      .process-grid { grid-template-columns: 1fr; }
-      .cs-meta { flex-wrap: wrap; gap: 1rem; }
-    }
-  </style>
+  /* Selected work: full-width images, no frame */
+  .p2-media,.p2-media.multi{background:none!important;padding:0!important;box-shadow:none!important;border-radius:12px;overflow:visible;aspect-ratio:auto!important}
+  .p2-media:not(.multi) img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;border:1px solid #DCE2EA!important;border-radius:12px!important}
+  .p2-media.multi{gap:clamp(12px,2vw,20px)}
+  .p2-media.multi img{border:1px solid #DCE2EA!important;border-radius:12px!important}
+  .proj2:hover .p2-media img{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,36,68,.10)}
+  .p2-media img{transition:transform .3s ease,box-shadow .3s ease}
+  @media (max-width:760px){.p2-media.multi{overflow-x:visible}}
+
+  /* Sanitation: three screens at identical widths */
+  .p2-media.multi img{flex:1 1 0!important;width:0!important;min-width:0}
+  .p2-media.multi img:nth-child(1){flex-grow:1!important}
+
+  .p2-media.multi{aspect-ratio:16/9!important;align-items:stretch!important}
+  .p2-media.multi img{height:100%!important;object-fit:contain;object-position:top center;background:#fff}
+  @media (max-width:760px){.p2-media.multi{aspect-ratio:4/3!important}}
+
+  /* ===== Selected work refinement (Nov 24) ===== */
+  .work{--sw-navy:#0F2444;--sw-blue:#2445DB;--sw-line:#DCE2EA;--sw-ink2:#434F62;font-family:"Inter",system-ui,sans-serif}
+  .work h3#work-h{font-family:"Inter Tight","Inter",sans-serif}
+  .work .projs{display:flex;flex-direction:column;gap:clamp(72px,9vw,120px)}
+  .work .proj2{display:block!important;margin:0!important;padding:0!important;border:0!important;max-width:none}
+  .work .proj2 + .proj2{padding-top:clamp(72px,9vw,120px)!important;border-top:1px solid var(--sw-line)!important}
+  .work .p2-head{display:block!important;margin:0 0 32px!important;max-width:760px}
+  .work .p2-head h4{font-family:"Inter Tight","Inter",sans-serif;font-weight:700;font-size:clamp(2rem,3.6vw,2.625rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;color:var(--sw-navy)}
+  .work .p2-head h4 a{color:inherit}
+  .work .p2-desc{font-size:clamp(1.0625rem,1.3vw,1.125rem);line-height:1.6;color:var(--sw-ink2);margin:0;max-width:62ch}
+  .work .p2-fig{margin:0!important}
+  .work .p2-fig figcaption{font-size:.84rem;line-height:1.5;color:var(--sw-ink2);margin-top:12px}
+  .work .p2-media:not(.multi){aspect-ratio:3/2!important;border-radius:12px;overflow:hidden!important;border:1px solid var(--sw-line);background:#fff!important;padding:0!important}
+  .work .p2-media:not(.multi) img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover;object-position:top center;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+  .work .proj2:hover .p2-media:not(.multi){box-shadow:0 12px 28px rgba(15,36,68,.10)}
+  .work .p2-media{transition:box-shadow .3s ease}
+  .p2-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+  .p2-steps:focus-visible{outline:3px solid var(--sw-blue);outline-offset:4px;border-radius:12px}
+  .st-label{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.9375rem;font-weight:600;color:var(--sw-navy)}
+  .st-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#E5EBFF;color:#1C39BD;font-size:.8125rem;font-weight:700;flex:none}
+  .st-shot{border:1px solid var(--sw-line);border-radius:12px;overflow:hidden;background:#fff;transition:box-shadow .3s ease}
+  .st-shot img{display:block;width:100%;height:auto}
+  .work .proj2:hover .st-shot{box-shadow:0 12px 28px rgba(15,36,68,.10)}
+  .work .p2-sum{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto auto;margin:40px 0 0!important;padding:32px 0 0!important;border-top:1px solid var(--sw-line)!important;row-gap:0}
+  .work .p2-sum > div{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;row-gap:10px;padding:0 32px!important;border-left:1px solid var(--sw-line)!important;margin:0}
+  .work .p2-sum > div:first-child{padding-left:0!important;border-left:0!important}
+  .work .p2-sum dd{display:contents}
+  .work .p2-sum dt{font-family:"Inter",sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sw-ink2);margin:0;align-self:start}
+  .work .ps-key dt::before{background:var(--sw-blue)!important}
+  .work .ps-v{font-family:"Inter Tight","Inter",sans-serif;font-weight:700;font-size:clamp(2.5rem,4.4vw,3.25rem);line-height:1;letter-spacing:-.03em;color:var(--sw-blue)!important;align-self:end;white-space:nowrap}
+  .work .ps-v.is-long{font-size:clamp(2rem,3.3vw,2.5rem)}
+  .work .ps-v2{font-family:"Inter Tight","Inter",sans-serif;font-weight:700;font-size:clamp(1.5rem,2.2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;color:var(--sw-navy);align-self:end}
+  .work .ps-v3{font-family:"Inter",sans-serif;font-weight:600;font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.35;color:var(--sw-navy);align-self:end}
+  .work .ps-l{font-size:clamp(.875rem,1.1vw,.9375rem);line-height:1.5;color:var(--sw-ink2);max-width:28ch;align-self:start}
+  .work .p2-actions{margin-top:40px!important;gap:12px 16px!important}
+  .work .p2-btn{font-family:"Inter",sans-serif;font-weight:600;font-size:1rem;min-height:48px;padding:0 24px!important;border-radius:999px!important;border-width:2px!important;border-style:solid!important}
+  .work .p2-btn.btn-primary{background:var(--sw-blue)!important;border-color:var(--sw-blue)!important;color:#fff!important}
+  .work .p2-btn.btn-primary:hover{background:#1A35B0!important;border-color:#1A35B0!important}
+  .work .p2-btn.btn-primary:active{background:#142886!important;border-color:#142886!important}
+  .work .p2-btn.btn-secondary{background:transparent!important;border-color:var(--sw-blue)!important;color:var(--sw-blue)!important}
+  .work .p2-btn.btn-secondary:hover{background:#E5EBFF!important;border-color:#1A35B0!important;color:#1A35B0!important}
+  .work .p2-btn.btn-secondary:active{background:#CFD9FF!important;color:#142886!important}
+  .work .p2-btn:focus-visible{outline:3px solid var(--sw-blue)!important;outline-offset:3px}
+  .work .p2-note{font-size:.9375rem;color:var(--sw-ink2);min-height:48px}
+  @media (max-width:900px){
+    .work .p2-sum > div{padding:0 20px!important}
+  }
+  @media (max-width:760px){
+    .work .p2-sum{grid-template-columns:1fr 1fr!important;row-gap:32px}
+    .work .p2-sum > div:first-child{grid-column:1 / -1}
+    .work .p2-sum > div:nth-child(2){padding-left:0!important;border-left:0!important}
+    .p2-steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-right:-20px;padding-right:20px;scrollbar-width:thin}
+    .p2-steps li{flex:0 0 78%;scroll-snap-align:start}
+    .work .p2-actions{flex-direction:column;align-items:stretch}
+    .work .p2-btn{justify-content:center}
+  }
+  @media (max-width:480px){
+    .work .p2-sum{grid-template-columns:1fr!important}
+    .work .p2-sum > div{padding:0!important;border-left:0!important}
+    .work .p2-media:not(.multi){aspect-ratio:4/3!important}
+  }
+  @media (prefers-reduced-motion:reduce){.st-shot,.work .p2-media{transition:none}}
+  .work h3#work-h{margin:0 0 clamp(40px,5vw,64px)!important}
+  .swipe-hint{display:none}
+  @media (max-width:760px){.swipe-hint{display:inline}}
+  .work .p2-media:not(.multi) img[src*="email-focus"]{object-position:center}
+
+  /* ===== Hero refinement (Nov 24) ===== */
+  .hero{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)!important;background:#F1F2F4}
+  .hero h2{font-family:"Inter Tight","Inter",sans-serif!important;font-weight:700!important;font-size:clamp(2.5rem,6.6vw,5.25rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:#0F2444;max-width:none!important;text-wrap:balance}
+  .hero h2 span{display:block}
+  .hero p{font-family:"Inter",sans-serif!important;font-size:clamp(1.125rem,1.5vw,1.25rem)!important;line-height:1.6!important;color:#434F62!important;max-width:36em!important;margin:28px 0 0!important}
+  .hero .actions{margin-top:36px!important}
+  .hero-cta{display:inline-flex!important;align-items:center;gap:10px;font-family:"Inter",sans-serif!important;font-weight:600!important;font-size:1rem!important;min-height:52px;padding:0 28px!important;border-radius:999px!important;background:#2445DB!important;border:2px solid #2445DB!important;color:#fff!important;text-decoration:none!important}
+  .hero-cta svg{width:16px;height:16px;transition:transform .15s ease}
+  .hero-cta:hover{background:#1A35B0!important;border-color:#1A35B0!important}
+  .hero-cta:hover svg{transform:translateY(2px) rotate(90deg)}
+  .hero-cta:active{background:#142886!important;border-color:#142886!important}
+  .hero-cta:focus-visible{outline:3px solid #2445DB!important;outline-offset:3px}
+  html{scroll-behavior:smooth}
+  #work{scroll-margin-top:16px}
+  @media (max-width:760px){
+    .hero h2 span{display:inline}
+    .hero p{margin-top:20px!important}
+    .hero .actions{margin-top:28px!important}
+  }
+  @media (max-width:480px){.hero-cta{width:100%;justify-content:center}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-cta svg{transition:none}.hero-cta:hover svg{transform:none}}
+</style>
 </head>
 <body>
 
-  <!-- ── SKIP LINK ── -->
-  <a href="#hero" class="skip-link">Skip to main content</a>
+<div class="frame">
+ <div class="site" id="site" data-palette="ink">
+  <div class="wrap"><nav class="top" aria-label="Preview navigation"><span class="name">Juliana Donovan Agudelo</span><ul><li><a href="#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul></nav></div>
 
-  <!-- ── NAV ── -->
-  <nav aria-label="Main navigation">
-    <a href="#hero" class="nav-logo">Juliana Donovan Agudelo</a>
+  <header class="hero">
+    <div class="wrap">
+      <h2><span>Designing simple,</span> <span>accessible experiences</span> <span>for complex systems.</span></h2>
+      <p>I'm a Boston-based Senior UX/UI Designer with experience designing digital products and services. I connect user needs, business goals, and technology to turn complex problems into simple, accessible experiences.</p>
+      <div class="actions"><a class="btn btn-primary hero-cta" href="#work">View my work<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </header>
 
-    <!-- Desktop links -->
-    <ul class="nav-links" role="list">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#more-projects">More projects</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#resume">Résumé</a></li>
-      <li><a href="#contact">Contact</a></li>
+  <section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
+    <h3 id="work-h">Selected work</h3>
+    <div class="projs">
+      <article class="proj2" aria-labelledby="p-ai">
+        <header class="p2-head">
+          <h4 id="p-ai"><a href="ai-search.html">AI-Powered Search</a></h4>
+          <p class="p2-desc">Helping residents find answers more easily through AI-powered search on Boston.gov.</p>
+        </header>
+        <figure class="p2-fig">
+          <div class="p2-media" role="img" aria-label="Boston.gov search with a question box and suggested questions, above the AI answer to “How do I pay a parking ticket?” summarizing the four ways to pay"><img src="images/ai/search-answer.jpg" width="1600" height="1067" alt="" loading="lazy"></div>
+          <figcaption>Search and AI-generated answer on Boston.gov</figcaption>
+        </figure>
+        <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">+23.9 pts</span><span class="ps-l">increase in positive feedback on AI answers</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">Site-wide</span><span class="ps-l">expanded from a one-office pilot to all of Boston.gov</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">Lead UX/UI Designer</span><span class="ps-l">2025</span></dd></div></dl>
+        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="ai-search.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: AI-Powered Search</span></a><a class="btn btn-secondary p2-btn" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" target="_blank" rel="noopener">View live experience<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for AI-Powered Search (opens Boston.gov in a new tab)</span></a></div>
+      </article>
+      <article class="proj2" aria-labelledby="p-cn">
+        <header class="p2-head">
+          <h4 id="p-cn"><a href="chosen-name.html">Chosen Name</a></h4>
+          <p class="p2-desc">Simplifying a manual, multi-team process with a self-service workflow that helps City of Boston employees submit and manage chosen name requests.</p>
+        </header>
+        <figure class="p2-fig">
+          <div class="p2-media" role="img" aria-label="Chosen Name email step in Access Boston: keep the current email or use a new one that matches the chosen name"><img src="images/chosen-name/email-focus.jpg" width="1155" height="770" alt="" loading="lazy"></div>
+          <figcaption>Email step in Access Boston</figcaption>
+        </figure>
+        <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v is-long">Weeks → 40 sec</span><span class="ps-l">time to update a chosen name</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">1,000+ employees</span><span class="ps-l">have used the self-service workflow</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">Lead UX/UI Designer</span><span class="ps-l">2024</span></dd></div></dl>
+        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="chosen-name.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: Chosen Name</span></a><p class="p2-note">Internal City tool, not publicly available</p></div>
+      </article>
+      <article class="proj2" aria-labelledby="p-ss">
+        <header class="p2-head">
+          <h4 id="p-ss"><a href="sanitation.html">Sanitation Scheduling</a></h4>
+          <p class="p2-desc">Creating a new online experience for Boston residents to schedule and manage mattress and bulky-item pickups.</p>
+        </header>
+        <figure class="p2-fig">
+          <ol class="p2-steps" tabindex="0" aria-label="Sanitation Scheduling, three steps"><li><p class="st-label"><span class="st-n" aria-hidden="true">1</span>Choose items</p><div class="st-shot"><img src="images/sanitation/step-items.jpg" width="1000" height="1755" alt="Step 1, choose items: a list of mattress and box spring types with quantity controls and a note that households can book up to 10 items per year" loading="lazy"></div></li><li><p class="st-label"><span class="st-n" aria-hidden="true">2</span>Pick a date</p><div class="st-shot"><img src="images/sanitation/step-date.jpg" width="1000" height="1865" alt="Step 2, pick a date: a March calendar where only available pickup dates can be selected" loading="lazy"></div></li><li><p class="st-label"><span class="st-n" aria-hidden="true">3</span>Get confirmation</p><div class="st-shot"><img src="images/sanitation/step-confirmed.jpg" width="1000" height="1025" alt="Step 3, confirmation: appointment confirmed with a confirmation code, a reminder of when to put items out, and a link to cancel" loading="lazy"></div></li></ol>
+          <figcaption>A look at the mattress pickup experience on Boston.gov, from selecting items and choosing a pickup date to confirmation.<span class="swipe-hint"> · Swipe to see all three steps</span></figcaption>
+        </figure>
+        <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">111,859</span><span class="ps-l">Mattress bookings since launch</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">3 services</span><span class="ps-l">One reusable pattern adapted for mattress collection, bulky-item pickups, and recycling cart requests.</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">Lead UX/UI Designer</span><span class="ps-l">2024</span></dd></div></dl>
+        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="sanitation.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: Sanitation Scheduling</span></a><a class="btn btn-secondary p2-btn" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" target="_blank" rel="noopener">View live experience<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for Sanitation Scheduling (opens Boston.gov in a new tab)</span></a></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="other" aria-labelledby="other-h"><div class="wrap">
+    <h3 id="other-h">Other projects</h3>
+    <p class="intro">A collection of digital services I've helped design for the City of Boston, focused on making everyday interactions with the city simpler, more accessible, and easier to navigate.</p>
+    <ul class="pgrid">
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/family-pass.jpg" alt="Family Pass signup, step 1 of 6: student information, with a labeled progress bar showing all six steps" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Boston Family Pass</h4>
+          <p class="desc">Self-service signup and eligibility that lets families enroll directly on Boston.gov for free access to the City's cultural institutions.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://www.boston.gov/family-days-signup" aria-label="View live project: Boston Family Pass (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/project-tracker.jpg" alt="Project Tracker with search, list and map views, filters, and a list of City projects with photos" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Citywide Project Tracker</h4>
+          <p class="desc">A central place for residents to explore, track, and stay informed about City-led projects across Boston.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="View live project: Citywide Project Tracker (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/property-lookup.jpg" alt="Property details overview showing address and owner (both blurred), assessed value, property type and a parcel map" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Boston Property Lookup</h4>
+          <p class="desc">A redesigned lookup that makes property data, including assessments and taxes, easier to search and understand.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://properties.boston.gov/" aria-label="View live project: Boston Property Lookup (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/tax-calculator.jpg" alt="Tax calculator with residential and commercial tabs, an address search or estimated value input, and the estimated value shown beside a Calculate button" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Property Tax Relief Calculator</h4>
+          <p class="desc">Helping homeowners see how proposed property tax relief would affect their bill, from just an address.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://www.boston.gov/departments/assessing/mayor-wus-2026-property-tax-relief-calculator" aria-label="View live project: Property Tax Relief Calculator (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/death-certificate.jpg" alt="Step 3 of 7 in the death certificate request: certificate options, asking whether to print the Social Security number, with additional verification fields when Yes is selected" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Death Certificate Ordering</h4>
+          <p class="desc">Making a difficult task more straightforward: search Boston death records and order certified copies online.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://registry.boston.gov/death" aria-label="View live project: Death Certificate Ordering (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="pcard">
+        <div class="pimg photo"><img src="images/sanitation/cart-card.jpg" alt="Recycle carts request, step 3: the resident's trash day and three upcoming Wednesdays to choose from" loading="lazy" width="1200" height="750"></div>
+        <div class="pbody">
+          <h4>Recycling Cart Requests</h4>
+          <p class="desc">Request a new, replacement, or pickup of a recycling cart online, built by reusing the components and logic of the mattress scheduling flow.</p>
+          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <a class="live" href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts" aria-label="View live project: Recycling Cart Requests (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
     </ul>
+  </div></section>
 
-    <!-- Mobile hamburger button -->
-    <button
-      class="nav-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label="Open navigation menu"
-    >
-      <span class="hamburger-bar" aria-hidden="true"></span>
-      <span class="hamburger-bar" aria-hidden="true"></span>
-      <span class="hamburger-bar" aria-hidden="true"></span>
-    </button>
-  </nav>
-
-  <!-- Mobile menu drawer -->
-  <div
-    id="mobile-menu"
-    class="mobile-menu"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Navigation menu"
-    hidden
-  >
-    <ul role="list">
-      <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="#work" class="mobile-link">Work</a></li>
-      <li><a href="#process" class="mobile-link">Process</a></li>
-      <li><a href="#resume" class="mobile-link">Résumé</a></li>
-      <li><a href="#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-  <!-- Overlay -->
-  <div class="mobile-overlay" aria-hidden="true"></div>
-
-  <!-- ── HERO ── -->
-  <section id="hero">
-    <div class="hero-inner container">
-      <div class="hero-left">
-        <p class="hero-eyebrow reveal">UX/UI Designer · Boston, MA</p>
-        <h1 class="hero-headline reveal reveal-delay-1">
-          Turning<br/><em>complexity</em><br/>into clarity.
-        </h1>
-        <p class="hero-sub reveal reveal-delay-2">
-          Boston-based UX/UI Designer crafting accessible, human-centered digital experiences that turn complexity into clarity — wherever people need it most.
-        </p>
-        <a href="#work" class="hero-cta reveal reveal-delay-3">View my work ↓</a>
-      </div>
-
-      <div class="hero-visual reveal reveal-delay-2">
-        <div class="hero-card">
-          <div class="hero-stat">
-            <span class="hero-stat-number">1K+</span>
-            <span class="hero-stat-label">City employees reached</span>
-          </div>
-          <hr class="hero-divider" />
-          <div class="hero-stat">
-            <span class="hero-stat-number">40s</span>
-            <span class="hero-stat-label">Workflow completion time</span>
-          </div>
-          <hr class="hero-divider" />
-          <div class="hero-stat">
-            <span class="hero-stat-number">100%</span>
-            <span class="hero-stat-label">Accessibility-first design</span>
-          </div>
+  <section class="about" id="about" aria-labelledby="about-h"><div class="wrap">
+    <h3 id="about-h">About me</h3>
+    <p>I'm a Senior UX/UI Designer based in Boston, originally from Medellín, Colombia. Most of my work starts with something that looks simple on the screen but isn't underneath.</p>
+    <p style="margin-top:20px"><a href="about.html" style="font-family:var(--head);font-weight:700">More about me</a></p>
+  </div></section>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="grid2">
+        <h2 id="contact-h"><span>Let’s work</span><span class="l2">together</span></h2>
+        <div class="cbody">
+          <p>I'm open to full-time product design opportunities. If you're building meaningful products and looking for someone who brings clarity to complex problems, I'd love to connect.</p>
+          <div class="mailrow"><a class="mail" href="mailto:jdonovanagudelo@gmail.com">jdonovanagudelo<wbr>@gmail.com</a><button type="button" class="btn btn-secondary copybtn" data-email="jdonovanagudelo@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p>
+          <ul class="meta-links" aria-label="Other ways to connect">
+            <li><a href="https://www.linkedin.com/in/julianadonovana" rel="noopener">LinkedIn</a></li>
+          </ul>
         </div>
       </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="foot"><p>© 2026 Juliana Donovan Agudelo</p></div>
     </div>
   </section>
 
-  <!-- ── ABOUT ── -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-left">
-          <p class="section-label reveal">About me</p>
-          <h2 class="section-heading reveal reveal-delay-1">
-            Human-first thinking,<br/>always.
-          </h2>
-          <div class="section-rule reveal reveal-delay-1"></div>
-          <p class="about-intro reveal reveal-delay-2">
-            "I believe the best design starts not with screens, but with deep understanding of people."
-          </p>
-          <p class="about-body reveal reveal-delay-3">
-            I'm a Boston-based UX/UI Designer originally from Medellín, Colombia. I lead end-to-end product design for organizations tackling complex problems — designing research-driven, accessible experiences that work for real people, not just ideal users.
-            <br/><br/>
-            I specialize in untangling complicated systems, removing friction, and building interfaces that make people feel capable and seen. My work spans government, civic tech, and beyond, but the through line is always the same: deep user research, rigorous accessibility standards, and close collaboration across product, engineering, and content teams.
-            <br/><br/>
-            Before moving into UX, I taught children with severe autism — an experience that fundamentally shaped how I approach design. Understanding people at their most fundamental level isn't a methodology for me. It's how I think.
-          </p>
-        </div>
-        <div class="about-right reveal reveal-delay-2">
-          <div class="about-skills">
-            <div class="skill-item">
-              <strong>Expertise</strong>
-              <span>End-to-end product design</span>
-            </div>
-            <div class="skill-item">
-              <strong>Approach</strong>
-              <span>Research-driven & human-first</span>
-            </div>
-            <div class="skill-item">
-              <strong>Specialty</strong>
-              <span>Accessibility & complex systems</span>
-            </div>
-            <div class="skill-item">
-              <strong>Strength</strong>
-              <span>Cross-functional collaboration</span>
-            </div>
-            <div class="skill-item">
-              <strong>Tools</strong>
-              <span>Figma, Miro, Maze</span>
-            </div>
-            <div class="skill-item">
-              <strong>Based in</strong>
-              <span>Boston, Massachusetts</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── WORK ── -->
-  <section id="work">
-    <div class="container">
-      <p class="section-label reveal">Selected work</p>
-      <h2 class="section-heading reveal reveal-delay-1">Case studies</h2>
-      <p class="work-intro reveal reveal-delay-2">
-        A selection of end-to-end projects spanning research, product strategy, and interface design — each grounded in real user needs.
-      </p>
-
-      <!-- CASE STUDY 1 -->
-      <a href="chosen-name.html" class="case-study reveal" aria-label="Read case study: Access Boston Chosen Name Update Workflow">
-        <div class="cs-content">
-          <p class="cs-tag">City of Boston · Identity & Inclusion</p>
-          <h3 class="cs-title">Access Boston: Chosen Name Update Workflow</h3>
-          <p class="cs-desc">
-            Redesigning the employee name-update experience for 1,000+ City of Boston workers — turning a fragmented, manual process into a streamlined, accessible workflow that centers dignity and belonging.
-          </p>
-          <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span>Role</span>
-              <span>Lead UX/UI Designer</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Year</span>
-              <span>2024</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Platform</span>
-              <span>Web Portal</span>
-            </div>
-          </div>
-          <div class="cs-outcomes">
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">1K+</span>
-              <span class="cs-outcome-label">Employees reached</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">40s</span>
-              <span class="cs-outcome-label">Time to complete</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">↓</span>
-              <span class="cs-outcome-label">IT tickets reduced</span>
-            </div>
-          </div>
-          <div class="cs-cta">
-            <span class="cs-cta-link">View case study <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-        <div class="cs-image cs-gallery">
-          <div class="gallery-inner">
-            <div class="gallery-screen gallery-screen--active" data-index="0">
-              <img src="access-boston-info-screen.png" alt="Access Boston: Update Chosen Name — information screen explaining what will and won't change" />
-            </div>
-            <div class="gallery-screen" data-index="1">
-              <img src="access-boston-form-screen.png" alt="Access Boston: Update Chosen Name — form screen to choose name and email preference" />
-            </div>
-            <div class="gallery-screen" data-index="2">
-              <img src="access-boston-confirmation-screen.png" alt="Access Boston: Update Chosen Name — success confirmation screen" />
-            </div>
-            <div class="gallery-screen" data-index="3">
-              <img src="access-boston-wireframes.jpg" alt="Low-fidelity wireframe flows for existing users and BPL/BPHC users" />
-            </div>
-          </div>
-          <div class="gallery-controls">
-            <button class="gallery-btn" data-target="0" aria-label="View info screen">01</button>
-            <button class="gallery-btn" data-target="1" aria-label="View form screen">02</button>
-            <button class="gallery-btn" data-target="2" aria-label="View confirmation screen">03</button>
-            <button class="gallery-btn" data-target="3" aria-label="View wireframe process">04</button>
-          </div>
-          <div class="gallery-label">
-            <span class="gallery-caption" data-index="0">Info screen — setting expectations</span>
-            <span class="gallery-caption" data-index="1" style="display:none">Form — name &amp; email choice</span>
-            <span class="gallery-caption" data-index="2" style="display:none">Confirmation — success state</span>
-            <span class="gallery-caption" data-index="3" style="display:none">Low-fidelity wireframes — two workflows mapped</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- CASE STUDY 2 -->
-      <a href="case-study-2.html" class="case-study case-study reverse reveal" aria-label="Read case study: Specialty Pickup Scheduling Redesign">
-        <div class="cs-content">
-          <p class="cs-tag">City of Boston · Service Design</p>
-          <h3 class="cs-title">Specialty Pickup Scheduling Redesign</h3>
-          <p class="cs-desc">
-            Modernizing the City's legacy sanitation scheduling system — giving residents the ability to book, reschedule, and cancel specialty pickups while reducing missed appointments and contractor inefficiencies.
-          </p>
-          <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span>Role</span>
-              <span>Lead UX Designer</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Year</span>
-              <span>2024</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Platform</span>
-              <span>Boston.gov Embedded</span>
-            </div>
-          </div>
-          <div class="cs-outcomes">
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">3</span>
-              <span class="cs-outcome-label">User groups served</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">10</span>
-              <span class="cs-outcome-label">Languages supported</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">AA</span>
-              <span class="cs-outcome-label">WCAG standard</span>
-            </div>
-          </div>
-          <div class="cs-cta">
-            <span class="cs-cta-link">View case study <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-        <div class="cs-image">
-          <div class="cs-placeholder" style="min-height:500px; background: linear-gradient(135deg, #1a4a2e 0%, #0f2c1a 60%, #1a3d26 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem;">
-            <div style="background:#fff; border-radius:4px; width:100%; max-width:340px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
-              <div style="background:#0f2444; padding:0.6rem 1rem; font-size:0.65rem; color:rgba(255,255,255,0.7); font-family:'DM Sans',sans-serif; letter-spacing:0.05em;">boston.gov/sanitation</div>
-              <div style="padding:1.5rem; font-family:'DM Sans',sans-serif;">
-                <div style="font-size:1rem; font-weight:700; color:#0f2444; margin-bottom:0.8rem; padding-bottom:0.5rem; border-bottom:2px solid #0f2444;">SCHEDULE A PICKUP</div>
-                <div style="font-size:0.62rem; font-weight:700; color:#333; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">Service Type</div>
-                <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
-                  <div style="flex:1; border:2px solid #1a6aaa; background:#eaf3fb; padding:0.5rem; font-size:0.62rem; color:#0f2444; text-align:center; font-weight:600;">Mattress</div>
-                  <div style="flex:1; border:1px solid #ccc; padding:0.5rem; font-size:0.62rem; color:#666; text-align:center;">Bulky Item</div>
-                </div>
-                <div style="font-size:0.62rem; font-weight:700; color:#333; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">Select a Date</div>
-                <div style="display:grid; grid-template-columns: repeat(5,1fr); gap:3px; margin-bottom:1rem;">
-                  <div style="background:#f5f5f5; color:#333; font-size:0.55rem; padding:0.3rem; text-align:center; border-radius:2px;">Mon</div>
-                  <div style="background:#f5f5f5; color:#333; font-size:0.55rem; padding:0.3rem; text-align:center; border-radius:2px;">Tue</div>
-                  <div style="background:#0f2444; color:#fff; font-size:0.55rem; padding:0.3rem; text-align:center; border-radius:2px;">Wed</div>
-                  <div style="background:#f5f5f5; color:#333; font-size:0.55rem; padding:0.3rem; text-align:center; border-radius:2px;">Thu</div>
-                  <div style="background:#f5f5f5; color:#333; font-size:0.55rem; padding:0.3rem; text-align:center; border-radius:2px;">Fri</div>
-                </div>
-                <div style="display:flex; justify-content:flex-end; padding-top:0.8rem; border-top:1px solid #eee;">
-                  <div style="background:#0f2444; color:#fff; font-size:0.62rem; padding:0.3rem 0.8rem; font-family:'DM Sans',sans-serif;">CONTINUE</div>
-                </div>
-              </div>
-            </div>
-            <p style="font-size:0.7rem; color:rgba(255,255,255,0.4); margin-top:1.2rem; text-align:center;">Redesigned scheduling UI · Boston.gov</p>
-          </div>
-        </div>
-      </a>
-
-      <!-- CASE STUDY 3 -->
-      <a href="ai-search.html" class="case-study reveal" aria-label="Read case study: Boston.gov AI Search Experience">
-        <div class="cs-content">
-          <p class="cs-tag">City of Boston · AI & Search</p>
-          <h3 class="cs-title">Boston.gov AI Search Experience</h3>
-          <p class="cs-desc">
-            Replacing Boston.gov's legacy keyword search with a city-wide AI-powered experience — helping hundreds of thousands of residents find information faster, in their own language, without losing the trust a government platform demands.
-          </p>
-          <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span>Role</span>
-              <span>Lead UX/UI Designer</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Year</span>
-              <span>2024</span>
-            </div>
-            <div class="cs-meta-item">
-              <span>Tech</span>
-              <span>Google Vertex AI</span>
-            </div>
-          </div>
-          <div class="cs-outcomes">
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">AI</span>
-              <span class="cs-outcome-label">First on Boston.gov</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">AA</span>
-              <span class="cs-outcome-label">WCAG 2.1 met</span>
-            </div>
-            <div class="cs-outcome">
-              <span class="cs-outcome-num">2</span>
-              <span class="cs-outcome-label">Phase rollout</span>
-            </div>
-          </div>
-          <div class="cs-cta">
-            <span class="cs-cta-link">View case study <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-        <div class="cs-image">
-          <div style="min-height:500px; background: linear-gradient(135deg, #0f2444 0%, #1a3a5c 60%, #0f2a3f 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem; border-radius: var(--radius);">
-            <div style="background:#fff; border-radius:4px; width:100%; max-width:340px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
-              <div style="background:#0f2444; padding:0.5rem 1rem; display:flex; align-items:center; justify-content:space-between;">
-                <span style="font-size:0.6rem; color:rgba(255,255,255,0.6); font-family:'DM Sans',sans-serif;">boston.gov</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              </div>
-              <div style="background: linear-gradient(135deg, #0f2444, #1a3a5c); padding:1.5rem;">
-                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4a98f" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
-                  <span style="font-size:0.6rem; color:#f4a98f; font-family:'DM Sans',sans-serif; letter-spacing:0.1em; text-transform:uppercase;">AI-Powered Search</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:3px; padding:0.6rem 0.8rem; margin-bottom:1rem;">
-                  <span style="font-size:0.65rem; color:rgba(255,255,255,0.5); font-family:'DM Sans',sans-serif;">How do I schedule a bulk item pickup?</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.06); border-radius:3px; padding:0.8rem; border-left:2px solid #c0614a;">
-                  <div style="font-size:0.6rem; color:rgba(255,255,255,0.8); font-family:'DM Sans',sans-serif; line-height:1.6; margin-bottom:0.6rem;">You can schedule a bulk item pickup through Boston.gov. Eligible items include appliances, electronics, and large furniture...</div>
-                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                    <span style="font-size:0.55rem; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); padding:0.2rem 0.5rem; border-radius:2px; font-family:'DM Sans',sans-serif;">Schedule pickup →</span>
-                    <span style="font-size:0.55rem; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); padding:0.2rem 0.5rem; border-radius:2px; font-family:'DM Sans',sans-serif;">Eligible items →</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p style="font-size:0.7rem; color:rgba(255,255,255,0.35); margin-top:1.2rem; text-align:center;">AI Search banner · Boston.gov</p>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── MORE PROJECTS ── -->
-  <section id="more-projects" aria-labelledby="mp-heading">
-    <div class="container">
-      <p class="section-label reveal">More projects</p>
-      <h2 class="section-heading reveal reveal-delay-1" id="mp-heading">Live work on Boston.gov</h2>
-      <p class="mp-intro reveal reveal-delay-2">A selection of shipped products — tools and services used by Boston residents every day. No deep dives, just the work and where to find it.</p>
-
-      <div class="mp-grid">
-
-        <!-- PROJECT 1 — Boston Family Pass -->
-        <a href="https://www.boston.gov/family-days-signup" target="_blank" rel="noopener noreferrer" class="mp-card reveal" aria-label="Boston Family Pass — view live project">
-          <div class="mp-thumb">
-            <!-- Replace with: <img src="thumb-family-pass.jpg" alt="Boston Family Pass screenshot" /> -->
-            <div class="mp-thumb-placeholder">
-              <span>thumb-family-pass.jpg</span>
-            </div>
-          </div>
-          <div class="mp-body">
-            <p class="mp-tag">City of Boston · Civic Tech</p>
-            <h3 class="mp-title">Boston Family Pass</h3>
-            <p class="mp-desc">A free city program giving Boston families access to cultural institutions, museums, and recreational sites. Designed the self-service signup and eligibility flow embedded on Boston.gov.</p>
-            <div class="mp-meta">
-              <span class="mp-role">Role: Lead UX/UI Designer</span>
-              <span class="mp-impact">↑ Add your impact statement here — e.g. "X families enrolled since launch"</span>
-            </div>
-            <span class="mp-link" aria-hidden="true">View live <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </a>
-
-        <!-- PROJECT 2 — Citywide Project Tracker -->
-        <a href="https://www.boston.gov/departments/boston-digital-service/project-search" target="_blank" rel="noopener noreferrer" class="mp-card reveal reveal-delay-1" aria-label="Citywide Project Tracker — view live project">
-          <div class="mp-thumb">
-            <!-- Replace with: <img src="thumb-project-tracker.jpg" alt="Citywide Project Tracker screenshot" /> -->
-            <div class="mp-thumb-placeholder">
-              <span>thumb-project-tracker.jpg</span>
-            </div>
-          </div>
-          <div class="mp-body">
-            <p class="mp-tag">City of Boston · Data & Transparency</p>
-            <h3 class="mp-title">Citywide Project Tracker</h3>
-            <p class="mp-desc">A filterable map and list of 200+ active city infrastructure and capital projects — parks, schools, streets, and more. Designed for transparency and ease of use across all Boston neighborhoods.</p>
-            <div class="mp-meta">
-              <span class="mp-role">Role: Lead UX/UI Designer</span>
-              <span class="mp-impact">↑ Add your impact statement here — e.g. "216 projects tracked citywide"</span>
-            </div>
-            <span class="mp-link" aria-hidden="true">View live <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </a>
-
-        <!-- PROJECT 3 — Placeholder -->
-        <div class="mp-placeholder-card reveal reveal-delay-2">
-          <span class="mp-placeholder-label">Project 3 — coming soon</span>
-        </div>
-
-        <!-- PROJECT 4 — Placeholder -->
-        <div class="mp-placeholder-card reveal">
-          <span class="mp-placeholder-label">Project 4 — coming soon</span>
-        </div>
-
-        <!-- PROJECT 5 — Placeholder -->
-        <div class="mp-placeholder-card reveal reveal-delay-1">
-          <span class="mp-placeholder-label">Project 5 — coming soon</span>
-        </div>
-
-        <!-- PROJECT 6 — Placeholder -->
-        <div class="mp-placeholder-card reveal reveal-delay-2">
-          <span class="mp-placeholder-label">Project 6 — coming soon</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROCESS ── -->
-  <section id="process">
-    <div class="container">
-      <p class="section-label reveal">How I work</p>
-      <h2 class="section-heading reveal reveal-delay-1">My design process</h2>
-      <div class="process-grid">
-        <div class="process-item reveal">
-          <div class="process-num">01</div>
-          <div class="process-name">Discover</div>
-          <p class="process-desc">Qualitative research, stakeholder interviews, and user walkthroughs to understand the real problem — not the assumed one.</p>
-        </div>
-        <div class="process-item reveal reveal-delay-1">
-          <div class="process-num">02</div>
-          <div class="process-name">Define</div>
-          <p class="process-desc">Synthesizing findings into user stories, journey maps, and problem framing that aligns cross-functional teams.</p>
-        </div>
-        <div class="process-item reveal reveal-delay-2">
-          <div class="process-num">03</div>
-          <div class="process-name">Design</div>
-          <p class="process-desc">Low-fidelity wireframes to validate logic, then high-fidelity screens that meet accessibility and design system standards.</p>
-        </div>
-        <div class="process-item reveal reveal-delay-3">
-          <div class="process-num">04</div>
-          <div class="process-name">Deliver</div>
-          <p class="process-desc">Usability testing, iteration, and handoff — with outcomes tracked against real-world impact metrics.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── RESUME ── -->
-  <section id="resume">
-    <div class="container">
-      <p class="section-label reveal">Experience</p>
-      <h2 class="section-heading reveal reveal-delay-1">Read the full story</h2>
-      <p class="resume-sub reveal reveal-delay-2">
-        Government portals, accessibility audits, end-to-end product design — and a former career teaching children with autism that changed everything.
-      </p>
-      <!-- Replace href with actual resume file path once ready -->
-      <a href="resume.pdf" download class="btn-resume reveal reveal-delay-3">
-        Download Résumé ↓
-      </a>
-    </div>
-  </section>
-
-  <!-- ── CONTACT ── -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-left">
-          <p class="section-label reveal">Get in touch</p>
-          <h2 class="section-heading reveal reveal-delay-1">
-            Let's build something<br/>that matters.
-          </h2>
-          <div class="section-rule reveal reveal-delay-1"></div>
-          <p class="contact-sub reveal reveal-delay-2">
-            I'm currently open to full-time UX opportunities in government, public sector, and civic tech. I'd love to hear about what you're working on.
-          </p>
-          <a href="mailto:jdonovanagudelo@gmail.com" class="contact-email reveal reveal-delay-3">jdonovanagudelo@gmail.com</a>
-        </div>
-        <div class="contact-right reveal reveal-delay-2">
-          <form action="https://formspree.io/f/your-form-id" method="POST">
-            <div>
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your full name" required />
-            </div>
-            <div>
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
-            </div>
-            <div>
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about the role or project…" required></textarea>
-            </div>
-            <button type="submit" class="btn-send">Send message →</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <span class="footer-name">Juliana Donovan Agudelo · UX/UI Designer</span>
-    <ul class="footer-links">
-      <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:jdonovanagudelo@gmail.com">Email</a></li>
-    </ul>
-  </footer>
-
-  <!-- ── SCROLL REVEAL JS ── -->
-  <script>
-    // ── SCROLL REVEAL ──
-    document.documentElement.classList.add('js-ready');
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-    // Trigger hero items immediately
-    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
-
-    // ── ACCESSIBLE MOBILE MENU ──
-    const toggle = document.querySelector('.nav-toggle');
-    const menu   = document.getElementById('mobile-menu');
-    const overlay = document.querySelector('.mobile-overlay');
-
-    // All focusable elements inside the menu
-    const focusable = () => menu.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
-
-    function openMenu() {
-      menu.hidden = false;
-      overlay.classList.add('is-visible');
-      // Trigger transitions on next frame
-      requestAnimationFrame(() => {
-        menu.classList.add('is-open');
-        overlay.classList.add('is-open');
-      });
-      toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Close navigation menu');
-      document.body.style.overflow = 'hidden'; // prevent background scroll
-      // Move focus to first menu item
-      const first = focusable()[0];
-      if (first) first.focus();
-    }
-
-    function closeMenu() {
-      menu.classList.remove('is-open');
-      overlay.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open navigation menu');
-      document.body.style.overflow = '';
-      // Return focus to toggle
-      toggle.focus();
-      // Hide after transition
-      menu.addEventListener('transitionend', () => {
-        menu.hidden = true;
-        overlay.classList.remove('is-visible');
-      }, { once: true });
-    }
-
-    toggle.addEventListener('click', () => {
-      toggle.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
-    });
-
-    // Close on overlay click
-    overlay.addEventListener('click', closeMenu);
-
-    // Close when a nav link is clicked
-    menu.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    // Keyboard: Escape closes, Tab traps focus inside menu
-    document.addEventListener('keydown', e => {
-      if (!menu.classList.contains('is-open')) return;
-
-      if (e.key === 'Escape') {
-        closeMenu();
-        return;
-      }
-
-      if (e.key === 'Tab') {
-        const items = [...focusable()];
-        const first = items[0];
-        const last  = items[items.length - 1];
-
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      }
-    });
+ </div>
+</div>
 
 
-    document.querySelectorAll('.gallery-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = parseInt(btn.dataset.target);
-        const gallery = btn.closest('.cs-gallery');
-        gallery.querySelectorAll('.gallery-screen').forEach((s, i) => {
-          s.classList.toggle('gallery-screen--active', i === target);
-        });
-        gallery.querySelectorAll('.gallery-caption').forEach((c, i) => {
-          c.style.display = i === target ? 'inline' : 'none';
-        });
-        gallery.querySelectorAll('.gallery-btn').forEach((b, i) => {
-          b.classList.toggle('active', i === target);
-        });
-      });
-    });
-    // Set first gallery button active by default
-    document.querySelectorAll('.gallery-btn[data-target="0"]').forEach(btn => btn.classList.add('active'));
-  </script>
+
+
+<script>
+  const site=document.getElementById('site'),work=document.getElementById('work');
+  const cp=document.querySelector('.contact .copybtn'),st=document.querySelector('.contact .copied');
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cp.dataset.email);cp.textContent='Copied';st.textContent='Email address copied to your clipboard.';}catch(e){st.textContent='Copy didn\'t work here. The address is jdonovanagudelo@gmail.com.';}
+    setTimeout(()=>{cp.textContent='Copy email';},2500);});
+</script>
 </body>
 </html>

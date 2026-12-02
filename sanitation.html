@@ -7,12 +7,12 @@
 <meta name="description" content="How I designed online scheduling, canceling, and rescheduling for Boston's mattress and bulky-item pickups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0F2444; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --warm:#F1F2F4;
     --panel:#F0F3F9; --accent:#2445DB; --link:#2445DB; --link-hover:#2445DB; --line:#DCE2EA; --tint:#E5EBFF;
-    --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+    --head:"Manrope",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -226,6 +226,36 @@
   .outcomes{margin:32px 0 0;padding-left:1.2em;display:grid;gap:12px;max-width:68ch;color:var(--ink-2);line-height:1.6}
   .outcomes strong{color:#0F2444}
   @media (max-width:560px){.results2{grid-template-columns:1fr!important}}
+  /* Type system (Dec 2): Manrope only. Headings 800, titles 700, labels 700, buttons 600, body 400 */
+  body,p,li,dd,figcaption,td,th{font-family:"Manrope",system-ui,sans-serif}
+  h1,h2,h3,h4,h5,h6{letter-spacing:-.01em!important}
+  h1,.hero h2,.contact h2{letter-spacing:-.025em!important;font-weight:800!important}
+  .label,.facts dt,.p2-sum dt,.work .p2-sum dt,.st-label,.tags li,.path .tag{font-family:"Manrope",system-ui,sans-serif!important;font-weight:700!important}
+  .btn,.copybtn,.p2-btn,.hero-cta,button,input,select,textarea,svg text{font-family:"Manrope",system-ui,sans-serif!important;font-weight:600!important}
+  .hero p,.p2-desc,.ps-l,.work .ps-l,figcaption{font-weight:400!important}
+  /* Case study intro: labeled Project details + Impact, open layout (Dec 2, v3) */
+  .cs-meta{margin:48px 0 0}
+  .cs-meta h2.cs-label{margin:0 0 20px!important;font-family:"Manrope",system-ui,sans-serif!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.3!important;color:#434F62}
+  .cs-meta .facts{margin:0!important}
+  .cs-impact{margin-top:40px;padding-top:32px;border-top:1px solid #DCE2EA}
+  .cs-impact-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-impact-list li{display:flex;flex-direction:column;gap:8px;padding:0 clamp(16px,2.5vw,32px);border-left:1px solid #DCE2EA}
+  .cs-impact-list li:first-child{padding-left:0;border-left:0}
+  .cs-impact-list strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.125rem);line-height:1.1;letter-spacing:-.02em;color:#0F2444}
+  .cs-impact-list span{font-size:.95rem;line-height:1.5;color:#434F62;max-width:30ch}
+  @media (max-width:760px){
+    .cs-impact-list{grid-template-columns:1fr;row-gap:20px}
+    .cs-impact-list li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}
+    .cs-impact-list li:first-child{padding-top:0;border-top:0}
+  }
+  /* After booking: three screenshots at one consistent height (Dec 2) */
+  .pair3{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+  .pair3 figure{display:flex}
+  .pair3 .panel{flex:1;display:flex;align-items:center;justify-content:center}
+  @media (max-width:760px){.pair3{grid-template-columns:1fr!important}}
+  /* Built to scale: links sit at the bottom of both cards */
+  .two .path{display:flex;flex-direction:column}
+  .two .path p:has(> .live2){margin-top:auto!important;padding-top:14px}
 </style>
 </head>
 <body>
@@ -243,7 +273,7 @@
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Giving residents control of specialty waste pickups</h1>
       <p class="lede">Creating a new online experience for Boston residents to book and manage mattress and bulky-item pickups.</p>
-      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" aria-label="Sanitation Scheduling live on Boston.gov (opens Boston.gov)">View live project<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" aria-label="Sanitation Scheduling live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
       <div class="panel">
         <ol class="flow3" aria-label="Booking in three screens">
@@ -253,17 +283,25 @@
         </ol>
       </div>
 
-      <dl class="facts">
+      <div class="cs-meta">
+        <section aria-labelledby="details-h">
+          <h2 class="cs-label" id="details-h">Project details</h2>
+          <dl class="facts">
         <div><dt>Role</dt><dd>Lead UX/UI Designer</dd></div>
         <div><dt>Timeline</dt><dd>3 months, launched in 2024</dd></div>
-        <div><dt>Team</dt><dd>Project manager, 2 engineers, Sanitation and policy stakeholders</dd></div>
+        <div><dt>Team</dt><dd>Project manager, 2 engineers, Public Works Department and Basic City Services</dd></div>
         <div><dt>My contribution</dt><dd>Discovery, service blueprinting, user flows, wireframes, prototyping, usability testing, UI, accessibility</dd></div>
       </dl>
-      <ul class="impact" aria-label="Impact">
-        <li><strong>111,859</strong><span>mattress bookings since launch</span></li>
-        <li><strong>46,180</strong><span>mattress bookings in 2026</span></li>
-        <li><strong>3 services</strong><span>mattresses, bulky items, and recycling carts built on one pattern</span></li>
-      </ul>
+        </section>
+        <section class="cs-impact" aria-labelledby="impact-h">
+          <h2 class="cs-label" id="impact-h">Impact</h2>
+          <ul class="cs-impact-list">
+            <li><strong>111,859</strong><span>mattress bookings since launch</span></li>
+            <li><strong>46,180</strong><span>mattress bookings in 2026</span></li>
+            <li><strong>3 services</strong><span>mattresses, bulky items, and recycling carts built on one pattern</span></li>
+          </ul>
+        </section>
+      </div>
     </div>
   </header>
 
@@ -295,7 +333,7 @@
         <div class="text">
           <p>The City of Boston offers scheduled pickups for mattresses and bulky items, such as appliances. In 2022, Massachusetts introduced regulations banning mattresses and textiles from being disposed of in the trash, increasing the need for an accessible and reliable collection service.</p>
           <p>Before this project, residents had to call 311 to schedule a pickup. There was no online experience for booking, canceling, or rescheduling appointments. The process also involved address-specific eligibility rules and collection schedules that weren't visible to residents, making it difficult to understand available options and manage a pickup.</p>
-          <p>As the sole designer on the project, I led the end-to-end UX design of a new online scheduling experience on Boston.gov, from discovery and service mapping through design, testing, and a citywide launch in 2024. I collaborated with a project manager, two engineers, and stakeholders from the Department of Sanitation and policy teams.</p>
+          <p>As the sole designer on the project, I led the end-to-end UX design of a new online scheduling experience on Boston.gov, from discovery and service mapping through design, testing, and a citywide launch in 2024. I collaborated with a project manager, two engineers, and stakeholders from the Public Works Department.</p>
         </div>
       </section>
 
@@ -339,8 +377,8 @@
 
       <section id="flow" aria-labelledby="flow-h">
         <p class="label">Designing the experience</p>
-        <h2 id="flow-h">Creating one clear path, with options when things don't go as planned.</h2>
-        <div class="text"><p>With a better understanding of the service, I translated the findings into a user flow covering the two main journeys: booking a pickup and managing an existing appointment.</p>
+        <h2 id="flow-h">Making booking simple and flexible.</h2>
+        <div class="text"><p>Based on these findings, I mapped out two main user journeys: booking a pickup and managing an existing appointment.</p>
           <p>The booking flow starts with an address check, so residents know whether their location qualifies before moving forward. If an address isn't eligible, the experience explains why rather than leaving residents at a dead end.</p>
           <p>For eligible addresses, the process follows four steps. Residents can go back to edit their selections, and after booking, they can manage their appointment through their confirmation.</p></div>
         <figure><div class="panel"><img class="screen" src="images/sanitation/user-flow.jpg" width="2600" height="1306" alt="User flow for scheduling a mattress or bulky-item collection: enter an address, then items to collect, select a date, enter contact information, review and submit, and confirmation, with confirmation, reminder, and cancellation emails. Branches cover addresses that don’t qualify, editing a section, and canceling an appointment."></div><figcaption>The scheduling flow, including confirmation and reminder emails and the cancel path. <a href="images/sanitation/user-flow.jpg">Open full size</a></figcaption></figure>
@@ -355,9 +393,9 @@
 
       <section id="wireframes" aria-labelledby="wire-h">
         <p class="label">Wireframes</p>
-        <h2 id="wire-h">Designing both sides of the experience.</h2>
-        <div class="text"><p>I translated the user flows into wireframes for both key journeys: booking a pickup (Flow 1) and canceling an appointment (Flow 2).</p>
-          <p>I also designed dedicated screens to explain eligibility limitations. Rather than simply telling residents they couldn't continue, these screens clarify why an address doesn't qualify and help them understand their options.</p></div>
+        <h2 id="wire-h">Designing for the full service journey.</h2>
+        <div class="text"><p>I translated the research and user flows into wireframes for two key journeys: booking a pickup and managing an existing appointment.</p>
+          <p>An important part of the experience was making eligibility clear. I designed dedicated screens to explain why some addresses didn't qualify and what residents could do next, so they wouldn't reach a dead end.</p></div>
         <figure>
           <div class="panel"><div class="scroller" tabindex="0" role="region" aria-label="Wireframes, scrolls sideways"><img src="images/sanitation/wireframes.jpg" width="3600" height="1323" alt="Wireframes for Flow 1, booking: landing page, enter address, items to collect, select a date, contact information, review, and confirmation, plus two limitations screens for addresses that don’t qualify. Flow 2, canceling: cancel appointment and canceled confirmation."></div></div>
           <div class="hint"><span>Scroll sideways to see both flows.</span><a href="images/sanitation/wireframes.jpg">Open full size</a></div>
@@ -418,8 +456,8 @@
         <h2 id="scale-h">One reusable pattern, multiple City services.</h2>
         <div class="text"><p>Rather than designing a one-off booking form, I built the experience around reusable components and a consistent workflow. This created a foundation that could support additional City services without starting from scratch.</p></div>
         <div class="two">
-          <div class="path"><h3>Bulky-item pickup</h3><p class="path-sub">Same workflow, different items.</p><p>The bulky-item service uses the same booking experience and underlying logic. The main difference is the selection step, which includes appliances and other large items instead of mattress sizes.</p></div>
-          <div class="path"><h3>Recycling cart requests</h3><p class="path-sub">Extended to a new service in 2025.</p><p>At the end of 2025, I designed a new online service for residents to request recycling carts. I reused the existing components and interaction patterns, adapting the workflow to accommodate the additional steps required for this service.</p><p style="margin-top:14px"><a class="live2" href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts">View the live recycling cart service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> (opens Boston.gov)</span></a></p></div>
+          <div class="path"><h3>Special collection items</h3><p class="path-sub">Same workflow, different items.</p><p>The special collection items service uses the same booking experience and underlying logic. The main difference is the selection step, which includes appliances and other large items instead of mattress sizes.</p><p style="margin-top:14px"><a class="live2" href="https://www.boston.gov/trash-and-recycling/special-collection-items#/special_item">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for special collection items (opens Boston.gov)</span></a></p></div>
+          <div class="path"><h3>Recycling cart requests</h3><p class="path-sub">Extended to a new service in 2025.</p><p>At the end of 2025, I designed a new online service for residents to request recycling carts. I reused the existing components and interaction patterns, adapting the workflow to accommodate the additional steps required for this service.</p><p style="margin-top:14px"><a class="live2" href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for recycling cart requests (opens Boston.gov)</span></a></p></div>
         </div>
         <figure>
           <div class="panel"><ul class="carts" aria-label="Recycling cart request screens">
@@ -428,7 +466,7 @@
             <li><img class="screen" src="images/sanitation/cart-location.jpg" width="536" height="385" alt="Where will we find your cart? options, with Public Alley selected and a required Street name field appearing underneath"><p>Fields appear only when needed</p></li>
             <li><img class="screen" src="images/sanitation/cart-review.jpg" width="484" height="395" alt="Recycle carts, step 5 of 5: Review and submit, with a note about the 10-business-day timeframe and cards for address and request type, each with an Edit link"><p>The same review step, reused</p></li>
           </ul></div>
-          <figcaption>The recycling cart request flow reuses the address card, progress tracker, notes, and review step, while adapting the logic: dates follow the resident's trash day. <a href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts">See it live</a></figcaption>
+          <figcaption>The recycling cart request flow reuses the address card, progress tracker, notes, and review step, while adapting the logic: dates follow the resident's trash day. <a href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts">View live service</a></figcaption>
         </figure>
       </section>
 

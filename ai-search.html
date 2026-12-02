@@ -7,12 +7,12 @@
 <meta name="description" content="How I designed AI-powered search for Boston.gov, from a one-office pilot to a site-wide launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0F2444; --ink-2:#434F62; --bg:#F1F2F4; --surface:#FFFFFF; --warm:#F1F2F4;
     --panel:#F0F3F9; --accent:#2445DB; --link:#2445DB; --link-hover:#2445DB; --line:#DCE2EA; --tint:#E5EBFF;
-    --head:"Manrope",system-ui,sans-serif; --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+    --head:"Manrope",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -228,6 +228,28 @@
   .p2-media,.other .pimg.photo{box-shadow:inset 0 0 0 1px #DCE2EA}
   :focus-visible{outline-color:#2445DB}
   .tag{color:#1C39BD!important}
+  /* Type system (Dec 2): Manrope only. Headings 800, titles 700, labels 700, buttons 600, body 400 */
+  body,p,li,dd,figcaption,td,th{font-family:"Manrope",system-ui,sans-serif}
+  h1,h2,h3,h4,h5,h6{letter-spacing:-.01em!important}
+  h1,.hero h2,.contact h2{letter-spacing:-.025em!important;font-weight:800!important}
+  .label,.facts dt,.p2-sum dt,.work .p2-sum dt,.st-label,.tags li,.path .tag{font-family:"Manrope",system-ui,sans-serif!important;font-weight:700!important}
+  .btn,.copybtn,.p2-btn,.hero-cta,button,input,select,textarea,svg text{font-family:"Manrope",system-ui,sans-serif!important;font-weight:600!important}
+  .hero p,.p2-desc,.ps-l,.work .ps-l,figcaption{font-weight:400!important}
+  /* Case study intro: labeled Project details + Impact, open layout (Dec 2, v3) */
+  .cs-meta{margin:48px 0 0}
+  .cs-meta h2.cs-label{margin:0 0 20px!important;font-family:"Manrope",system-ui,sans-serif!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.3!important;color:#434F62}
+  .cs-meta .facts{margin:0!important}
+  .cs-impact{margin-top:40px;padding-top:32px;border-top:1px solid #DCE2EA}
+  .cs-impact-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-impact-list li{display:flex;flex-direction:column;gap:8px;padding:0 clamp(16px,2.5vw,32px);border-left:1px solid #DCE2EA}
+  .cs-impact-list li:first-child{padding-left:0;border-left:0}
+  .cs-impact-list strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.125rem);line-height:1.1;letter-spacing:-.02em;color:#0F2444}
+  .cs-impact-list span{font-size:.95rem;line-height:1.5;color:#434F62;max-width:30ch}
+  @media (max-width:760px){
+    .cs-impact-list{grid-template-columns:1fr;row-gap:20px}
+    .cs-impact-list li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}
+    .cs-impact-list li:first-child{padding-top:0;border-top:0}
+  }
 </style>
 </head>
 <body>
@@ -245,7 +267,7 @@
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Making city information easier to find with AI-powered search</h1>
       <p class="lede">Introducing natural-language search on Boston.gov, while keeping answers trustworthy, accessible, and connected to official sources.</p>
-      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" aria-label="AI-Powered Search live on Boston.gov (opens Boston.gov)">View live site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" aria-label="AI-Powered Search live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
       <div class="panel">
         <ol class="flow3" aria-label="From pilot to site-wide search">
@@ -255,17 +277,25 @@
         </ol>
       </div>
 
-      <dl class="facts">
+      <div class="cs-meta">
+        <section aria-labelledby="details-h">
+          <h2 class="cs-label" id="details-h">Project details</h2>
+          <dl class="facts">
         <div><dt>Role</dt><dd>Lead UX/UI Designer</dd></div>
         <div><dt>Timeline</dt><dd>Pilot in 2025, then site-wide on Boston.gov, with improvements in 2026</dd></div>
         <div><dt>Team</dt><dd>UX, Engineering, Content</dd></div>
         <div><dt>My contribution</dt><dd>Research, journey mapping, UX strategy, concept exploration, interaction design, UI, prototyping, accessibility, iteration</dd></div>
       </dl>
-      <ul class="impact" aria-label="Impact">
-        <li><strong>+23.9 pts</strong><span>more positive feedback than keyword search</span></li>
-        <li><strong>Site-wide</strong><span>from a one-office pilot to all of Boston.gov</span></li>
-        <li><strong>Google Vertex AI</strong><span>answers grounded in official City content</span></li>
-      </ul>
+        </section>
+        <section class="cs-impact" aria-labelledby="impact-h">
+          <h2 class="cs-label" id="impact-h">Impact</h2>
+          <ul class="cs-impact-list">
+            <li><strong>+23.9 pts</strong><span>more positive feedback than keyword search</span></li>
+            <li><strong>Site-wide</strong><span>from a one-office pilot to all of Boston.gov</span></li>
+            <li><strong>Google Vertex AI</strong><span>answers grounded in official City content</span></li>
+          </ul>
+        </section>
+      </div>
     </div>
   </header>
 

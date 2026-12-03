@@ -253,6 +253,85 @@
   /* Phone overflow fix (Dec 2): let grid columns shrink and cap fixed-width screenshots */
   .layout > *,.pair2 > *,.pair3 > *,.flow3 > *,.flow3 li,.step > *,.two > *,.carts > *,.phones > *,.cs-facts > *,figure{min-width:0}
   img[style*="max-width:560px"]{max-width:min(100%,560px)!important}
+  /* Design opportunities (Dec 3) */
+  .opp-h{margin:8px 0 0;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;color:#0F2444}
+  .opp-list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid #DCE2EA}
+  .opp-list li{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-bottom:1px solid #DCE2EA;min-width:0}
+  .opp-list strong{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444;font-size:1.05rem}
+  .opp-list span{color:#434F62;line-height:1.55}
+  .opp .text{margin-top:16px}
+  @media (max-width:760px){.opp-list{grid-template-columns:minmax(0,1fr)}}
+  /* Resident journey: scenario + phase table (Dec 3) */
+  .jm-scen{margin:32px 0 20px;padding-left:16px;border-left:3px solid #2445DB}
+  .jm-scen-l{margin:0;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+  .jm-scen h3{margin:4px 0 0;font-size:1.2rem;color:#0F2444}
+  .jm-scen p:last-child{margin:6px 0 0;color:#434F62;line-height:1.6;max-width:68ch}
+  .jm-tbl-wrap{margin-top:40px}
+  .jm-tbl{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.5}
+  .jm-tbl thead th{text-align:left;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#434F62;padding:0 16px 12px 0;border-bottom:2px solid #0F2444}
+  .jm-tbl tbody th{text-align:left;font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444;white-space:nowrap}
+  .jm-tbl tbody th,.jm-tbl td{padding:16px 16px 16px 0;border-bottom:1px solid #DCE2EA;vertical-align:top}
+  .jm-tbl td{color:#434F62}
+  .jm-tbl td:last-child{color:#0F2444;font-weight:600}
+  @media (max-width:760px){
+    .jm-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .jm-tbl,.jm-tbl tbody,.jm-tbl tr,.jm-tbl th,.jm-tbl td{display:block;width:100%}
+    .jm-tbl tr{padding:16px 0;border-bottom:1px solid #DCE2EA}
+    .jm-tbl tbody th,.jm-tbl td{border:0;padding:0;white-space:normal}
+    .jm-tbl td{margin-top:10px}
+    .jm-tbl td::before{content:attr(data-l);display:block;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#434F62;margin-bottom:2px}
+  }
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* Journey map review (Dec 3): labeled rows, text feelings, aligned curve */
+  .jm-curve{border-bottom:0!important;margin-bottom:16px!important;height:132px!important}
+  .jm-curve::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #C9D2E0}
+  .jm-axis{font-family:"Manrope",system-ui,sans-serif!important;font-size:.75rem!important;letter-spacing:.06em;text-transform:uppercase}
+  .jm-dot-low{background:#fff!important;border:3px solid #2445DB!important;width:14px!important;height:14px!important;margin:-7px 0 0 -7px!important}
+  .jm-col{gap:6px!important;padding:16px!important}
+  .jm-feel{align-self:flex-start;margin:2px 0 4px!important;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.8rem;line-height:1.2;padding:4px 10px;border-radius:999px;background:#E5EBFF;color:#1C39BD}
+  .jm-feel.jm-low{background:#0F2444;color:#fff}
+  .jm-row{margin:6px 0 0!important;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+  .jm-row-t{margin-top:auto!important;padding-top:12px;border-top:1px solid #DCE2EA}
+  .jm-do{margin:0!important}
+  .jm-quote{margin:0!important;padding-top:0!important;border-top:0!important;font-style:normal!important;color:#0F2444;font-weight:500}
+  .jm-quote::before{content:"“"}.jm-quote::after{content:"”"}
+  @media (min-width:901px){
+    .jm-cols{grid-template-rows:repeat(6,auto);row-gap:0!important}
+    .jm-col{display:grid!important;grid-row:span 6;grid-template-rows:subgrid;row-gap:6px!important;align-content:start}
+    .jm-row-t{margin-top:10px!important}
+    .jm-feel{justify-self:start}
+  }
+  /* Journey map, NN/g layout (Dec 3): actor/scenario/goal on top, feelings in the middle, opportunities follow */
+  .jm-head{display:grid;grid-template-columns:1fr 1.4fr 1.6fr;gap:12px 32px;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid #DCE2EA;position:relative}
+  .jm-hl{margin:0;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+  .jm-hv{margin:4px 0 0;font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444;line-height:1.4}
+  .jm-note{position:absolute;top:-4px;right:0;margin:0;font-size:.75rem;font-weight:600;color:#434F62;background:#fff;border:1px solid #DCE2EA;border-radius:999px;padding:3px 10px}
+  .jm-head > div:first-child{padding-right:0}
+  .jm-feelrow{margin-top:20px;padding-top:16px;border-top:1px solid #DCE2EA}
+  .jm-feelrow .jm-curve{margin:8px 0 0!important}
+  .jm-tags{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+  .jm-tags .jm-feel{justify-self:center;margin:0!important}
+  .jm-row-f{margin-top:12px!important;padding-top:12px;border-top:1px solid #DCE2EA}
+  @media (min-width:901px){
+    .jm-cols{grid-template-rows:repeat(7,auto)!important}
+    .jm-col{grid-row:span 7!important}
+    .jm-col .jm-row-f,.jm-col .jm-feel{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px!important;padding:0!important;border:0!important}
+    .jm-col{position:relative}
+  }
+  @media (max-width:900px){
+    .jm-feelrow{display:none}
+    .jm-head{grid-template-columns:1fr;gap:12px}
+    .jm-note{position:static;justify-self:start;order:-1}
+  }
+  /* Evaluating the pilot (Dec 3) */
+  .ev-stats{list-style:none;margin:32px 0 28px;padding:28px 0;border-top:1px solid #DCE2EA;border-bottom:1px solid #DCE2EA;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ev-stats li{display:flex;flex-direction:column;gap:6px;padding:0 clamp(16px,2.5vw,32px);border-left:1px solid #DCE2EA}
+  .ev-stats li:first-child{padding-left:0;border-left:0}
+  .ev-stats b{font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+  .ev-stats strong{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.125rem);line-height:1.1;letter-spacing:-.02em;color:#0F2444}
+  .ev-stats span{color:#434F62;font-size:.95rem}
+  .ev-note{font-size:.9rem!important;color:#434F62;padding-left:12px;border-left:3px solid #DCE2EA}
+  @media (max-width:560px){.ev-stats{grid-template-columns:minmax(0,1fr);row-gap:20px}.ev-stats li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}.ev-stats li:first-child{padding-top:0;border-top:0}}
 </style>
 </head>
 <body>
@@ -313,7 +392,7 @@
         <li><a href="#trust">Designing for trust</a></li>
         <li><a href="#evaluation">Evaluating the pilot</a></li>
         <li><a href="#sitewide">Going site-wide</a></li>
-        <li><a href="#improvements">2026 improvements</a></li>
+        <li><a href="#improvements">Later improvements</a></li>
         <li><a href="#result">Results</a></li>
         <li><a href="#learned">What I learned</a></li>
       </ol>
@@ -321,82 +400,120 @@
 
     <article>
       <section id="overview" aria-labelledby="overview-h">
-        <p class="label" id="overview-h">A small detail with a big impact</p>
-        <blockquote class="quote">
-          <p>An AI answer is only as trustworthy as the source behind it.</p>
-          <p>Instead of asking residents to read a summary and then hunt through search results, I connected every answer to official Boston.gov pages: numbered references in the summary, matched to source links beside it.</p>
-        </blockquote>
+        <p class="label" id="overview-h">Overview</p>
         <figure><div class="panel"><img class="screen" src="images/ai/pilot-answer.jpg" width="1050" height="660" alt="Pilot answer layout: the question, an AI summary with numbered references, a Source links panel listing the matching Boston.gov pages, and a Was this helpful? feedback control"></div><figcaption>The pilot answer layout, shown with placeholder text: numbered references in the summary link to the official pages listed beside it.</figcaption></figure>
         <div class="text">
-          <p>Boston.gov serves residents with different needs, backgrounds, and levels of familiarity with City services. The existing keyword search, powered by Swiftype, often returned broad or unfocused results, so residents needed to know the right terms or dig through several pages.</p>
-          <p>As part of the City's exploration of generative AI, I led the UX/UI design of AI-powered search on Boston.gov, from a focused pilot to a site-wide experience used by residents across the city.</p>
+          <p>Boston.gov serves residents with different needs, backgrounds, and levels of familiarity with City services. The existing keyword search, powered by Swiftype, often returned broad or unfocused results. Residents needed to know the right search terms or look through multiple pages to find what they needed.</p>
+          <p>As the City explored generative AI, I led the UX/UI design of AI-powered search on Boston.gov, helping take the experience from an initial pilot to a site-wide service.</p>
         </div>
       </section>
 
       <section id="problem" aria-labelledby="problem-h">
         <p class="label">The problem</p>
-        <h2 id="problem-h">Introducing AI required more than generating answers.</h2>
-        <div class="text"><p>On a public-sector website, residents use information to access essential services and make important decisions. Answers had to be useful, understandable, and grounded in reliable City information.</p></div>
+        <h2 id="problem-h">Finding information was only part of the challenge.</h2>
+        <div class="text"><p>On a public-sector website, residents rely on information to access essential services and make important decisions. Introducing AI meant addressing more than the limitations of traditional search. Answers also needed to be clear, reliable, and useful.</p></div>
         <div class="two">
-          <div><h3>Finding relevant information</h3><p>Keyword search required residents to know specific terms to find the right resources.</p></div>
-          <div><h3>Maintaining trust</h3><p>AI responses had to reflect official Boston.gov content, not introduce unsupported or misleading information.</p></div>
-          <div><h3>Connecting answers to action</h3><p>A summary wasn't enough. Residents also needed an easy way to reach the official pages and services behind it.</p></div>
-          <div><h3>Being honest about AI</h3><p>Residents needed to know when they were reading an AI-generated answer, and that it could occasionally be wrong.</p></div>
+          <div><h3>Finding relevant information</h3><p>Keyword search often required residents to know specific terms or navigate through multiple results to find the right information.</p></div>
+          <div><h3>Maintaining trust</h3><p>AI-generated answers needed to be grounded in official Boston.gov content, without introducing unsupported or misleading information.</p></div>
+          <div><h3>Connecting answers to action</h3><p>A summary alone wasn't enough. Residents needed clear links to the official pages and services where they could find more information or take the next step.</p></div>
+          <div><h3>Setting clear expectations</h3><p>Residents needed to know when an answer was AI-generated and understand that it might not always be accurate.</p></div>
         </div>
         <div class="hmw"><p>The design challenge</p><p>How might we help residents find City information by asking questions naturally, while keeping AI answers trustworthy, understandable, and connected to official resources?</p></div>
       </section>
 
       <section id="research" aria-labelledby="research-h">
         <p class="label">Research</p>
-        <h2 id="research-h">Mapping a resident's journey before designing.</h2>
-        <div class="text"><p>Before designing any screens, I mapped how a resident might use AI search to solve a real task. The scenario: <strong>Dan, a business owner trying to get his business certified.</strong> The journey map follows his actions, thoughts, and feelings across five phases, and turns the low points into design opportunities.</p></div>
+        <h2 id="research-h">Understanding the resident journey.</h2>
+        <div class="text"><p>Before designing the experience, I mapped how a resident might use AI search to complete a real task. For the pilot, I created an illustrative scenario around Dan, a business owner looking to get his business certified in Boston.</p><p>The journey follows Dan through five phases, capturing his actions, thoughts, and feelings along the way.</p></div>
         <figure class="jm" aria-labelledby="jm-cap">
           <div class="panel">
-            <div class="jm-curve" aria-hidden="true">
-              <span class="jm-axis jm-pos">Confident</span><span class="jm-axis jm-neg">Overwhelmed</span>
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="10,58 30,82 50,38 70,44 90,16" /></svg>
-              <span class="jm-dot" style="left:10%;top:58%"></span><span class="jm-dot" style="left:30%;top:82%"></span><span class="jm-dot" style="left:50%;top:38%"></span><span class="jm-dot" style="left:70%;top:44%"></span><span class="jm-dot" style="left:90%;top:16%"></span>
+            <div class="jm-head">
+              <div><p class="jm-hl">Actor</p><p class="jm-hv">Dan, business owner</p></div>
+              <div><p class="jm-hl">Scenario</p><p class="jm-hv">Finding information about business certification</p></div>
+              <div><p class="jm-hl">Goal</p><p class="jm-hv">Understand the requirements and figure out what steps to take</p></div>
             </div>
-            <ol class="jm-cols"><li class="jm-col">
+                        <ol class="jm-cols"><li class="jm-col">
             <p class="jm-phase">1. Learning</p>
-            <p class="jm-do">Dan is starting a business and knows he needs to register it. He decides to search online.</p>
-            <p class="jm-quote">“I’m wondering what certificates I need to start a business.”</p>
+            <p class="jm-row">Doing</p>
+            <p class="jm-do">Dan knows he needs to get his business certified but isn't sure where to start. He decides to look for information online.</p>
+            <p class="jm-row jm-row-t">Thinking</p>
+            <p class="jm-quote">I need to figure out what I need to do to get my business certified.</p>
+            <p class="jm-row jm-row-f">Feeling</p>
+            <p class="jm-feel jm-mid">Unsure</p>
           </li><li class="jm-col">
             <p class="jm-phase">2. Searching</p>
-            <p class="jm-do">He visits Boston.gov, starts looking, and sees a lot of information. Then he finds AI search.</p>
-            <p class="jm-quote">“I’m overwhelmed by the amount of information.”</p>
+            <p class="jm-row">Doing</p>
+            <p class="jm-do">Dan visits Boston.gov and finds several pages and resources, but isn't sure which ones are relevant. While exploring the site, he discovers AI search.</p>
+            <p class="jm-row jm-row-t">Thinking</p>
+            <p class="jm-quote">There is a lot of information. Where should I start?</p>
+            <p class="jm-row jm-row-f">Feeling</p>
+            <p class="jm-feel jm-low">Overwhelmed</p>
           </li><li class="jm-col">
-            <p class="jm-phase">3. Evaluating results</p>
-            <p class="jm-do">He reads the conversational answer, scrolls to the links, and compares them.</p>
-            <p class="jm-quote">“The paragraph tells me the steps I need in a simple, easy-to-follow way.”</p>
+            <p class="jm-phase">3. Reviewing answers</p>
+            <p class="jm-row">Doing</p>
+            <p class="jm-do">Dan asks a question using AI search. He receives a conversational answer that summarizes the information and provides links to relevant Boston.gov pages.</p>
+            <p class="jm-row jm-row-t">Thinking</p>
+            <p class="jm-quote">This makes the requirements easier to understand.</p>
+            <p class="jm-row jm-row-f">Feeling</p>
+            <p class="jm-feel jm-up">Relieved</p>
           </li><li class="jm-col">
-            <p class="jm-phase">4. Decision making</p>
-            <p class="jm-do">He clicks the most relevant result and reads how to get certified.</p>
-            <p class="jm-quote">“This link is giving me all I need.”</p>
+            <p class="jm-phase">4. Verifying information</p>
+            <p class="jm-row">Doing</p>
+            <p class="jm-do">Dan reviews the suggested links to confirm the information and find the most relevant guidance for his situation.</p>
+            <p class="jm-row jm-row-t">Thinking</p>
+            <p class="jm-quote">Now I know which information applies to me.</p>
+            <p class="jm-row jm-row-f">Feeling</p>
+            <p class="jm-feel jm-up">Reassured</p>
           </li><li class="jm-col">
-            <p class="jm-phase">5. Taking action</p>
-            <p class="jm-do">He gathers the details and begins the certification process.</p>
-            <p class="jm-quote">“I have a step-by-step guide to help me get to my goal.”</p>
+            <p class="jm-phase">5. Taking the next step</p>
+            <p class="jm-row">Doing</p>
+            <p class="jm-do">With a clearer understanding of the requirements, Dan follows the relevant link to learn more about the certification process and what he needs to do next.</p>
+            <p class="jm-row jm-row-t">Thinking</p>
+            <p class="jm-quote">I know where to go and what to do next.</p>
+            <p class="jm-row jm-row-f">Feeling</p>
+            <p class="jm-feel jm-high">Confident</p>
           </li></ol>
+            <div class="jm-feelrow" aria-hidden="true">
+              <p class="jm-row">Feeling</p>
+              <div class="jm-curve" aria-hidden="true">
+              <span class="jm-axis jm-pos">Confident</span><span class="jm-axis jm-neg">Overwhelmed</span>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="9.4,58 29.7,86 50,40 70.3,28 90.6,12" /></svg>
+              <span class="jm-dot" style="left:9.4%;top:58%"></span><span class="jm-dot jm-dot-low" style="left:29.7%;top:86%"></span><span class="jm-dot" style="left:50%;top:40%"></span><span class="jm-dot" style="left:70.3%;top:28%"></span><span class="jm-dot" style="left:90.6%;top:12%"></span>
+            </div>
+              <div class="jm-tags"><span class="jm-feel jm-mid">Unsure</span><span class="jm-feel jm-low">Overwhelmed</span><span class="jm-feel jm-up">Relieved</span><span class="jm-feel jm-up">Reassured</span><span class="jm-feel jm-high">Confident</span></div>
+            </div>
           </div>
-          <figcaption id="jm-cap">A simplified version of my journey map for the pilot. Dan's confidence drops when Boston.gov overwhelms him with information, then rises once AI search gives him clear steps and the right link.</figcaption>
+          <figcaption id="jm-cap">The journey map illustrates how Dan's confidence changes throughout the experience, from feeling overwhelmed by information to finding clear guidance and relevant resources.</figcaption>
         </figure>
-        <h3 style="margin-top:48px">Opportunities that shaped the design</h3>
-        <ul class="tags"><li>Make AI search easy to find</li><li>Use simple language</li><li>Make results clear</li><li>Provide only relevant, accurate links</li><li>Give enough information to compare</li><li>Make links clearly clickable</li><li>Provide consistent, actionable information</li><li>Provide multilingual experiences</li><li>Be accessible to people with disabilities</li><li>Work well on mobile and desktop</li><li>Ask for and use feedback</li></ul>
-        <div class="text"><p>These opportunities became the backbone of the design: plain language, clear and relevant source links, accessibility, mobile support, and a built-in way to collect feedback.</p></div>
+        
+        <div class="opp" role="group" aria-labelledby="opp-h">
+        <p class="label" style="margin-top:72px">Design opportunities</p>
+        <h3 id="opp-h" class="opp-h">Turning journey insights into design priorities.</h3>
+        <div class="text"><p>The journey map helped identify opportunities to make AI search easier to use and more helpful.</p></div>
+        <ul class="opp-list">
+          <li><strong>Findability and clarity</strong><span>Make AI search easy to find and use simple, understandable language.</span></li>
+          <li><strong>Relevant results</strong><span>Provide clear answers, accurate links, and enough information to help residents evaluate their options.</span></li>
+          <li><strong>Clear next steps</strong><span>Make links easy to identify and provide consistent, actionable information.</span></li>
+          <li><strong>Accessibility and inclusion</strong><span>Support multilingual experiences and people with disabilities.</span></li>
+          <li><strong>Flexible access</strong><span>Make the experience work well on mobile and desktop.</span></li>
+          <li><strong>Continuous improvement</strong><span>Give residents a way to share feedback.</span></li>
+        </ul>
+        <div class="text"><p>These opportunities helped guide the design, with a focus on clear answers, relevant sources, accessibility, and an experience residents could use across devices.</p></div>
+        </div>
       </section>
 
       <section id="pilot" aria-labelledby="pilot-h">
         <p class="label">The pilot</p>
-        <h2 id="pilot-h">Starting where the content was ready.</h2>
+        <h2 id="pilot-h">Starting with content that was ready.</h2>
         <div class="text">
-          <p>Rather than launching AI across the whole site, the team piloted it on the Office of Economic Opportunity and Inclusion (OEOI) section. Earlier, I had redesigned how residents and businesses find information in that section, organizing it around what people look for rather than the City's internal structure.</p>
-          <p>That work made OEOI the natural place to start: its pages were well structured and current, giving the AI a reliable foundation. <strong>AI quality depends on content quality.</strong></p>
+          <p>Rather than launching AI across the entire site, the team started with a pilot in the Office of Economic Opportunity and Inclusion (OEOI) section. I had previously redesigned how residents and businesses find information in this section, organizing content around what people need rather than the City's internal structure.</p>
+          <p>That work made OEOI a natural place to start. Its pages were well structured and up to date, giving the AI a more reliable content foundation.</p>
+          <p><strong>AI quality depends on content quality.</strong></p>
         </div>
         <figure><div class="panel"><img class="screen" src="images/ai/pilot-home.jpg" width="1040" height="760" alt="Pilot search page with a disclosure about AI-generated answers, a contact email, three example business questions, and a question box with a note to validate answers on Boston.gov"></div><figcaption>The pilot start page: a plain-language disclosure, example questions to show what to ask, and a reminder to validate answers.</figcaption></figure>
         
-        <h3 style="margin-top:48px">Mapping the pilot flow</h3>
-        <div class="text"><p>I mapped the full flow before designing screens: how residents reach AI search from the office's pages, ask a question, and what they can do with the results, including opening a source, giving feedback, or starting a new search.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Mapping the experience</h3>
+        <div class="text"><p>Before designing the screens, I mapped the end-to-end experience: how residents access AI search from OEOI pages, ask questions, and interact with the results. This included opening source links, sharing feedback, and starting a new search.</p></div>
         <figure><div class="panel"><div class="scroller flowwrap" tabindex="0" role="region" aria-label="Pilot user flow, scrolls sideways on small screens"><svg class="flowsvg" viewBox="0 0 750 760" role="img" aria-labelledby="uf-t uf-d" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, system-ui, sans-serif">
 <title id="uf-t">AI search user flow for the pilot</title>
 <desc id="uf-d">From the Economic Opportunity and Inclusion page, the resident clicks Search, reaches the AI search screen, asks a question, and clicks Search to see the results screen. From the results they can: select a result, which opens the page in a new tab; give feedback, which opens feedback options where they select options and send, then return to the results; or start a new search, which returns them to the AI search screen. If they choose not to, they stay on the results.</desc>
@@ -404,7 +521,7 @@
 <rect x="20" y="22.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="110.0" y="42.2" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Economic Opportunity</text><text x="110.0" y="57.8" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">and Inclusion page</text><rect x="240" y="27.0" width="140" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="310.0" y="50.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Click “Search”</text><rect x="420" y="22.0" width="170" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="505.0" y="50.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">AI search screen</text><path d="M200,50 L238,50" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M380,50 L418,50" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="430" y="127.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="505.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Ask a question</text><rect x="240" y="127.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="315.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Click “Search”</text><rect x="20" y="122.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="110.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Results screen</text><path d="M505,78.0 L505,125.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M430,150 L392,150" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M240,150 L202,150" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="20" y="227.0" width="180" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="110.0" y="250.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">View results</text><path d="M110,178.0 L110,225.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M110,273 L110,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="170" y="327.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="245.0" y="350.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Select a result</text><path d="M110,350 L168,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><polygon points="410,312.0 474.0,350 410,388.0 346.0,350" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="410" y="342.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Open the</text><text x="410" y="357.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">page?</text><path d="M320,350 L344.0,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="510" y="322.0" width="220" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="620.0" y="350.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Page opens in a new tab</text><path d="M474.0,350 L508,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="492.0" y="338.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="410" y="402.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><rect x="170" y="437.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="245.0" y="460.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Give feedback</text><path d="M110,460 L168,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><polygon points="410,422.0 474.0,460 410,498.0 346.0,460" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="410" y="452.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Leave</text><text x="410" y="467.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">feedback?</text><path d="M320,460 L344.0,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="510" y="432.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="600.0" y="460.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Feedback options</text><path d="M474.0,460 L508,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="492.0" y="448.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="410" y="512.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><rect x="510" y="527.0" width="180" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="600.0" y="550.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Select options</text><path d="M600,488.0 L600,525.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="330" y="527.0" width="110" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="385.0" y="550.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Send</text><path d="M510,550 L442,550" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="385" y="588.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">Then back to results</text><polygon points="240,602.0 304.0,640 240,678.0 176.0,640" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="240" y="632.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">New</text><text x="240" y="647.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">search?</text><path d="M110,640 L174.0,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="380" y="612.0" width="220" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="490.0" y="640.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Back to AI search screen</text><path d="M304.0,640 L378,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="342.0" y="628.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="240" y="692.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><text x="20" y="735.0" font-size="12" font-weight="800" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Legend</text><rect x="90" y="721" width="40" height="28" rx="6" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="138" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Screen</text><rect x="210" y="723" width="40" height="24" rx="12" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="258" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Action</text><polygon points="350,720 370,735 350,750 330,735" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="378" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Decision</text>
 </svg></div></div>
           <figcaption>The pilot user flow, redrawn for readability from my original Miro map.</figcaption></figure>
-        <h3 style="margin-top:48px">Designed for mobile from the start</h3>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Designed for mobile from the start</h3>
         <div class="text"><p>On phones, the source links collapse into a "View source links" control under the summary, so the answer stays readable without losing the path to official pages.</p></div>
         <figure><div class="panel"><ul class="phones" aria-label="Pilot mobile screens">
           <li><img class="screen" src="images/ai/pilot-mobile-home.jpg" width="390" height="844" alt="Pilot mobile start page with the AI disclosure, example questions, and a question box"><p>Start</p></li>
@@ -414,72 +531,75 @@
 
       <section id="trust" aria-labelledby="trust-h">
         <p class="label">Designing for trust</p>
-        <h2 id="trust-h">Clear about what's AI, and where it comes from.</h2>
-        <div class="text"><p>I explored multiple concepts before committing to a direction, then worked closely with engineering and the Content Director to balance the experience with technical and content requirements.</p></div>
+        <h2 id="trust-h">Clear about what's AI and where answers come from.</h2>
+        <div class="text"><p>I explored multiple concepts before settling on a direction, then worked closely with engineering and the Content Director to balance the experience with technical and content requirements.</p></div>
         <div class="two">
-          <div><h3>Disclose, plainly</h3><p>Every entry point explains that answers are AI-generated, that some may be incorrect, and how to reach the team.</p></div>
-          <div><h3>Show the sources</h3><p>Numbered references tie each part of the answer to the official page it came from.</p></div>
-          <div><h3>Invite feedback</h3><p>A "Was this helpful?" control under every answer feeds directly into improving the experience.</p></div>
-          <div><h3>Honest when it doesn't know</h3><p>Dedicated states tell residents plainly when there's no information available, or when something went wrong, instead of showing a weak or speculative answer.</p></div>
+          <div><h3>Disclose, plainly</h3><p>Every entry point explains that answers are AI-generated, may sometimes be incorrect, and provides a way to contact the team.</p></div>
+          <div><h3>Show the sources</h3><p>Numbered references connect information in each answer to the official Boston.gov pages it comes from, so residents can check the original information.</p></div>
+          <div><h3>Invite feedback</h3><p>A “Was this helpful?” control appears below every answer, giving residents a way to share feedback and helping the team improve the experience.</p></div>
+          <div><h3>Be honest when it doesn't know</h3><p>Dedicated states explain when information isn't available or something goes wrong, rather than presenting incomplete or speculative answers.</p></div>
         </div>
-        <div class="text"><p><strong>Accessibility was built in from the start:</strong> layout and hierarchy that keep the answer, sources, and actions easy to scan, and full keyboard access to search, read responses, and reach source links.</p></div>
+        <div class="text"><p>Accessibility was part of the design from the start. I focused on clear layout and hierarchy so answers, sources, and actions are easy to scan, and ensured residents could use search, read responses, and access source links with a keyboard.</p></div>
       </section>
 
       <section id="evaluation" aria-labelledby="eval-h">
         <p class="label">Evaluating the pilot</p>
-        <h2 id="eval-h">Did AI search change how residents felt about search?</h2>
-        <div class="text"><p>After the pilot, we compared feedback sentiment between traditional search and AI Search, using Boston.gov's existing feedback mechanism.</p></div>
-        <ul class="results">
-          <li><strong>11% → 34.9%</strong><p>positive feedback, traditional search vs. AI Search.</p></li>
-          <li><strong>85% → 65.1%</strong><p>negative feedback, traditional search vs. AI Search.</p></li>
+        <h2 id="eval-h">Did AI Search change how residents felt about search?</h2>
+        <div class="text"><p>After the pilot, we compared feedback sentiment for traditional search and AI Search using Boston.gov's existing feedback mechanism.</p></div>
+        <ul class="ev-stats">
+          <li><b>Positive feedback</b><strong>11% → 34.9%</strong><span>Traditional search vs. AI Search</span></li>
+          <li><b>Negative feedback</b><strong>85% → 65.1%</strong><span>Traditional search vs. AI Search</span></li>
         </ul>
-        <div class="text"><p>The results showed a meaningful shift, but negative sentiment remained an opportunity. The feedback also reinforced a key point: <strong>generating an answer doesn't mean a resident has found what they need.</strong> We kept improving.</p>
-          <p style="font-size:.95rem">These figures measure feedback sentiment, not search success or task completion.</p></div>
+        <div class="text"><p>The results showed a meaningful shift toward positive feedback, although negative sentiment remained. They also reinforced an important distinction: a generated answer doesn't necessarily mean a resident found what they needed. There was still room to improve.</p>
+          <p class="ev-note">These figures reflect feedback sentiment, not search success or task completion.</p></div>
       </section>
 
       <section id="sitewide" aria-labelledby="site-h">
         <p class="label">Going site-wide</p>
         <h2 id="site-h">From one office to all of Boston.gov.</h2>
-        <div class="text"><p>After the pilot and further iterations, AI Search expanded across Boston.gov, replacing Swiftype. A much larger and more varied range of content meant a new question: how should AI search appear on every page without getting in the way?</p></div>
-        <h3 style="margin-top:40px">Exploring the entry point</h3>
-        <div class="text"><p>I explored several treatments for a search banner that sits above each page's content: light, dark, and white backgrounds, collapsed and expanded states, and example questions as chips.</p></div>
+        <div class="text"><p>Following the pilot and several rounds of iteration, AI Search expanded across Boston.gov, replacing Swiftype. With a much larger and more varied range of content, the next challenge was deciding how to make AI Search available across the site without getting in the way of the page content.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Exploring the entry point</h3>
+        <div class="text"><p>I explored several treatments for a search banner positioned above each page's content. Concepts varied in background color, collapsed and expanded states, and the use of example questions as chips.</p></div>
         <figure><div class="panel"><div class="scroller" tabindex="0" role="region" aria-label="Banner explorations, scrolls sideways"><img src="images/ai/explorations.jpg" width="1230" height="700" style="width:1230px" alt="Design explorations for the Introducing AI Search banner: grey, dark navy, and white versions, each in a collapsed and an expanded state with a description and example questions, plus previews placed above a Boston permits and licenses page"></div></div>
           <figcaption>Banner explorations in collapsed and expanded states, previewed on a real Boston.gov page.</figcaption></figure>
-        <h3 style="margin-top:48px">The chosen direction</h3>
-        <div class="text"><p>A dark banner stands out from page content without competing with it. It keeps the disclosure, the question box, and example questions together, and stacks cleanly on phones.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">The chosen direction</h3>
+        <div class="text"><p>The dark banner creates a clear distinction from the page content without competing with it. It brings the AI disclosure, question field, and example questions together in one place, while adapting to a stacked layout on mobile.</p></div>
         <div class="pair2" style="grid-template-columns:2.6fr 1fr;align-items:start">
           <figure><div class="panel"><img class="screen" src="images/ai/banner.jpg" width="1440" height="264" alt="Final Introducing AI Search banner: a disclosure on the left and a question box with example questions on the right, on a dark navy background"></div></figure>
           <figure><div class="panel"><img class="screen" src="images/ai/banner-mobile.jpg" width="380" height="546" alt="Mobile version of the banner with the disclosure, question box, and example questions stacked"></div></figure>
         </div>
-        <h3 style="margin-top:48px">Live on Boston.gov</h3>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Live on Boston.gov</h3>
         <div class="pair2">
           <figure><div class="panel"><img class="screen" src="images/ai/live-home.jpg" width="1600" height="821" alt="Boston.gov homepage with the live Boston.gov Search banner above the Welcome to the City of Boston header"></div><figcaption>The search banner on the Boston.gov homepage.</figcaption></figure>
           <figure><div class="panel"><img class="screen" src="images/ai/live-answer.jpg" width="1600" height="1056" alt="Live AI answer to How do I pay a parking ticket?, listing online, mail, phone, and in-person options with details, plus feedback buttons"></div><figcaption>A live answer: a direct summary, organized options, and a feedback control.</figcaption></figure>
         </div>
-        <h3 style="margin-top:48px">The team's continued work</h3>
-        <div class="text"><p>While I was on leave, another designer added a control that lets residents switch between AI Search and traditional search. It reinforced a principle that runs through this project: introducing new technology shouldn't remove familiar ways of accomplishing a task.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Continuing to evolve the experience</h3>
+        <div class="text"><p>While I was on leave, another designer added an option for residents to switch between AI Search and traditional search. This extended an important principle of the project: introducing new technology shouldn't take away familiar ways of finding information.</p></div>
       </section>
 
       <section id="improvements" aria-labelledby="imp-h">
-        <p class="label">2026 improvements</p>
-        <h2 id="imp-h">Clearer choices, closer sources, better feedback.</h2>
-        <div class="text"><p>This year I designed a new round of improvements based on what residents told us through feedback. Three priorities shaped it: give residents a clear choice, bring sources into the answer itself, and learn exactly why an answer did or didn't work.</p></div>
+        <p class="label">Later improvements · 2026</p>
+        <h2 id="imp-h">Refining the experience through resident feedback.</h2>
+        <div class="text"><p>After the site-wide launch, another round of improvements was made based on feedback collected from residents. While I was on maternity leave, an external team continued the work, building on the existing design and making adjustments to better support how residents use search.</p>
+          <p>The overall experience and visual direction remained consistent, while new controls and interactions were introduced to give residents more choice, make sources easier to verify, and collect more useful feedback.</p></div>
 
-        <h3 style="margin-top:40px">1. A clear choice between results and answers</h3>
-        <div class="text"><p>Some residents want a list of pages; others want a direct answer. The search banner now offers both, with a short explanation of each. The button changes from <strong>Search</strong> to <strong>Ask</strong>, and the suggestions change from popular searches to popular questions, so the interface always matches what the resident chose.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">1. A clearer choice between results and answers</h3>
+        <div class="text"><p>Some residents prefer a list of pages; others want a direct answer. The search experience was updated to make these options clearer, including radio buttons below the search field so residents can choose between traditional search and AI Search.</p></div>
         <div class="stack2">
           <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-results.jpg" width="1280" height="348" alt="Boston.gov Search banner with Search results selected: a What are you looking for? box, a Search button, and popular searches"></div><figcaption>Search results selected</figcaption></figure>
           <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-ai.jpg" width="1280" height="348" alt="Boston.gov Search banner with AI summary selected: a How can I help you? box, an Ask button, and popular questions"></div><figcaption>AI summary selected</figcaption></figure>
         </div>
-        <div class="text"><p>On the results page, tabs let residents switch between the two at any time without retyping their question.</p></div>
+        <div class="text"><p>The button label and suggested queries also adapt to the selected option. On the results page, tabs let residents switch between the two experiences without retyping their question.</p></div>
         <figure><div class="panel"><img class="screen" src="images/ai/v2-tabs.jpg" width="630" height="130" alt="Search results and AI summary tabs below the search box"></div></figure>
 
-        <h3 style="margin-top:48px">2. Sources right where they're needed</h3>
-        <div class="text"><p>Building on the source links from the pilot, each part of the answer now carries a small <strong>source</strong> chip. Hovering or focusing on it shows the exact Boston.gov pages behind that statement, so residents can verify a fact without leaving the answer. Related questions and a clear AI disclaimer close every response.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">2. Sources right where they're needed</h3>
+        <div class="text"><p>Building on the source links introduced during the pilot, each part of an answer now includes a small source chip. Hovering over or focusing on a chip reveals the Boston.gov pages behind that statement, allowing residents to verify information without leaving the answer.</p>
+          <p>Related questions and a clear AI disclaimer also appear at the end of each response.</p></div>
         <figure><div class="panel"><img class="screen" src="images/ai/v2-answer.jpg" width="782" height="1060" alt="AI summary for Pay for a parking ticket: an answer organized by online, phone, and in person, with source chips after each statement, a popover listing two source pages, a Did this answer your question? control, related questions, and an AI disclaimer"></div><figcaption>The AI summary with inline source chips. One is open, showing the pages behind that statement.</figcaption></figure>
 
-        <h3 style="margin-top:48px">3. Feedback that tells us what to fix</h3>
-        <div class="text"><p>I originally designed the thumbs up and down feedback for AI Search. This year I expanded it: after a rating, residents can say exactly what went wrong or what went well. The options map to things the team can act on, such as outdated content, broken links, the wrong language, or slow loading, turning feedback into a content and quality roadmap.</p></div>
+        <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">3. More actionable feedback</h3>
+        <div class="text"><p>The original thumbs-up and thumbs-down feedback control was expanded to collect more specific input. After rating an answer, residents can select what went well or what went wrong.</p>
+          <p>Options include outdated content, broken links, incorrect language, and slow loading. This gives the team more specific information to identify issues and prioritize improvements.</p></div>
         <div class="pair2" style="align-items:start">
           <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-wrong.jpg" width="562" height="811" alt="What went wrong? dialog with checkboxes for wrong topic, inaccurate information, out-of-date information, confusing answer, missing link, broken link, wrong language, slow loading, wanting a specific page instead, not answering the question, and other"></div><figcaption>After a thumbs down</figcaption></figure>
           <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-well.jpg" width="562" height="551" alt="What went well? dialog with checkboxes for accurate and up-to-date information, clear answer, a direct link, finding something hard to search for, faster than the old way, and other"></div><figcaption>After a thumbs up</figcaption></figure>

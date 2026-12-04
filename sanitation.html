@@ -265,6 +265,104 @@
   /* Phone overflow fix (Dec 2): let grid columns shrink and cap fixed-width screenshots */
   .layout > *,.pair2 > *,.pair3 > *,.flow3 > *,.flow3 li,.step > *,.two > *,.carts > *,.phones > *,.cs-facts > *,figure{min-width:0}
   img[style*="max-width:560px"]{max-width:min(100%,560px)!important}
+  /* Closing Impact: navy band (Dec 4) */
+  article section#result{background:#0F2444;color:#fff;border-radius:20px;border-top:0!important;padding:clamp(32px,5vw,56px)!important;margin:clamp(40px,5vw,64px) 0}
+  article section#result + section{border-top:0}
+  #result .label{color:#9DB2FF!important}
+  #result h2{color:#fff!important}
+  #result .text p{color:#CBD3E1!important}
+  #result ul.results,#result ul.o-high{list-style:none;margin:28px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #2C3A55;border-bottom:0}
+  #result ul.results li,#result ul.o-high li{background:none!important;border:0!important;border-radius:0!important;overflow:visible;padding:24px 24px 24px 0!important;display:flex;flex-direction:column;gap:6px;min-width:0}
+  #result ul.results li::before{display:none!important}
+  #result ul.results li:nth-child(even),#result ul.o-high li:nth-child(even){padding-left:24px!important;border-left:1px solid #2C3A55!important}
+  #result ul.results li:nth-child(n+3),#result ul.o-high li:nth-child(n+3){border-top:1px solid #2C3A55!important}
+  #result ul.results strong,#result ul.o-high strong{color:#fff!important;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.25rem)!important;line-height:1.1;letter-spacing:-.02em;margin:0}
+  #result ul.results p,#result ul.o-high p{color:#CBD3E1!important;font-size:.98rem;line-height:1.5;margin:0!important;max-width:40ch}
+  #result ul.results .r-title,#result ul.o-high b{color:#fff!important;font-weight:700;font-family:"Manrope",system-ui,sans-serif}
+  #result ul.outcomes{list-style:none;margin:0!important;padding:24px 0 0;border-top:1px solid #2C3A55;display:grid;gap:12px}
+  #result ul.outcomes li{color:#CBD3E1;line-height:1.6;padding-left:22px;position:relative}
+  #result ul.outcomes li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#9DB2FF}
+  #result ul.outcomes strong{color:#fff}
+  @media (max-width:640px){
+    #result ul.results,#result ul.o-high{grid-template-columns:minmax(0,1fr)!important}
+    #result ul.results li:nth-child(n),#result ul.o-high li:nth-child(n){padding:20px 0!important;border-left:0!important}
+    #result ul.results li:nth-child(n+2),#result ul.o-high li:nth-child(n+2){border-top:1px solid #2C3A55!important}
+  }
+  /* Screenshots sit directly on the page, without the light-blue box (Dec 4) */
+  .panel:has(img){background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+  .panel:has(img) > figcaption,.panel:has(img) figcaption{margin-top:14px!important;color:#434F62}
+  .mob-panel{gap:clamp(24px,5vw,64px)!important}
+  /* Page background #FBFCFD (Dec 4, near white) */
+  :root{--bg:#FBFCFD}
+  html,body{background:#FBFCFD!important}
+  .site,.hero,header.hero,.work,.other{background:#FBFCFD!important}
+  /* Quick fixes (Dec 4): tap targets, résumé label, end-of-case-study links */
+  nav.top ul a{display:inline-block;padding:10px 2px;margin:-10px -2px}
+  nav.top .name{display:inline-block;padding:10px 0;margin:-10px 0}
+  .pdf-tag{font-size:.78em;font-weight:600;color:#434F62}
+  .next .next-more{margin:18px 0 0!important;font-size:1rem;color:#CBD3E1}
+  .next .next-more a{color:#fff!important;font-size:1rem!important;font-weight:600;text-decoration:underline;text-decoration-color:#9DB2FF;text-underline-offset:4px;text-decoration-thickness:2px}
+  .next .next-more a:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px;border-radius:2px}
+  .next .next-more span{margin:0 10px;color:#7F8BA3}
+  /* Intro screenshots: matching browser frames (Dec 4) */
+  .flow3{align-items:start}
+  .bframe{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #DCE2EA,0 10px 24px rgba(15,36,68,.08)}
+  .bbar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#F7F8FA;border-bottom:1px solid #E6EAF0}
+  .bbar i{width:8px;height:8px;border-radius:50%;background:#C9D1DD}
+  .bview{aspect-ratio:16 / 11;background:#fff;overflow:hidden}
+  .bview img.screen{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;border-radius:0!important;box-shadow:none!important;border:0!important}
+  .flow3 p{margin-top:14px!important}
+  .bview{aspect-ratio:3 / 4}
+  /* New interactions (Dec 4): enlarge screenshots, phone section menu, back to top, reading time */
+  .cs-readline{margin:14px 0 0;font-size:.95rem;color:#434F62;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .cs-readline a{font-weight:700;color:#0F2444;text-underline-offset:4px;text-decoration-color:#2445DB;text-decoration-thickness:2px}
+  .cs-readline .dot{color:#A9B4C7}
+  main img.screen.zoomable{cursor:zoom-in}
+  main img.screen.zoomable:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  .lb{border:0;padding:0;margin:auto;background:transparent;max-width:min(1400px,94vw);max-height:92vh;overflow:visible}
+  .lb::backdrop{background:rgba(15,36,68,.88)}
+  .lb-inner{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .lb img{display:block;max-width:min(1400px,94vw);max-height:calc(92vh - 70px);width:auto;height:auto;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lb-cap{margin:0;color:#E6EAF0;font-size:.95rem;line-height:1.5;max-width:70ch;text-align:center}
+  .lb-close{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0F2444;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .lb-close:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px}
+  @media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbIn .18s ease-out}@keyframes lbIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}}
+  .mtoc{display:none}
+  @media (max-width:1060px){
+    .mtoc{display:block;position:sticky;top:0;z-index:20;margin:0;padding:0 20px;background:rgba(251,252,253,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid #DCE2EA}
+    .mtoc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
+    .mtoc summary::-webkit-details-marker{display:none}
+    .mtoc summary .lbl{white-space:nowrap;flex:none}.mtoc summary .cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#434F62;margin-left:-4px}.mtoc summary::after{flex:none;margin-right:4px}
+    .mtoc summary::after{content:"";width:9px;height:9px;border-right:2px solid #0F2444;border-bottom:2px solid #0F2444;transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+    .mtoc[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+    .mtoc summary:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+    .mtoc ol{list-style:none;margin:0;padding:4px 0 12px}
+    .mtoc a{display:block;padding:12px 4px;border-top:1px solid #E6EAF0;color:#0F2444;text-decoration:none;font-weight:600}
+    .mtoc a[aria-current="true"]{color:#1C39BD}
+    .mtoc a:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+  }
+  .totop{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:#0F2444;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(15,36,68,.25);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .totop.show{opacity:1;visibility:visible}
+  .totop svg{width:20px;height:20px}
+  .totop:hover{background:#1A35B0}
+  .totop:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  html{scroll-padding-top:72px}
+/* scannability */
+section > .label{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#1C39BD;font-weight:700}
+section > .label .ln{display:inline-block;margin-right:10px;padding-right:10px;border-right:1.5px solid currentColor;opacity:.85;font-variant-numeric:tabular-nums}
+.cs-result .label,#result .label{color:#9DB2FF}
+.insight{margin:28px 0;padding:6px 0 6px 20px;border-left:3px solid #2445DB;font-family:var(--head);font-weight:700;font-size:1.15rem;line-height:1.5;color:#0F2444;max-width:42em}
+.toc > ol{border-left:0}
+.toc .tg{margin:0 0 16px}
+.toc .tg-h{display:block;font-family:var(--head);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62;margin:0 0 6px}
+.toc a .n,.mtoc a .n{display:inline-block;min-width:1.9em;font-size:.82em;font-weight:600;color:#434F62;font-variant-numeric:tabular-nums}
+.toc a[aria-current="true"] .n{color:#1C39BD}
+.mtoc .tg-h{display:block;padding:14px 4px 4px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+.mtoc ol ol{padding:0}
+
+/* intro band (Dec 4) */
+header.hero{background:#F3F5F8!important;padding-bottom:clamp(48px,6vw,80px)!important;border-bottom:1px solid #E3E8EF}
+body > div.container:first-of-type{background:#F3F5F8;box-shadow:0 0 0 100vmax #F3F5F8;clip-path:inset(0 -100vmax)}
 </style>
 </head>
 <body>
@@ -272,7 +370,7 @@
 <div class="container">
   <nav class="top" aria-label="Main">
     <a class="name" href="index.html">Juliana Donovan Agudelo</a>
-    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul>
+    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé<span class="pdf-tag" aria-hidden="true">&nbsp;PDF</span></a></li></ul>
   </nav>
 </div>
 
@@ -282,13 +380,14 @@
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Giving residents control of specialty waste pickups</h1>
       <p class="lede">Creating a new online experience for Boston residents to book and manage mattress and special collection item pickups.</p>
+      <p class="cs-readline"><span>9 min read</span><span class="dot" aria-hidden="true">·</span><a href="#final">Jump to final design</a></p>
       <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" aria-label="Sanitation Scheduling live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
       <div class="panel">
         <ol class="flow3" aria-label="Booking in three screens">
-          <li><img class="screen" src="images/sanitation/items.jpg" width="695" height="1105" alt="Step 1 of 4, Items to collect: the address at the top, a four-step progress tracker, a note about the ten-item yearly limit, counters for each mattress and box spring size, and a confirmation checkbox"><p>1. <span>Choose items</span></p></li>
-          <li><img class="screen" src="images/sanitation/date.jpg" width="520" height="910" alt="Step 2 of 4, Select a date: a note about when to put items out, and a calendar where only available dates are highlighted"><p>2. <span>Pick an available date</span></p></li>
-          <li><img class="screen" src="images/sanitation/confirmation.jpg" width="460" height="430" alt="Appointment confirmed: a confirmation code, a reminder about when to put items out, a Cancel appointment link, and a Done button"><p>3. <span>Get a confirmation</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/sanitation/items.jpg" width="695" height="1105" alt="Step 1 of 4, Items to collect: the address at the top, a four-step progress tracker, a note about the ten-item yearly limit, counters for each mattress and box spring size, and a confirmation checkbox"></div></div><p>1. <span>Choose items</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/sanitation/date.jpg" width="520" height="910" alt="Step 2 of 4, Select a date: a note about when to put items out, and a calendar where only available dates are highlighted"></div></div><p>2. <span>Pick an available date</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/sanitation/confirmation.jpg" width="460" height="430" alt="Appointment confirmed: a confirmation code, a reminder about when to put items out, a Cancel appointment link, and a Done button"></div></div><p>3. <span>Get a confirmation</span></p></li>
         </ol>
       </div>
 
@@ -305,7 +404,7 @@
         <section class="cs-impact" aria-labelledby="impact-h">
           <h2 class="cs-label" id="impact-h">Impact</h2>
           <ul class="cs-impact-list">
-            <li><strong>111,859</strong><span>mattress bookings since launch</span></li>
+            <li><strong>115,600</strong><span>bookings since launch across all three services</span></li>
             <li><strong>46,180</strong><span>mattress bookings in 2026</span></li>
             <li><strong>3 services</strong><span>mattresses, special collection items, and recycling carts built on one pattern</span></li>
           </ul>
@@ -317,23 +416,12 @@
   <div class="container layout">
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#problem">The problem</a></li>
-        <li><a href="#service">Mapping the service</a></li>
-        <li><a href="#flow">Designing the experience</a></li>
-        <li><a href="#wireframes">Wireframes</a></li>
-        <li><a href="#testing">Testing</a></li>
-        <li><a href="#final">Final design</a></li>
-        <li><a href="#scale">Built to scale</a></li>
-        <li><a href="#result">Results</a></li>
-        <li><a href="#learned">What I learned</a></li>
-      </ol>
+      <ol><li class="tg"><span class="tg-h" id="tg-discover">Discover</span><ol aria-labelledby="tg-discover"><li><a href="#overview"><span class="n">01</span> Overview</a></li><li><a href="#problem"><span class="n">02</span> The problem</a></li><li><a href="#service"><span class="n">03</span> Mapping the service</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-design">Design</span><ol aria-labelledby="tg-design"><li><a href="#flow"><span class="n">04</span> Designing the experience</a></li><li><a href="#wireframes"><span class="n">05</span> Wireframes</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-test">Test</span><ol aria-labelledby="tg-test"><li><a href="#testing"><span class="n">06</span> Testing</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-outcome">Outcome</span><ol aria-labelledby="tg-outcome"><li><a href="#final"><span class="n">07</span> Final design</a></li><li><a href="#scale"><span class="n">08</span> Built to scale</a></li><li><a href="#result"><span class="n">09</span> Impact</a></li><li><a href="#learned"><span class="n">10</span> What I learned</a></li></ol></li></ol>
     </nav>
 
     <article>
       <section id="overview" aria-labelledby="overview-h">
-        <p class="label" id="overview-h">Overview</p>
+        <p class="label" id="overview-h"><span class="ln">01</span>Overview</p>
         <blockquote class="quote">
           <p>Bringing a fragmented service together.</p>
           <p>Residents needed a simpler way to schedule and manage specialty waste pickups. I created a new digital experience that brings the process together, making it easier to understand service requirements, book a pickup, and manage appointments without calling 311.</p>
@@ -347,7 +435,7 @@
       </section>
 
       <section id="problem" aria-labelledby="problem-h">
-        <p class="label">The problem</p>
+        <p class="label"><span class="ln">02</span>The problem</p>
         <h2 id="problem-h">Scheduling a pickup meant calling 311. Managing one meant calling again.</h2>
         <div class="text"><p>Boston residents relied heavily on 311 to arrange mattress pickups. The existing process created challenges for both residents and the teams responsible for coordinating collections.</p></div>
         <div class="two">
@@ -365,7 +453,7 @@
       </section>
 
       <section id="service" aria-labelledby="service-h">
-        <p class="label">Mapping the service</p>
+        <p class="label"><span class="ln">03</span>Mapping the service</p>
         <h2 id="service-h">Understanding what happens behind every pickup.</h2>
         <div class="text"><p>Before designing screens, I needed to understand how the service actually worked. I mapped the end-to-end service and facilitated a service blueprinting session with a developer.</p>
           <p>The blueprint connected the resident journey, from learning about the service and scheduling a pickup to preparing items for collection, with the work happening behind the scenes. This included staff responsibilities, contractor coordination, databases, and the policies that shaped each step.</p>
@@ -381,11 +469,11 @@
           <li><strong>Missed pickups</strong><span>Contractors sometimes arrived to find that no items had been left out.</span></li>
           <li><strong>Legacy system dependencies</strong><span>The existing experience relied on the City's 311 infrastructure, limiting what residents could manage online.</span></li>
         </ul>
-        <div class="text"><p>The key takeaway was that improving the booking form alone wouldn't solve the problem. We needed to create a new, end-to-end experience that connected the resident journey with the operational rules and processes behind every pickup.</p></div>
+        <div class="text"><p class="insight">The key takeaway was that improving the booking form alone wouldn't solve the problem. We needed to create a new, end-to-end experience that connected the resident journey with the operational rules and processes behind every pickup.</p></div>
       </section>
 
       <section id="flow" aria-labelledby="flow-h">
-        <p class="label">Designing the experience</p>
+        <p class="label"><span class="ln">04</span>Designing the experience</p>
         <h2 id="flow-h">Making booking simple and flexible.</h2>
         <div class="text"><p>Based on these findings, I mapped out two main user journeys: booking a pickup and managing an existing appointment.</p>
           <p>The booking flow starts with an address check, so residents know whether their location qualifies before moving forward. If an address isn't eligible, the experience explains why rather than leaving residents at a dead end.</p>
@@ -394,14 +482,14 @@
         <h3 style="margin-top:48px">Key design decisions</h3>
         <div class="two">
           <div><h3>Check the address first</h3><p>Starting with an address check ensures residents only see the services and available dates that apply to their location.</p></div>
-          <div><h3>Explain the rules at the right moment</h3><p>Important requirements including the annual 10-item limit, curbside placement timing, and item condition appear when residents need them to make a decision.</p></div>
+          <div><h3>Explain the rules at the right moment</h3><p>Important requirements including the <strong>annual 10-item limit</strong>, curbside placement timing, and item condition appear when residents need them to make a decision.</p></div>
           <div><h3>Show only available dates</h3><p>The calendar displays dates residents can actually book based on their address and collection schedule, preventing them from selecting unavailable appointments.</p></div>
           <div><h3>Give residents control after booking</h3><p>A confirmation code, reminder emails, and a cancellation link make it easier for residents to manage their appointments without having to call the City.</p></div>
         </div>
       </section>
 
       <section id="wireframes" aria-labelledby="wire-h">
-        <p class="label">Wireframes</p>
+        <p class="label"><span class="ln">05</span>Wireframes</p>
         <h2 id="wire-h">Designing for the full service journey.</h2>
         <div class="text"><p>I translated the research and user flows into wireframes for two key journeys: booking a pickup and managing an existing appointment.</p>
           <p>An important part of the experience was making eligibility clear. I designed dedicated screens to explain why some addresses didn't qualify and what residents could do next, so they wouldn't reach a dead end.</p></div>
@@ -412,9 +500,9 @@
       </section>
 
       <section id="testing" aria-labelledby="test-h">
-        <p class="label">Usability testing</p>
+        <p class="label"><span class="ln">06</span>Usability testing</p>
         <h2 id="test-h">Testing the experience with residents.</h2>
-        <div class="text"><p>I facilitated usability testing with eight participants, each testing both workflows: booking and canceling a pickup. I also reviewed the experience with internal stakeholders to validate policy requirements and operational details.</p>
+        <div class="text"><p>I facilitated usability testing with <strong>eight participants</strong>, each testing both workflows: booking and canceling a pickup. I also reviewed the experience with internal stakeholders to validate policy requirements and operational details.</p>
           <p>Testing helped identify where residents struggled to understand the rules, navigate the calendar, and manage an existing appointment. I used these findings to refine the content, interactions, and overall flow.</p></div>
         <h3 style="margin-top:48px">What we learned and changed</h3>
         <div class="two">
@@ -426,7 +514,7 @@
       </section>
 
       <section id="final" aria-labelledby="final-h">
-        <p class="label">The final experience</p>
+        <p class="label"><span class="ln">07</span>The final experience</p>
         <h2 id="final-h">A straightforward booking experience, from start to finish.</h2>
         <div class="text"><p>The new experience guides residents through four steps: checking their address, selecting items, choosing a pickup date, and reviewing their information. After booking, they receive a confirmation with everything they need to manage their appointment.</p></div>
 
@@ -461,9 +549,9 @@
       </section>
 
       <section id="scale" aria-labelledby="scale-h">
-        <p class="label">Built to scale</p>
+        <p class="label"><span class="ln">08</span>Built to scale</p>
         <h2 id="scale-h">One reusable pattern, multiple City services.</h2>
-        <div class="text"><p>Rather than designing a one-off booking form, I built the experience around reusable components and a consistent workflow. This created a foundation that could support additional City services without starting from scratch.</p></div>
+        <div class="text"><p class="insight">Rather than designing a one-off booking form, I built the experience around reusable components and a consistent workflow. This created a foundation that could support additional City services without starting from scratch.</p></div>
         <div class="two">
           <div class="path"><h3>Special collection items</h3><p class="path-sub">Same workflow, different items.</p><p>The special collection items service uses the same booking experience and underlying logic. The main difference is the selection step, which includes appliances and other large items instead of mattress sizes.</p><p style="margin-top:14px"><a class="live2" href="https://www.boston.gov/trash-and-recycling/special-collection-items#/special_item">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for special collection items (opens Boston.gov)</span></a></p></div>
           <div class="path"><h3>Recycling cart requests</h3><p class="path-sub">Extended to a new service in 2025.</p><p>At the end of 2025, I designed a new online service for residents to request recycling carts. I reused the existing components and interaction patterns, adapting the workflow to accommodate the additional steps required for this service.</p><p style="margin-top:14px"><a class="live2" href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for recycling cart requests (opens Boston.gov)</span></a></p></div>
@@ -480,11 +568,11 @@
       </section>
 
       <section id="result" aria-labelledby="result-h">
-        <p class="label">The result</p>
+        <p class="label"><span class="ln">09</span>Impact</p>
         <h2 id="result-h">A citywide self-service experience.</h2>
         <div class="text"><p>Since launching in 2024, the new online mattress collection service has given residents more control over scheduling and managing pickups.</p></div>
         <ul class="results results2">
-          <li><strong>111,859</strong><p class="r-title">Mattress bookings</p><p>Cumulative bookings since launch</p></li>
+          <li><strong>115,600</strong><p class="r-title">Total bookings</p><p>All three services since launch</p></li>
           <li><strong>46,180</strong><p class="r-title">Bookings in 2026</p><p>Mattress collection only</p></li>
         </ul>
         <ul class="outcomes">
@@ -495,7 +583,7 @@
       </section>
 
       <section id="learned" aria-labelledby="learn-h">
-        <p class="label">What I learned</p>
+        <p class="label"><span class="ln">10</span>What I learned</p>
         <h2 id="learn-h">Good service design makes complexity easier to navigate.</h2>
         <div class="lessons">
           <div><h3>Understand the system before designing the interface.</h3><p>Some of the biggest challenges, like missed pickups and hidden scheduling rules, weren't visible from the booking screen alone. Mapping the service and working with Sanitation staff helped uncover these issues before moving into design.</p></div>
@@ -508,7 +596,7 @@
   </div>
 
   <section class="next" aria-label="Next case study">
-    <div class="container"><p>Next case study</p><a href="ai-search.html">AI-Powered Search</a></div>
+    <div class="container"><p>Next case study</p><a href="ai-search.html">AI Search</a><p class="next-more"><a href="index.html#contact">Get in touch</a><span aria-hidden="true">·</span><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé (PDF)</a></p></div>
   </section>
 </main>
 
@@ -521,6 +609,43 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true');}})},{rootMargin:'-30% 0px -60% 0px'});
     document.querySelectorAll('article section[id]').forEach(s=>io.observe(s));
   }
+</script>
+
+<dialog class="lb" aria-label="Enlarged screenshot"><button class="lb-close" type="button" aria-label="Close enlarged screenshot">&times;</button><div class="lb-inner"><img alt=""><p class="lb-cap"></p></div></dialog>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Enlarge screenshots */
+  const dlg=document.querySelector('.lb'), dImg=dlg.querySelector('img'), dCap=dlg.querySelector('.lb-cap');
+  const capFor=img=>{const fig=img.closest('figure');const fc=fig&&fig.querySelector('figcaption');if(fc)return fc.textContent.trim();const li=img.closest('li');const p=li&&li.querySelector(':scope > p');return p?p.textContent.trim():''};
+  document.querySelectorAll('main img.screen').forEach(img=>{
+    if(img.closest('a'))return;
+    img.classList.add('zoomable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
+    img.setAttribute('aria-label','Enlarge screenshot: '+(img.alt||capFor(img)));
+    const open=()=>{dImg.src=img.currentSrc||img.src;dImg.alt=img.alt;const c=capFor(img);dCap.textContent=c;dCap.hidden=!c;dlg.showModal();};
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  /* Phone section menu */
+  const toc=document.querySelector('.toc ol'), layout=document.querySelector('.layout');
+  if(toc&&layout){
+    const d=document.createElement('details');d.className='mtoc';
+    d.innerHTML='<summary><span class="lbl">On this page</span><span class="cur"></span></summary>';
+    const ol=toc.cloneNode(true);d.appendChild(ol);
+    layout.parentNode.insertBefore(d,layout);
+    ol.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.open=false;}));
+    const cur=d.querySelector('.cur');
+    const sync=()=>{const a=document.querySelector('.toc a[aria-current="true"]');ol.querySelectorAll('a').forEach(x=>x.toggleAttribute('aria-current',false));if(a){const m=ol.querySelector('a[href="'+a.getAttribute('href')+'"]');if(m)m.setAttribute('aria-current','true');cur.textContent='· '+a.textContent;}else cur.textContent='';};
+    new MutationObserver(sync).observe(toc,{subtree:true,attributes:true,attributeFilter:['aria-current']});sync();
+  }
+  /* Back to top */
+  const top=document.querySelector('.totop');
+  const onScroll=()=>top.classList.toggle('show',scrollY>1200);addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}});
+})();
 </script>
 </body>
 </html>

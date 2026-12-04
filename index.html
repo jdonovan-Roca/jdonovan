@@ -47,7 +47,7 @@
 
   .hero{position:relative;padding:64px 0 0;overflow:hidden}
   .hero .wrap{position:relative;z-index:1}
-  .hero h2{margin:0;font-size:clamp(2.4rem,5.4vw,4.25rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;max-width:15ch}
+  .hero h1{margin:0;font-size:clamp(2.4rem,5.4vw,4.25rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;max-width:15ch}
   .hero p{max-width:56ch;font-size:1.15rem;margin:24px 0 0;color:var(--ink-2)}
   .reveal{font:inherit;font-family:var(--head);font-weight:700;margin-top:32px;padding:12px 20px;border:2px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;cursor:pointer}
   .reveal[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -584,8 +584,8 @@
 
   /* ===== Hero refinement (Nov 24) ===== */
   .hero{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)!important;background:#F1F2F4}
-  .hero h2{font-family:"Manrope",sans-serif!important;font-weight:700!important;font-size:clamp(2.5rem,6.6vw,5.25rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:#0F2444;max-width:none!important;text-wrap:balance}
-  .hero h2 span{display:block}
+  .hero h1{font-family:"Manrope",sans-serif!important;font-weight:700!important;font-size:clamp(2.5rem,6.6vw,5.25rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:#0F2444;max-width:none!important;text-wrap:balance}
+  .hero h1 span{display:block}
   .hero p{font-family:"Manrope",sans-serif!important;font-size:clamp(1.125rem,1.5vw,1.25rem)!important;line-height:1.6!important;color:#434F62!important;max-width:36em!important;margin:28px 0 0!important}
   .hero .actions{margin-top:36px!important}
   .hero-cta{display:inline-flex!important;align-items:center;gap:10px;font-family:"Manrope",sans-serif!important;font-weight:600!important;font-size:1rem!important;min-height:52px;padding:0 28px!important;border-radius:999px!important;background:#2445DB!important;border:2px solid #2445DB!important;color:#fff!important;text-decoration:none!important}
@@ -597,7 +597,7 @@
   html{scroll-behavior:smooth}
   #work{scroll-margin-top:16px}
   @media (max-width:760px){
-    .hero h2 span{display:inline}
+    .hero h1 span{display:inline}
     .hero p{margin-top:20px!important}
     .hero .actions{margin-top:28px!important}
   }
@@ -611,22 +611,74 @@
   /* Type system (Dec 2): Manrope only. Headings 800, titles 700, labels 700, buttons 600, body 400 */
   body,p,li,dd,figcaption,td,th{font-family:"Manrope",system-ui,sans-serif}
   h1,h2,h3,h4,h5,h6{letter-spacing:-.01em!important}
-  h1,.hero h2,.contact h2{letter-spacing:-.025em!important;font-weight:800!important}
+  h1,.hero h1,.contact h2{letter-spacing:-.025em!important;font-weight:800!important}
   .label,.facts dt,.p2-sum dt,.work .p2-sum dt,.st-label,.tags li,.path .tag{font-family:"Manrope",system-ui,sans-serif!important;font-weight:700!important}
   .btn,.copybtn,.p2-btn,.hero-cta,button,input,select,textarea,svg text{font-family:"Manrope",system-ui,sans-serif!important;font-weight:600!important}
   .hero p,.p2-desc,.ps-l,.work .ps-l,figcaption{font-weight:400!important}
+  /* Other projects: Role and link line up at the bottom of every card (Dec 4) */
+  .pcard .role{margin-top:auto!important;padding-top:12px}
+  .pcard .role + .live{margin-top:0!important;padding-top:10px}
+  /* Page background #FBFCFD (Dec 4, near white) */
+  :root{--bg:#FBFCFD}
+  html,body{background:#FBFCFD!important}
+  .site,.hero,header.hero,.work,.other{background:#FBFCFD!important}
+  /* Other projects cards: browser-framed screenshots (Dec 4) */
+  .other .pimg.photo{background:#EEF0F4!important;padding:22px 22px 0!important;box-shadow:none!important}
+  .other .pimg.photo::before{content:"";display:block;height:18px;background:#fff;border:1px solid #DCE2EA;border-bottom:1px solid #E6EAF0;border-radius:8px 8px 0 0;background-image:radial-gradient(circle,#C9D1DD 3px,transparent 3.5px),radial-gradient(circle,#C9D1DD 3px,transparent 3.5px),radial-gradient(circle,#C9D1DD 3px,transparent 3.5px);background-size:12px 18px;background-repeat:no-repeat;background-position:10px 0,22px 0,34px 0}
+  .other .pimg.photo img{height:calc(100% - 18px)!important;border-radius:0!important;border-top:0!important}
+  .pcard .live{margin-top:auto!important;padding-top:16px!important}
+  /* Quick fixes (Dec 4): tap targets, résumé label, end-of-case-study links */
+  nav.top ul a{display:inline-block;padding:10px 2px;margin:-10px -2px}
+  nav.top .name{display:inline-block;padding:10px 0;margin:-10px 0}
+  .pdf-tag{font-size:.78em;font-weight:600;color:#434F62}
+  .next .next-more{margin:18px 0 0!important;font-size:1rem;color:#CBD3E1}
+  .next .next-more a{color:#fff!important;font-size:1rem!important;font-weight:600;text-decoration:underline;text-decoration-color:#9DB2FF;text-underline-offset:4px;text-decoration-thickness:2px}
+  .next .next-more a:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px;border-radius:2px}
+  .next .next-more span{margin:0 10px;color:#7F8BA3}
+
+/* intro band (Dec 4) */
+.site header.hero{background:#F3F5F8!important;border-bottom:1px solid #E3E8EF}
+.site > .wrap:first-child{background:#F3F5F8;box-shadow:0 0 0 100vmax #F3F5F8;clip-path:inset(0 -100vmax)}
+
+/* Selected work: project cards #F8FAFC (Dec 4) */
+.projs{counter-reset:pj;gap:clamp(28px,4vw,40px)!important}
+.work .projs article.proj2{background:#F8FAFC!important;border:1px solid #E3E8EF!important;border-radius:28px;padding:clamp(24px,5vw,56px)!important}
+.proj2 .p2-head h4::before{counter-increment:pj;content:"0" counter(pj);display:block;font-family:"Manrope",system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:#1C39BD;margin-bottom:10px}
+.work .proj2 .p2-media{background:#fff!important;border-radius:16px;box-shadow:0 1px 2px rgba(15,36,68,.06)}
+
+.other .pcard{background:#F8FAFC!important;border-color:#E3E8EF!important}
+.other .pimg.photo{background:#F8FAFC!important}
+
+/* Cards: stronger border + browser frames on Selected work screenshots (Dec 4) */
+.work .projs article.proj2{border-color:#DCE2EA!important}
+.other .pcard{border-color:#DCE2EA!important}
+.work .proj2 .p2-media:not(.multi){background:radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 10px 6px/12px 12px no-repeat,radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 22px 6px/12px 12px no-repeat,radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 34px 6px/12px 12px no-repeat,linear-gradient(#E6EAF0,#E6EAF0) 0 24px/100% 1px no-repeat,#fff!important;padding-top:25px!important;box-shadow:none!important;border:1px solid #DCE2EA!important;border-radius:12px!important}
+.work .proj2 .st-shot{background:radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 10px 6px/12px 12px no-repeat,radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 22px 6px/12px 12px no-repeat,radial-gradient(circle,#C9D1DD 3px,transparent 3.5px) 34px 6px/12px 12px no-repeat,linear-gradient(#E6EAF0,#E6EAF0) 0 24px/100% 1px no-repeat,#fff!important;padding-top:25px}
+
+/* Shorter screenshot crop (Dec 4) */
+.work .proj2 .p2-media:not(.multi){aspect-ratio:2/1!important}
+.work .p2-media:not(.multi) img[src*="email-focus"]{object-position:center top!important}
+.work .proj2 .st-shot{height:clamp(240px,30vw,360px);overflow:hidden}
+.work .proj2 .st-shot img{height:100%;object-fit:cover;object-position:top}
+
+.p2-phones{list-style:none;margin:0;padding:clamp(20px,3vw,32px) clamp(16px,4vw,56px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);background:#fff;border:1px solid #DCE2EA;border-radius:12px;overflow:hidden}
+.p2-phones li{display:flex;flex-direction:column;gap:12px;min-width:0}
+.p2-phones .ph{border:1px solid #DCE2EA;border-bottom:0;border-radius:22px 22px 0 0;overflow:hidden;height:clamp(220px,30vw,380px);box-shadow:0 10px 24px -16px rgba(15,36,68,.4)}
+.p2-phones .ph img{display:block;width:100%;height:auto}
+.p2-phones{align-items:start}
+@media (max-width:600px){.p2-phones{gap:10px;padding:16px 12px 0}.p2-phones .st-label{font-size:.78rem;gap:6px;line-height:1.2}.p2-phones .st-label .st-n{display:none}.p2-phones .st-label{min-height:2.5em;align-items:flex-end}.p2-phones .ph{height:220px;border-radius:14px 14px 0 0}}
 </style>
 </head>
 <body>
 
 <div class="frame">
  <div class="site" id="site" data-palette="ink">
-  <div class="wrap"><nav class="top" aria-label="Preview navigation"><span class="name">Juliana Donovan Agudelo</span><ul><li><a href="#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul></nav></div>
+  <div class="wrap"><nav class="top" aria-label="Preview navigation"><span class="name">Juliana Donovan Agudelo</span><ul><li><a href="#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé<span class="pdf-tag" aria-hidden="true">&nbsp;PDF</span></a></li></ul></nav></div>
 
   <header class="hero">
     <div class="wrap">
-      <h2><span>Designing simple,</span> <span>accessible experiences</span> <span>for complex systems.</span></h2>
-      <p>I'm a Boston-based Senior UX/UI Designer who designs digital products and services that make complex processes easier to navigate. I bring together user needs, organizational goals, and technology to create experiences that are simple, accessible, and useful.</p>
+      <h1><span>Designing simple,</span> <span>accessible experiences</span> <span>for complex systems.</span></h1>
+      <p>I'm a Boston-based Senior UX/UI Designer focused on making complex digital products and services easier to navigate. I bring together user needs, organizational goals, and technology to create experiences that are simple, accessible, and useful.</p>
       <div class="actions"><a class="btn btn-primary hero-cta" href="#work">View my work<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </header>
@@ -636,7 +688,7 @@
     <div class="projs">
       <article class="proj2" aria-labelledby="p-ai">
         <header class="p2-head">
-          <h4 id="p-ai"><a href="ai-search.html">AI-Powered Search</a></h4>
+          <h4 id="p-ai"><a href="ai-search.html">AI Search</a></h4>
           <p class="p2-desc">Helping residents find answers more easily through AI-powered search on Boston.gov.</p>
         </header>
         <figure class="p2-fig">
@@ -644,7 +696,7 @@
           <figcaption>Search and AI-generated answer on Boston.gov</figcaption>
         </figure>
         <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">+23.9 pts</span><span class="ps-l">increase in positive feedback on AI answers</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">Site-wide</span><span class="ps-l">expanded from a one-office pilot to all of Boston.gov</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">2025</span><span class="ps-l">Lead UX/UI Designer</span></dd></div></dl>
-        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="ai-search.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: AI-Powered Search</span></a><a class="btn btn-secondary p2-btn" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" target="_blank" rel="noopener">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for AI-Powered Search (opens Boston.gov in a new tab)</span></a></div>
+        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="ai-search.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: AI Search</span></a><a class="btn btn-secondary p2-btn" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" target="_blank" rel="noopener">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for AI Search (opens Boston.gov in a new tab)</span></a></div>
       </article>
       <article class="proj2" aria-labelledby="p-cn">
         <header class="p2-head">
@@ -656,18 +708,22 @@
           <figcaption>Email step in Access Boston</figcaption>
         </figure>
         <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">Weeks → 40 sec</span><span class="ps-l">time to update a chosen name</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">1,000+</span><span class="ps-l">employees have used the self-service workflow</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">2024</span><span class="ps-l">Lead UX/UI Designer</span></dd></div></dl>
-        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="chosen-name.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: Chosen Name</span></a><p class="p2-note">Internal City tool, not publicly available</p></div>
+        <div class="p2-actions"><a class="btn btn-primary p2-btn" href="chosen-name.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: Chosen Name</span></a><p class="p2-note">Internal City tool</p></div>
       </article>
       <article class="proj2" aria-labelledby="p-ss">
         <header class="p2-head">
           <h4 id="p-ss"><a href="sanitation.html">Sanitation Scheduling</a></h4>
-          <p class="p2-desc">Creating a new online experience for Boston residents to schedule and manage mattress and bulky-item pickups.</p>
+          <p class="p2-desc">Creating a new online experience for Boston residents to schedule and manage mattress and special collection items.</p>
         </header>
         <figure class="p2-fig">
-          <ol class="p2-steps" tabindex="0" aria-label="Sanitation Scheduling, three steps"><li><p class="st-label"><span class="st-n" aria-hidden="true">1</span>Choose items</p><div class="st-shot"><img src="images/sanitation/step-items.jpg" width="1000" height="1755" alt="Step 1, choose items: a list of mattress and box spring types with quantity controls and a note that households can book up to 10 items per year" loading="lazy"></div></li><li><p class="st-label"><span class="st-n" aria-hidden="true">2</span>Pick a date</p><div class="st-shot"><img src="images/sanitation/step-date.jpg" width="1000" height="1865" alt="Step 2, pick a date: a March calendar where only available pickup dates can be selected" loading="lazy"></div></li><li><p class="st-label"><span class="st-n" aria-hidden="true">3</span>Get confirmation</p><div class="st-shot"><img src="images/sanitation/step-confirmed.jpg" width="1000" height="1025" alt="Step 3, confirmation: appointment confirmed with a confirmation code, a reminder of when to put items out, and a link to cancel" loading="lazy"></div></li></ol>
-          <figcaption>A look at the mattress pickup experience on Boston.gov, from selecting items and choosing a pickup date to confirmation.<span class="swipe-hint"> · Swipe to see all three steps</span></figcaption>
+          <ol class="p2-phones" aria-label="Sanitation Scheduling on mobile, three steps">
+<li><p class="st-label"><span class="st-n" aria-hidden="true">1</span>Choose items</p><div class="ph"><img src="images/sanitation/m-items.jpg" width="576" height="1250" alt="Mobile step 1, Items to collect: note about the ten-item yearly limit and counters for each mattress size"></div></li>
+<li><p class="st-label"><span class="st-n" aria-hidden="true">2</span>Pick a date</p><div class="ph"><img src="images/sanitation/m-date.jpg" width="576" height="1250" alt="Mobile step 2, Select a date: curbside timing note and a calendar showing only available dates"></div></li>
+<li><p class="st-label"><span class="st-n" aria-hidden="true">3</span>Get confirmation</p><div class="ph"><img src="images/sanitation/m-confirmation.jpg" width="576" height="1250" alt="Mobile confirmation: Appointment confirmed with a confirmation code, curbside timing reminder, and a cancel link"></div></li>
+</ol>
+          <figcaption>Booking a mattress pickup on a phone, from choosing items to confirmation.</figcaption>
         </figure>
-        <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">111,859</span><span class="ps-l">mattress bookings since launch</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">3 services</span><span class="ps-l">one reusable pattern for mattresses, bulky items, and carts</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">2024</span><span class="ps-l">Lead UX/UI Designer</span></dd></div></dl>
+        <dl class="p2-sum"><div class="ps-key"><dt>Key metric</dt><dd><span class="ps-v">115,600</span><span class="ps-l">bookings since launch across all three services</span></dd></div><div><dt>Outcome</dt><dd><span class="ps-v2">3 services</span><span class="ps-l">one reusable pattern for mattresses, special collection items, and carts</span></dd></div><div><dt>Role · Year</dt><dd><span class="ps-v3">2024</span><span class="ps-l">Lead UX/UI Designer</span></dd></div></dl>
         <div class="p2-actions"><a class="btn btn-primary p2-btn" href="sanitation.html">Read the case study<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">: Sanitation Scheduling</span></a><a class="btn btn-secondary p2-btn" href="https://www.boston.gov/departments/public-works/mattress-recycling#/mattress" target="_blank" rel="noopener">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh"> for Sanitation Scheduling (opens Boston.gov in a new tab)</span></a></div>
       </article>
     </div>
@@ -675,14 +731,13 @@
 
   <section class="other" aria-labelledby="other-h"><div class="wrap">
     <h3 id="other-h">Other projects</h3>
-    <p class="intro">A collection of digital services I've helped design for the City of Boston, focused on making everyday interactions with the city simpler, more accessible, and easier to navigate.</p>
+    <p class="intro">A collection of digital services I've helped design for the City of Boston, focused on making everyday interactions with city services simpler, more accessible, and easier to navigate.</p>
     <ul class="pgrid">
       <li class="pcard">
         <div class="pimg photo"><img src="images/family-pass.jpg" alt="Family Pass signup, step 1 of 6: student information, with a labeled progress bar showing all six steps" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
           <h4>Boston Family Pass</h4>
-          <p class="desc">Self-service signup and eligibility that lets families enroll directly on Boston.gov for free access to the City's cultural institutions.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <p class="desc">Designed a self-service registration flow giving families free admission to City cultural institutions.</p>
           <a class="live" href="https://www.boston.gov/family-days-signup" aria-label="View live service: Boston Family Pass (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
@@ -690,8 +745,7 @@
         <div class="pimg photo"><img src="images/project-tracker.jpg" alt="Project Tracker with search, list and map views, filters, and a list of City projects with photos" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
           <h4>Citywide Project Tracker</h4>
-          <p class="desc">A central place for residents to explore, track, and stay informed about City-led projects across Boston.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <p class="desc">Designed a central place for residents to explore City-led projects and follow their progress.</p>
           <a class="live" href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="View live service: Citywide Project Tracker (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
@@ -699,8 +753,7 @@
         <div class="pimg photo"><img src="images/property-lookup.jpg" alt="Property details overview showing address and owner (both blurred), assessed value, property type and a parcel map" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
           <h4>Boston Property Lookup</h4>
-          <p class="desc">A redesigned lookup that makes property data, including assessments and taxes, easier to search and understand.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <p class="desc">Designed a lookup that makes property assessments and taxes easier to find and understand.</p>
           <a class="live" href="https://properties.boston.gov/" aria-label="View live service: Boston Property Lookup (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
@@ -708,26 +761,23 @@
         <div class="pimg photo"><img src="images/tax-calculator.jpg" alt="Tax calculator with residential and commercial tabs, an address search or estimated value input, and the estimated value shown beside a Calculate button" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
           <h4>Property Tax Relief Calculator</h4>
-          <p class="desc">Helping homeowners see how proposed property tax relief would affect their bill, from just an address.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <p class="desc">Designed a tool that estimates how proposed tax relief could affect a homeowner's bill.</p>
           <a class="live" href="https://www.boston.gov/departments/assessing/mayor-wus-2026-property-tax-relief-calculator" aria-label="View live service: Property Tax Relief Calculator (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
       <li class="pcard">
         <div class="pimg photo"><img src="images/death-certificate.jpg" alt="Step 3 of 7 in the death certificate request: certificate options, asking whether to print the Social Security number, with additional verification fields when Yes is selected" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
-          <h4>Death Certificate Ordering</h4>
-          <p class="desc">Making a difficult task more straightforward: search Boston death records and order certified copies online.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
-          <a class="live" href="https://registry.boston.gov/death" aria-label="View live service: Death Certificate Ordering (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <h4>Registry Certificates</h4>
+          <p class="desc">Improved birth, death, and marriage certificate applications, adding status tracking and an optional Social Security number.</p>
+          <a class="live" href="https://registry.boston.gov/death" aria-label="View live service: Registry Certificates (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
       <li class="pcard">
         <div class="pimg photo"><img src="images/sanitation/cart-card.jpg" alt="Recycle carts request, step 3: the resident's trash day and three upcoming Wednesdays to choose from" loading="lazy" width="1200" height="750"></div>
         <div class="pbody">
           <h4>Recycling Cart Requests</h4>
-          <p class="desc">Request a new, replacement, or pickup of a recycling cart online, built by reusing the components and logic of the mattress scheduling flow.</p>
-          <p class="role"><b>Role:</b> Lead UX/UI Designer</p>
+          <p class="desc">Designed an online flow for new, replacement, and pickup cart requests, built on reusable City components.</p>
           <a class="live" href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts" aria-label="View live service: Recycling Cart Requests (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
@@ -738,7 +788,7 @@
       <div class="grid2">
         <h2 id="contact-h"><span>Let’s work</span><span class="l2">together</span></h2>
         <div class="cbody">
-          <p>I'm open to full-time product design opportunities. If you're building meaningful products and looking for someone who brings clarity to complex problems, I'd love to connect.</p>
+          <p>I'm open to full-time product design opportunities. If you're building meaningful products and looking for a designer who brings clarity to complex problems, I'd love to connect.</p>
           <div class="mailrow"><a class="mail" href="mailto:jdonovanagudelo@gmail.com">jdonovanagudelo<wbr>@gmail.com</a><button type="button" class="btn btn-secondary copybtn" data-email="jdonovanagudelo@gmail.com">Copy email</button></div><p class="copied" role="status" aria-live="polite"></p>
           <ul class="meta-links" aria-label="Other ways to connect">
             <li><a href="https://www.linkedin.com/in/julianadonovana" rel="noopener">LinkedIn</a></li>

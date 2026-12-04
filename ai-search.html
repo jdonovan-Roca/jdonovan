@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Powered Search case study | Juliana Donovan Agudelo</title>
+<title>AI Search case study | Juliana Donovan Agudelo</title>
 <meta name="description" content="How I designed AI-powered search for Boston.gov, from a one-office pilot to a site-wide launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,6 +332,129 @@
   .ev-stats span{color:#434F62;font-size:.95rem}
   .ev-note{font-size:.9rem!important;color:#434F62;padding-left:12px;border-left:3px solid #DCE2EA}
   @media (max-width:560px){.ev-stats{grid-template-columns:minmax(0,1fr);row-gap:20px}.ev-stats li{padding:20px 0 0;border-left:0;border-top:1px solid #DCE2EA}.ev-stats li:first-child{padding-top:0;border-top:0}}
+  /* Two impact metrics on AI Search (Dec 4) */
+  .cs-impact-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:760px){.cs-impact-list{grid-template-columns:minmax(0,1fr)}}
+  /* Closing Impact: navy band (Dec 4) */
+  article section#result{background:#0F2444;color:#fff;border-radius:20px;border-top:0!important;padding:clamp(32px,5vw,56px)!important;margin:clamp(40px,5vw,64px) 0}
+  article section#result + section{border-top:0}
+  #result .label{color:#9DB2FF!important}
+  #result h2{color:#fff!important}
+  #result .text p{color:#CBD3E1!important}
+  #result ul.results,#result ul.o-high{list-style:none;margin:28px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #2C3A55;border-bottom:0}
+  #result ul.results li,#result ul.o-high li{background:none!important;border:0!important;border-radius:0!important;overflow:visible;padding:24px 24px 24px 0!important;display:flex;flex-direction:column;gap:6px;min-width:0}
+  #result ul.results li::before{display:none!important}
+  #result ul.results li:nth-child(even),#result ul.o-high li:nth-child(even){padding-left:24px!important;border-left:1px solid #2C3A55!important}
+  #result ul.results li:nth-child(n+3),#result ul.o-high li:nth-child(n+3){border-top:1px solid #2C3A55!important}
+  #result ul.results strong,#result ul.o-high strong{color:#fff!important;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.25rem)!important;line-height:1.1;letter-spacing:-.02em;margin:0}
+  #result ul.results p,#result ul.o-high p{color:#CBD3E1!important;font-size:.98rem;line-height:1.5;margin:0!important;max-width:40ch}
+  #result ul.results .r-title,#result ul.o-high b{color:#fff!important;font-weight:700;font-family:"Manrope",system-ui,sans-serif}
+  #result ul.outcomes{list-style:none;margin:0!important;padding:24px 0 0;border-top:1px solid #2C3A55;display:grid;gap:12px}
+  #result ul.outcomes li{color:#CBD3E1;line-height:1.6;padding-left:22px;position:relative}
+  #result ul.outcomes li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#9DB2FF}
+  #result ul.outcomes strong{color:#fff}
+  @media (max-width:640px){
+    #result ul.results,#result ul.o-high{grid-template-columns:minmax(0,1fr)!important}
+    #result ul.results li:nth-child(n),#result ul.o-high li:nth-child(n){padding:20px 0!important;border-left:0!important}
+    #result ul.results li:nth-child(n+2),#result ul.o-high li:nth-child(n+2){border-top:1px solid #2C3A55!important}
+  }
+  /* Live on Boston.gov: equal frames (Dec 4) */
+  .live2x figure{display:flex;flex-direction:column}
+  .live2x .panel{aspect-ratio:4 / 3;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .live2x .panel img{width:100%;height:auto}
+  /* Designed for mobile: copy beside the phones (Dec 4) */
+  .mob{margin-top:24px}
+  .mob-panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px)!important}
+  .mob-copy p{margin:0;font-size:1.1rem;line-height:1.65;color:#0F2444}
+  .mob-phones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+  .mob-frame{aspect-ratio:390 / 844;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #DCE2EA,0 12px 28px rgba(15,36,68,.10)}
+  .mob-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0!important;box-shadow:none!important}
+  .mob-phones p{margin:12px 0 0;font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:.95rem;color:#0F2444}
+  @media (max-width:760px){.mob-panel{grid-template-columns:minmax(0,1fr)}}
+  /* Captions inside the screenshot panel, consistent across the case study (Dec 4) */
+  .panel > figcaption,.panel figcaption{margin:16px 0 0!important;color:#3F4B5E;font-size:.95rem;line-height:1.5;max-width:70ch}
+  .pair2{align-items:stretch!important}
+  .pair2 > figure{display:flex;flex-direction:column}
+  .pair2 > figure > .panel{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .live2x .panel{aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+  .live2x .shot{aspect-ratio:4 / 3;display:flex;align-items:center;justify-content:center}
+  .live2x .shot img{width:100%;height:auto}
+  .mob-copy p{font-size:1.05rem}
+  .pair2 > figure > .panel:not(:has(figcaption)){justify-content:center}
+  /* Intro screenshots: one browser-frame size for all three (Dec 4) */
+  .flow3{align-items:start}
+  .bframe{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #DCE2EA,0 10px 24px rgba(15,36,68,.08)}
+  .bbar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#F7F8FA;border-bottom:1px solid #E6EAF0}
+  .bbar i{width:8px;height:8px;border-radius:50%;background:#C9D1DD}
+  .bview{aspect-ratio:16 / 11;background:#fff;overflow:hidden}
+  .bview img.screen{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;border-radius:0!important;box-shadow:none!important;border:0!important}
+  .flow3 p{margin-top:14px!important}
+  /* Screenshots sit directly on the page, without the light-blue box (Dec 4) */
+  .panel:has(img){background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+  .panel:has(img) > figcaption,.panel:has(img) figcaption{margin-top:14px!important;color:#434F62}
+  .mob-panel{gap:clamp(24px,5vw,64px)!important}
+  /* Page background #FBFCFD (Dec 4, near white) */
+  :root{--bg:#FBFCFD}
+  html,body{background:#FBFCFD!important}
+  .site,.hero,header.hero,.work,.other{background:#FBFCFD!important}
+  /* Quick fixes (Dec 4): tap targets, résumé label, end-of-case-study links */
+  nav.top ul a{display:inline-block;padding:10px 2px;margin:-10px -2px}
+  nav.top .name{display:inline-block;padding:10px 0;margin:-10px 0}
+  .pdf-tag{font-size:.78em;font-weight:600;color:#434F62}
+  .next .next-more{margin:18px 0 0!important;font-size:1rem;color:#CBD3E1}
+  .next .next-more a{color:#fff!important;font-size:1rem!important;font-weight:600;text-decoration:underline;text-decoration-color:#9DB2FF;text-underline-offset:4px;text-decoration-thickness:2px}
+  .next .next-more a:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px;border-radius:2px}
+  .next .next-more span{margin:0 10px;color:#7F8BA3}
+  /* New interactions (Dec 4): enlarge screenshots, phone section menu, back to top, reading time */
+  .cs-readline{margin:14px 0 0;font-size:.95rem;color:#434F62;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .cs-readline a{font-weight:700;color:#0F2444;text-underline-offset:4px;text-decoration-color:#2445DB;text-decoration-thickness:2px}
+  .cs-readline .dot{color:#A9B4C7}
+  main img.screen.zoomable{cursor:zoom-in}
+  main img.screen.zoomable:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  .lb{border:0;padding:0;margin:auto;background:transparent;max-width:min(1400px,94vw);max-height:92vh;overflow:visible}
+  .lb::backdrop{background:rgba(15,36,68,.88)}
+  .lb-inner{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .lb img{display:block;max-width:min(1400px,94vw);max-height:calc(92vh - 70px);width:auto;height:auto;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lb-cap{margin:0;color:#E6EAF0;font-size:.95rem;line-height:1.5;max-width:70ch;text-align:center}
+  .lb-close{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0F2444;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .lb-close:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px}
+  @media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbIn .18s ease-out}@keyframes lbIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}}
+  .mtoc{display:none}
+  @media (max-width:1060px){
+    .mtoc{display:block;position:sticky;top:0;z-index:20;margin:0;padding:0 20px;background:rgba(251,252,253,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid #DCE2EA}
+    .mtoc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
+    .mtoc summary::-webkit-details-marker{display:none}
+    .mtoc summary .lbl{white-space:nowrap;flex:none}.mtoc summary .cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#434F62;margin-left:-4px}.mtoc summary::after{flex:none;margin-right:4px}
+    .mtoc summary::after{content:"";width:9px;height:9px;border-right:2px solid #0F2444;border-bottom:2px solid #0F2444;transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+    .mtoc[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+    .mtoc summary:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+    .mtoc ol{list-style:none;margin:0;padding:4px 0 12px}
+    .mtoc a{display:block;padding:12px 4px;border-top:1px solid #E6EAF0;color:#0F2444;text-decoration:none;font-weight:600}
+    .mtoc a[aria-current="true"]{color:#1C39BD}
+    .mtoc a:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+  }
+  .totop{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:#0F2444;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(15,36,68,.25);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .totop.show{opacity:1;visibility:visible}
+  .totop svg{width:20px;height:20px}
+  .totop:hover{background:#1A35B0}
+  .totop:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  html{scroll-padding-top:72px}
+/* scannability */
+section > .label{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#1C39BD;font-weight:700}
+section > .label .ln{display:inline-block;margin-right:10px;padding-right:10px;border-right:1.5px solid currentColor;opacity:.85;font-variant-numeric:tabular-nums}
+.cs-result .label,#result .label{color:#9DB2FF}
+.insight{margin:28px 0;padding:6px 0 6px 20px;border-left:3px solid #2445DB;font-family:var(--head);font-weight:700;font-size:1.15rem;line-height:1.5;color:#0F2444;max-width:42em}
+.toc > ol{border-left:0}
+.toc .tg{margin:0 0 16px}
+.toc .tg-h{display:block;font-family:var(--head);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62;margin:0 0 6px}
+.toc a .n,.mtoc a .n{display:inline-block;min-width:1.9em;font-size:.82em;font-weight:600;color:#434F62;font-variant-numeric:tabular-nums}
+.toc a[aria-current="true"] .n{color:#1C39BD}
+.mtoc .tg-h{display:block;padding:14px 4px 4px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+.mtoc ol ol{padding:0}
+
+/* intro band (Dec 4) */
+header.hero{background:#F3F5F8!important;padding-bottom:clamp(48px,6vw,80px)!important;border-bottom:1px solid #E3E8EF}
+body > div.container:first-of-type{background:#F3F5F8;box-shadow:0 0 0 100vmax #F3F5F8;clip-path:inset(0 -100vmax)}
 </style>
 </head>
 <body>
@@ -339,7 +462,7 @@
 <div class="container">
   <nav class="top" aria-label="Main">
     <a class="name" href="index.html">Juliana Donovan Agudelo</a>
-    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul>
+    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé<span class="pdf-tag" aria-hidden="true">&nbsp;PDF</span></a></li></ul>
   </nav>
 </div>
 
@@ -347,15 +470,16 @@
   <header class="hero">
     <div class="container">
       <a class="back" href="index.html#work">Back to all work</a>
-      <h1>Making city information easier to find with AI-powered search</h1>
+      <h1>Making city information easier to find with AI&#8209;powered search</h1>
       <p class="lede">Introducing natural-language search on Boston.gov, while keeping answers trustworthy, accessible, and connected to official sources.</p>
-      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" aria-label="AI-Powered Search live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p class="cs-readline"><span>9 min read</span><span class="dot" aria-hidden="true">·</span><a href="#sitewide">Jump to final design</a></p>
+      <p style="margin-top:20px"><a class="live2" href="https://www.boston.gov/boston-search?tab=results&amp;source=bos_ai_search&amp;language=en&amp;anonymous=true&amp;referrer=/departments/public-works/recycling-boston&amp;q=How%20can%20I%20work%20for%20the%20city%3F" aria-label="AI Search live on Boston.gov (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
       <div class="panel">
         <ol class="flow3" aria-label="From pilot to site-wide search">
-          <li><img class="screen" src="images/ai/pilot-home.jpg" width="1040" height="760" alt="Pilot search page for the Office of Economic Opportunity and Inclusion: What are you looking for?, a disclosure that answers are AI-generated, three example questions, and a question box"><p>1. <span>The pilot</span></p></li>
-          <li><img class="screen" src="images/ai/live-home.jpg" width="1600" height="821" alt="Boston.gov homepage with the Boston.gov Search banner: a short disclosure, a question box, and example questions"><p>2. <span>Site-wide on Boston.gov</span></p></li>
-          <li><img class="screen" src="images/ai/live-answer.jpg" width="1600" height="1056" alt="Live AI answer to How do I pay a parking ticket?, listing online, mail, phone, and in-person options with details, plus feedback buttons"><p>3. <span>A live answer</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/ai/pilot-home.jpg" width="1040" height="760" alt="Pilot search page for the Office of Economic Opportunity and Inclusion: What are you looking for?, a disclosure that answers are AI-generated, three example questions, and a question box"></div></div><p>1. <span>The pilot</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/ai/live-home.jpg" width="1600" height="821" alt="Boston.gov homepage with the Boston.gov Search banner: a short disclosure, a question box, and example questions"></div></div><p>2. <span>Site-wide on Boston.gov</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/ai/live-answer.jpg" width="1600" height="1056" alt="Live AI answer to How do I pay a parking ticket?, listing online, mail, phone, and in-person options with details, plus feedback buttons"></div></div><p>3. <span>A live answer</span></p></li>
         </ol>
       </div>
 
@@ -374,7 +498,6 @@
           <ul class="cs-impact-list">
             <li><strong>+23.9 pts</strong><span>more positive feedback than keyword search</span></li>
             <li><strong>Site-wide</strong><span>from a one-office pilot to all of Boston.gov</span></li>
-            <li><strong>Google Vertex AI</strong><span>answers grounded in official City content</span></li>
           </ul>
         </section>
       </div>
@@ -384,24 +507,14 @@
   <div class="container layout">
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#problem">The problem</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#pilot">The pilot</a></li>
-        <li><a href="#trust">Designing for trust</a></li>
-        <li><a href="#evaluation">Evaluating the pilot</a></li>
-        <li><a href="#sitewide">Going site-wide</a></li>
-        <li><a href="#improvements">Later improvements</a></li>
-        <li><a href="#result">Results</a></li>
-        <li><a href="#learned">What I learned</a></li>
-      </ol>
+      <ol><li class="tg"><span class="tg-h" id="tg-discover">Discover</span><ol aria-labelledby="tg-discover"><li><a href="#overview"><span class="n">01</span> Overview</a></li><li><a href="#problem"><span class="n">02</span> The problem</a></li><li><a href="#research"><span class="n">03</span> Research</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-pilot">Pilot</span><ol aria-labelledby="tg-pilot"><li><a href="#pilot"><span class="n">04</span> The pilot</a></li><li><a href="#trust"><span class="n">05</span> Designing for trust</a></li><li><a href="#evaluation"><span class="n">06</span> Evaluating the pilot</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-scale">Scale</span><ol aria-labelledby="tg-scale"><li><a href="#sitewide"><span class="n">07</span> Going site-wide</a></li><li><a href="#improvements"><span class="n">08</span> Later improvements</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-outcome">Outcome</span><ol aria-labelledby="tg-outcome"><li><a href="#result"><span class="n">09</span> Impact</a></li><li><a href="#learned"><span class="n">10</span> What I learned</a></li></ol></li></ol>
     </nav>
 
     <article>
       <section id="overview" aria-labelledby="overview-h">
-        <p class="label" id="overview-h">Overview</p>
-        <figure><div class="panel"><img class="screen" src="images/ai/pilot-answer.jpg" width="1050" height="660" alt="Pilot answer layout: the question, an AI summary with numbered references, a Source links panel listing the matching Boston.gov pages, and a Was this helpful? feedback control"></div><figcaption>The pilot answer layout, shown with placeholder text: numbered references in the summary link to the official pages listed beside it.</figcaption></figure>
+        <p class="label" id="overview-h"><span class="ln">01</span>Overview</p>
+        <figure><div class="panel"><img class="screen" src="images/ai/pilot-answer.jpg" width="1050" height="660" alt="Pilot answer layout: the question, an AI summary with numbered references, a Source links panel listing the matching Boston.gov pages, and a Was this helpful? feedback control">
+          <figcaption>The pilot answer layout, shown with placeholder text: numbered references in the summary link to the official pages listed beside it.</figcaption></div></figure>
         <div class="text">
           <p>Boston.gov serves residents with different needs, backgrounds, and levels of familiarity with City services. The existing keyword search, powered by Swiftype, often returned broad or unfocused results. Residents needed to know the right search terms or look through multiple pages to find what they needed.</p>
           <p>As the City explored generative AI, I led the UX/UI design of AI-powered search on Boston.gov, helping take the experience from an initial pilot to a site-wide service.</p>
@@ -409,7 +522,7 @@
       </section>
 
       <section id="problem" aria-labelledby="problem-h">
-        <p class="label">The problem</p>
+        <p class="label"><span class="ln">02</span>The problem</p>
         <h2 id="problem-h">Finding information was only part of the challenge.</h2>
         <div class="text"><p>On a public-sector website, residents rely on information to access essential services and make important decisions. Introducing AI meant addressing more than the limitations of traditional search. Answers also needed to be clear, reliable, and useful.</p></div>
         <div class="two">
@@ -422,9 +535,9 @@
       </section>
 
       <section id="research" aria-labelledby="research-h">
-        <p class="label">Research</p>
+        <p class="label"><span class="ln">03</span>Research</p>
         <h2 id="research-h">Understanding the resident journey.</h2>
-        <div class="text"><p>Before designing the experience, I mapped how a resident might use AI search to complete a real task. For the pilot, I created an illustrative scenario around Dan, a business owner looking to get his business certified in Boston.</p><p>The journey follows Dan through five phases, capturing his actions, thoughts, and feelings along the way.</p></div>
+        <div class="text"><p>Before designing the experience, I mapped how a resident might use AI search to complete a real task. For the pilot, I created an illustrative scenario around Dan, a business owner looking to get his business certified in Boston.</p><p>The journey follows Dan through <strong>five phases</strong>, capturing his actions, thoughts, and feelings along the way.</p></div>
         <figure class="jm" aria-labelledby="jm-cap">
           <div class="panel">
             <div class="jm-head">
@@ -482,9 +595,8 @@
             </div>
               <div class="jm-tags"><span class="jm-feel jm-mid">Unsure</span><span class="jm-feel jm-low">Overwhelmed</span><span class="jm-feel jm-up">Relieved</span><span class="jm-feel jm-up">Reassured</span><span class="jm-feel jm-high">Confident</span></div>
             </div>
-          </div>
-          <figcaption id="jm-cap">The journey map illustrates how Dan's confidence changes throughout the experience, from feeling overwhelmed by information to finding clear guidance and relevant resources.</figcaption>
-        </figure>
+          
+          <figcaption id="jm-cap">The journey map illustrates how Dan's confidence changes throughout the experience, from feeling overwhelmed by information to finding clear guidance and relevant resources.</figcaption></div></figure>
         
         <div class="opp" role="group" aria-labelledby="opp-h">
         <p class="label" style="margin-top:72px">Design opportunities</p>
@@ -503,14 +615,15 @@
       </section>
 
       <section id="pilot" aria-labelledby="pilot-h">
-        <p class="label">The pilot</p>
+        <p class="label"><span class="ln">04</span>The pilot</p>
         <h2 id="pilot-h">Starting with content that was ready.</h2>
         <div class="text">
           <p>Rather than launching AI across the entire site, the team started with a pilot in the Office of Economic Opportunity and Inclusion (OEOI) section. I had previously redesigned how residents and businesses find information in this section, organizing content around what people need rather than the City's internal structure.</p>
           <p>That work made OEOI a natural place to start. Its pages were well structured and up to date, giving the AI a more reliable content foundation.</p>
-          <p><strong>AI quality depends on content quality.</strong></p>
+          <p class="insight">AI quality depends on content quality.</p>
         </div>
-        <figure><div class="panel"><img class="screen" src="images/ai/pilot-home.jpg" width="1040" height="760" alt="Pilot search page with a disclosure about AI-generated answers, a contact email, three example business questions, and a question box with a note to validate answers on Boston.gov"></div><figcaption>The pilot start page: a plain-language disclosure, example questions to show what to ask, and a reminder to validate answers.</figcaption></figure>
+        <figure><div class="panel"><img class="screen" src="images/ai/pilot-home.jpg" width="1040" height="760" alt="Pilot search page with a disclosure about AI-generated answers, a contact email, three example business questions, and a question box with a note to validate answers on Boston.gov">
+          <figcaption>The pilot start page: a plain-language disclosure, example questions to show what to ask, and a reminder to validate answers.</figcaption></div></figure>
         
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Mapping the experience</h3>
         <div class="text"><p>Before designing the screens, I mapped the end-to-end experience: how residents access AI search from OEOI pages, ask questions, and interact with the results. This included opening source links, sharing feedback, and starting a new search.</p></div>
@@ -519,18 +632,20 @@
 <desc id="uf-d">From the Economic Opportunity and Inclusion page, the resident clicks Search, reaches the AI search screen, asks a question, and clicks Search to see the results screen. From the results they can: select a result, which opens the page in a new tab; give feedback, which opens feedback options where they select options and send, then return to the results; or start a new search, which returns them to the AI search screen. If they choose not to, they stay on the results.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#434F62"/></marker></defs>
 <rect x="20" y="22.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="110.0" y="42.2" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Economic Opportunity</text><text x="110.0" y="57.8" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">and Inclusion page</text><rect x="240" y="27.0" width="140" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="310.0" y="50.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Click “Search”</text><rect x="420" y="22.0" width="170" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="505.0" y="50.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">AI search screen</text><path d="M200,50 L238,50" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M380,50 L418,50" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="430" y="127.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="505.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Ask a question</text><rect x="240" y="127.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="315.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Click “Search”</text><rect x="20" y="122.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="110.0" y="150.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Results screen</text><path d="M505,78.0 L505,125.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M430,150 L392,150" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M240,150 L202,150" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="20" y="227.0" width="180" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="110.0" y="250.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">View results</text><path d="M110,178.0 L110,225.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><path d="M110,273 L110,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="170" y="327.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="245.0" y="350.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Select a result</text><path d="M110,350 L168,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><polygon points="410,312.0 474.0,350 410,388.0 346.0,350" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="410" y="342.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Open the</text><text x="410" y="357.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">page?</text><path d="M320,350 L344.0,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="510" y="322.0" width="220" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="620.0" y="350.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Page opens in a new tab</text><path d="M474.0,350 L508,350" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="492.0" y="338.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="410" y="402.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><rect x="170" y="437.0" width="150" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="245.0" y="460.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Give feedback</text><path d="M110,460 L168,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><polygon points="410,422.0 474.0,460 410,498.0 346.0,460" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="410" y="452.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Leave</text><text x="410" y="467.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">feedback?</text><path d="M320,460 L344.0,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="510" y="432.0" width="180" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="600.0" y="460.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Feedback options</text><path d="M474.0,460 L508,460" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="492.0" y="448.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="410" y="512.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><rect x="510" y="527.0" width="180" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="600.0" y="550.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Select options</text><path d="M600,488.0 L600,525.0" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="330" y="527.0" width="110" height="46" rx="23.0" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="385.0" y="550.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Send</text><path d="M510,550 L442,550" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="385" y="588.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">Then back to results</text><polygon points="240,602.0 304.0,640 240,678.0 176.0,640" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="240" y="632.8" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">New</text><text x="240" y="647.2" font-size="12" font-weight="700" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">search?</text><path d="M110,640 L174.0,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><rect x="380" y="612.0" width="220" height="56" rx="8" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="490.0" y="640.0" font-size="13" font-weight="700" fill="#0F2444" text-anchor="middle" dominant-baseline="middle">Back to AI search screen</text><path d="M304.0,640 L378,640" fill="none" stroke="#434F62" stroke-width="1.6" marker-end="url(#ah)"/><text x="342.0" y="628.0" font-size="12" font-weight="800" fill="#2445DB" text-anchor="middle" dominant-baseline="middle">Yes</text><text x="240" y="692.0" font-size="11" font-weight="600" fill="#434F62" text-anchor="middle" dominant-baseline="middle">No: stay on results</text><text x="20" y="735.0" font-size="12" font-weight="800" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Legend</text><rect x="90" y="721" width="40" height="28" rx="6" fill="#fff" stroke="#0F2444" stroke-width="1.6"/><text x="138" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Screen</text><rect x="210" y="723" width="40" height="24" rx="12" fill="#E5EBFF" stroke="#2445DB" stroke-width="1.6"/><text x="258" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Action</text><polygon points="350,720 370,735 350,750 330,735" fill="#fff" stroke="#2445DB" stroke-width="1.8"/><text x="378" y="735.0" font-size="12" font-weight="600" fill="#0F2444" text-anchor="start" dominant-baseline="middle">Decision</text>
-</svg></div></div>
-          <figcaption>The pilot user flow, redrawn for readability from my original Miro map.</figcaption></figure>
+</svg></div>
+          <figcaption>The pilot user flow.</figcaption></div></figure>
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Designed for mobile from the start</h3>
-        <div class="text"><p>On phones, the source links collapse into a "View source links" control under the summary, so the answer stays readable without losing the path to official pages.</p></div>
-        <figure><div class="panel"><ul class="phones" aria-label="Pilot mobile screens">
-          <li><img class="screen" src="images/ai/pilot-mobile-home.jpg" width="390" height="844" alt="Pilot mobile start page with the AI disclosure, example questions, and a question box"><p>Start</p></li>
-          <li><img class="screen" src="images/ai/pilot-mobile-answer.jpg" width="316" height="720" alt="Pilot mobile answer with a summary, numbered references, a View source links control, and feedback buttons (placeholder text)"><p>Answer with sources</p></li>
-        </ul></div></figure>
+        <figure class="mob"><div class="panel mob-panel">
+          <div class="mob-copy"><p>On phones, the source links collapse into a "View source links" control under the summary, so the answer stays readable without losing the path to official pages.</p></div>
+          <ul class="mob-phones" aria-label="Pilot mobile screens">
+            <li><div class="mob-frame"><img class="screen" src="images/ai/pilot-mobile-home.jpg" width="390" height="844" alt="Pilot mobile start page with the AI disclosure, example questions, and a question box"></div><p>Start</p></li>
+            <li><div class="mob-frame"><img class="screen" src="images/ai/pilot-mobile-answer.jpg" width="316" height="720" alt="Pilot mobile answer with a summary, numbered references, a View source links control, and feedback buttons (placeholder text)"></div><p>Answer with sources</p></li>
+          </ul>
+        </div></figure>
       </section>
 
       <section id="trust" aria-labelledby="trust-h">
-        <p class="label">Designing for trust</p>
+        <p class="label"><span class="ln">05</span>Designing for trust</p>
         <h2 id="trust-h">Clear about what's AI and where answers come from.</h2>
         <div class="text"><p>I explored multiple concepts before settling on a direction, then worked closely with engineering and the Content Director to balance the experience with technical and content requirements.</p></div>
         <div class="two">
@@ -543,7 +658,7 @@
       </section>
 
       <section id="evaluation" aria-labelledby="eval-h">
-        <p class="label">Evaluating the pilot</p>
+        <p class="label"><span class="ln">06</span>Evaluating the pilot</p>
         <h2 id="eval-h">Did AI Search change how residents felt about search?</h2>
         <div class="text"><p>After the pilot, we compared feedback sentiment for traditional search and AI Search using Boston.gov's existing feedback mechanism.</p></div>
         <ul class="ev-stats">
@@ -555,13 +670,13 @@
       </section>
 
       <section id="sitewide" aria-labelledby="site-h">
-        <p class="label">Going site-wide</p>
+        <p class="label"><span class="ln">07</span>Going site-wide</p>
         <h2 id="site-h">From one office to all of Boston.gov.</h2>
         <div class="text"><p>Following the pilot and several rounds of iteration, AI Search expanded across Boston.gov, replacing Swiftype. With a much larger and more varied range of content, the next challenge was deciding how to make AI Search available across the site without getting in the way of the page content.</p></div>
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Exploring the entry point</h3>
         <div class="text"><p>I explored several treatments for a search banner positioned above each page's content. Concepts varied in background color, collapsed and expanded states, and the use of example questions as chips.</p></div>
-        <figure><div class="panel"><div class="scroller" tabindex="0" role="region" aria-label="Banner explorations, scrolls sideways"><img src="images/ai/explorations.jpg" width="1230" height="700" style="width:1230px" alt="Design explorations for the Introducing AI Search banner: grey, dark navy, and white versions, each in a collapsed and an expanded state with a description and example questions, plus previews placed above a Boston permits and licenses page"></div></div>
-          <figcaption>Banner explorations in collapsed and expanded states, previewed on a real Boston.gov page.</figcaption></figure>
+        <figure><div class="panel"><div class="scroller" tabindex="0" role="region" aria-label="Banner explorations, scrolls sideways"><img src="images/ai/explorations.jpg" width="1230" height="700" style="width:1230px" alt="Design explorations for the Introducing AI Search banner: grey, dark navy, and white versions, each in a collapsed and an expanded state with a description and example questions, plus previews placed above a Boston permits and licenses page"></div>
+          <figcaption>Banner explorations in collapsed and expanded states, previewed on a real Boston.gov page.</figcaption></div></figure>
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">The chosen direction</h3>
         <div class="text"><p>The dark banner creates a clear distinction from the page content without competing with it. It brings the AI disclosure, question field, and example questions together in one place, while adapting to a stacked layout on mobile.</p></div>
         <div class="pair2" style="grid-template-columns:2.6fr 1fr;align-items:start">
@@ -569,16 +684,18 @@
           <figure><div class="panel"><img class="screen" src="images/ai/banner-mobile.jpg" width="380" height="546" alt="Mobile version of the banner with the disclosure, question box, and example questions stacked"></div></figure>
         </div>
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Live on Boston.gov</h3>
-        <div class="pair2">
-          <figure><div class="panel"><img class="screen" src="images/ai/live-home.jpg" width="1600" height="821" alt="Boston.gov homepage with the live Boston.gov Search banner above the Welcome to the City of Boston header"></div><figcaption>The search banner on the Boston.gov homepage.</figcaption></figure>
-          <figure><div class="panel"><img class="screen" src="images/ai/live-answer.jpg" width="1600" height="1056" alt="Live AI answer to How do I pay a parking ticket?, listing online, mail, phone, and in-person options with details, plus feedback buttons"></div><figcaption>A live answer: a direct summary, organized options, and a feedback control.</figcaption></figure>
+        <div class="pair2 live2x">
+          <figure><div class="panel"><div class="shot"><img class="screen" src="images/ai/live-home.jpg" width="1600" height="821" alt="Boston.gov homepage with the live Boston.gov Search banner above the Welcome to the City of Boston header"></div>
+          <figcaption>The search banner on the Boston.gov homepage.</figcaption></div></figure>
+          <figure><div class="panel"><div class="shot"><img class="screen" src="images/ai/live-answer.jpg" width="1600" height="1056" alt="Live AI answer to How do I pay a parking ticket?, listing online, mail, phone, and in-person options with details, plus feedback buttons"></div>
+          <figcaption>A live answer: a direct summary, organized options, and a feedback control.</figcaption></div></figure>
         </div>
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">Continuing to evolve the experience</h3>
         <div class="text"><p>While I was on leave, another designer added an option for residents to switch between AI Search and traditional search. This extended an important principle of the project: introducing new technology shouldn't take away familiar ways of finding information.</p></div>
       </section>
 
       <section id="improvements" aria-labelledby="imp-h">
-        <p class="label">Later improvements · 2026</p>
+        <p class="label"><span class="ln">08</span>Later improvements · 2026</p>
         <h2 id="imp-h">Refining the experience through resident feedback.</h2>
         <div class="text"><p>After the site-wide launch, another round of improvements was made based on feedback collected from residents. While I was on maternity leave, an external team continued the work, building on the existing design and making adjustments to better support how residents use search.</p>
           <p>The overall experience and visual direction remained consistent, while new controls and interactions were introduced to give residents more choice, make sources easier to verify, and collect more useful feedback.</p></div>
@@ -586,8 +703,10 @@
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">1. A clearer choice between results and answers</h3>
         <div class="text"><p>Some residents prefer a list of pages; others want a direct answer. The search experience was updated to make these options clearer, including radio buttons below the search field so residents can choose between traditional search and AI Search.</p></div>
         <div class="stack2">
-          <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-results.jpg" width="1280" height="348" alt="Boston.gov Search banner with Search results selected: a What are you looking for? box, a Search button, and popular searches"></div><figcaption>Search results selected</figcaption></figure>
-          <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-ai.jpg" width="1280" height="348" alt="Boston.gov Search banner with AI summary selected: a How can I help you? box, an Ask button, and popular questions"></div><figcaption>AI summary selected</figcaption></figure>
+          <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-results.jpg" width="1280" height="348" alt="Boston.gov Search banner with Search results selected: a What are you looking for? box, a Search button, and popular searches">
+          <figcaption>Search results selected</figcaption></div></figure>
+          <figure><div class="panel"><img class="screen" src="images/ai/v2-banner-ai.jpg" width="1280" height="348" alt="Boston.gov Search banner with AI summary selected: a How can I help you? box, an Ask button, and popular questions">
+          <figcaption>AI summary selected</figcaption></div></figure>
         </div>
         <div class="text"><p>The button label and suggested queries also adapt to the selected option. On the results page, tabs let residents switch between the two experiences without retyping their question.</p></div>
         <figure><div class="panel"><img class="screen" src="images/ai/v2-tabs.jpg" width="630" height="130" alt="Search results and AI summary tabs below the search box"></div></figure>
@@ -595,19 +714,22 @@
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">2. Sources right where they're needed</h3>
         <div class="text"><p>Building on the source links introduced during the pilot, each part of an answer now includes a small source chip. Hovering over or focusing on a chip reveals the Boston.gov pages behind that statement, allowing residents to verify information without leaving the answer.</p>
           <p>Related questions and a clear AI disclaimer also appear at the end of each response.</p></div>
-        <figure><div class="panel"><img class="screen" src="images/ai/v2-answer.jpg" width="782" height="1060" alt="AI summary for Pay for a parking ticket: an answer organized by online, phone, and in person, with source chips after each statement, a popover listing two source pages, a Did this answer your question? control, related questions, and an AI disclaimer"></div><figcaption>The AI summary with inline source chips. One is open, showing the pages behind that statement.</figcaption></figure>
+        <figure><div class="panel"><img class="screen" src="images/ai/v2-answer.jpg" width="782" height="1060" alt="AI summary for Pay for a parking ticket: an answer organized by online, phone, and in person, with source chips after each statement, a popover listing two source pages, a Did this answer your question? control, related questions, and an AI disclaimer">
+          <figcaption>The AI summary with inline source chips. One is open, showing the pages behind that statement.</figcaption></div></figure>
 
         <h3 style="margin-top:56px;font-size:clamp(1.25rem,2vw,1.5rem)">3. More actionable feedback</h3>
         <div class="text"><p>The original thumbs-up and thumbs-down feedback control was expanded to collect more specific input. After rating an answer, residents can select what went well or what went wrong.</p>
           <p>Options include outdated content, broken links, incorrect language, and slow loading. This gives the team more specific information to identify issues and prioritize improvements.</p></div>
         <div class="pair2" style="align-items:start">
-          <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-wrong.jpg" width="562" height="811" alt="What went wrong? dialog with checkboxes for wrong topic, inaccurate information, out-of-date information, confusing answer, missing link, broken link, wrong language, slow loading, wanting a specific page instead, not answering the question, and other"></div><figcaption>After a thumbs down</figcaption></figure>
-          <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-well.jpg" width="562" height="551" alt="What went well? dialog with checkboxes for accurate and up-to-date information, clear answer, a direct link, finding something hard to search for, faster than the old way, and other"></div><figcaption>After a thumbs up</figcaption></figure>
+          <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-wrong.jpg" width="562" height="811" alt="What went wrong? dialog with checkboxes for wrong topic, inaccurate information, out-of-date information, confusing answer, missing link, broken link, wrong language, slow loading, wanting a specific page instead, not answering the question, and other">
+          <figcaption>After a thumbs down</figcaption></div></figure>
+          <figure><div class="panel"><img class="screen" src="images/ai/v2-feedback-well.jpg" width="562" height="551" alt="What went well? dialog with checkboxes for accurate and up-to-date information, clear answer, a direct link, finding something hard to search for, faster than the old way, and other">
+          <figcaption>After a thumbs up</figcaption></div></figure>
         </div>
       </section>
 
       <section id="result" aria-labelledby="result-h">
-        <p class="label">The result</p>
+        <p class="label"><span class="ln">09</span>Impact</p>
         <h2 id="result-h">A more flexible, connected search experience.</h2>
         <ul class="results">
           <li><strong>+23.9 pts</strong><p>increase in positive feedback compared with traditional search.</p></li>
@@ -618,7 +740,7 @@
       </section>
 
       <section id="learned" aria-labelledby="learn-h">
-        <p class="label">What I learned</p>
+        <p class="label"><span class="ln">10</span>What I learned</p>
         <h2 id="learn-h">Trust has to be designed in, and kept up.</h2>
         <div class="lessons">
           <div><h3>AI quality depends on content quality.</h3><p>The content and information architecture work I had done on OEOI earlier is what made it the right place to start.</p></div>
@@ -631,7 +753,7 @@
   </div>
 
   <section class="next" aria-label="Next case study">
-    <div class="container"><p>Next case study</p><a href="chosen-name.html">Chosen Name</a></div>
+    <div class="container"><p>Next case study</p><a href="chosen-name.html">Chosen Name</a><p class="next-more"><a href="index.html#contact">Get in touch</a><span aria-hidden="true">·</span><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé (PDF)</a></p></div>
   </section>
 </main>
 
@@ -644,6 +766,43 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true');}})},{rootMargin:'-30% 0px -60% 0px'});
     document.querySelectorAll('article section[id]').forEach(s=>io.observe(s));
   }
+</script>
+
+<dialog class="lb" aria-label="Enlarged screenshot"><button class="lb-close" type="button" aria-label="Close enlarged screenshot">&times;</button><div class="lb-inner"><img alt=""><p class="lb-cap"></p></div></dialog>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Enlarge screenshots */
+  const dlg=document.querySelector('.lb'), dImg=dlg.querySelector('img'), dCap=dlg.querySelector('.lb-cap');
+  const capFor=img=>{const fig=img.closest('figure');const fc=fig&&fig.querySelector('figcaption');if(fc)return fc.textContent.trim();const li=img.closest('li');const p=li&&li.querySelector(':scope > p');return p?p.textContent.trim():''};
+  document.querySelectorAll('main img.screen').forEach(img=>{
+    if(img.closest('a'))return;
+    img.classList.add('zoomable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
+    img.setAttribute('aria-label','Enlarge screenshot: '+(img.alt||capFor(img)));
+    const open=()=>{dImg.src=img.currentSrc||img.src;dImg.alt=img.alt;const c=capFor(img);dCap.textContent=c;dCap.hidden=!c;dlg.showModal();};
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  /* Phone section menu */
+  const toc=document.querySelector('.toc ol'), layout=document.querySelector('.layout');
+  if(toc&&layout){
+    const d=document.createElement('details');d.className='mtoc';
+    d.innerHTML='<summary><span class="lbl">On this page</span><span class="cur"></span></summary>';
+    const ol=toc.cloneNode(true);d.appendChild(ol);
+    layout.parentNode.insertBefore(d,layout);
+    ol.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.open=false;}));
+    const cur=d.querySelector('.cur');
+    const sync=()=>{const a=document.querySelector('.toc a[aria-current="true"]');ol.querySelectorAll('a').forEach(x=>x.toggleAttribute('aria-current',false));if(a){const m=ol.querySelector('a[href="'+a.getAttribute('href')+'"]');if(m)m.setAttribute('aria-current','true');cur.textContent='· '+a.textContent;}else cur.textContent='';};
+    new MutationObserver(sync).observe(toc,{subtree:true,attributes:true,attributeFilter:['aria-current']});sync();
+  }
+  /* Back to top */
+  const top=document.querySelector('.totop');
+  const onScroll=()=>top.classList.toggle('show',scrollY>1200);addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}});
+})();
 </script>
 </body>
 </html>

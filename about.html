@@ -182,6 +182,39 @@
   }
   /* Wider link column for "View live service" (Dec 2) */
   @media (min-width:761px){.work li{grid-template-columns:1fr 2fr 160px}}
+  /* What I do: seven items in four columns (Dec 4) */
+  @media (min-width:1000px){.skills{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:32px!important}}
+  /* Page background #FBFCFD (Dec 4, near white) */
+  :root{--bg:#FBFCFD}
+  html,body{background:#FBFCFD!important}
+  .site,.hero,header.hero,.work,.other{background:#FBFCFD!important}
+  section.block{background:#FBFCFD!important}
+  .now{background:#fff!important;box-shadow:0 0 0 1px #DCE2EA}
+  /* About intro block a touch lighter (Dec 4) */
+  header.hero{background:#FBFCFD!important}
+  /* Quick fixes (Dec 4): tap targets, résumé label, end-of-case-study links */
+  nav.top ul a{display:inline-block;padding:10px 2px;margin:-10px -2px}
+  nav.top .name{display:inline-block;padding:10px 0;margin:-10px 0}
+  .pdf-tag{font-size:.78em;font-weight:600;color:#434F62}
+  .next .next-more{margin:18px 0 0!important;font-size:1rem;color:#CBD3E1}
+  .next .next-more a{color:#fff!important;font-size:1rem!important;font-weight:600;text-decoration:underline;text-decoration-color:#9DB2FF;text-underline-offset:4px;text-decoration-thickness:2px}
+  .next .next-more a:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px;border-radius:2px}
+  .next .next-more span{margin:0 10px;color:#7F8BA3}
+
+header.hero{background:#F3F5F8!important;border-bottom:1px solid #E3E8EF}
+
+/* What I do: split list (Dec 4) */
+.wid-sec .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);column-gap:64px;align-items:start}
+.wid-sec .wid-head{position:sticky;top:32px}
+.wid-sec .skills{margin:0!important;display:block!important}
+.wid-sec .skills li{display:grid;grid-template-columns:44px 1fr;column-gap:20px;padding:24px 0!important;border-top:1px solid #DCE2EA!important}
+.wid-sec .skills li:first-child{padding-top:4px!important;border-top:0!important}
+.wid-sec .skills li:last-child{border-bottom:1px solid #DCE2EA;}
+.wid-sec .skills .sk-ic{grid-row:1 / span 2;margin:0!important}
+.wid-sec .skills h3{margin:0}
+@media (max-width:860px){.wid-sec .container{display:block}.wid-sec .wid-head{position:static}.wid-sec .skills{margin-top:32px!important}.wid-sec .skills li:first-child{padding-top:0!important}}
+/* Labels match case studies (Dec 4) */
+main .label,.block .label,.now .label{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#1C39BD}
 </style>
 </head>
 <body>
@@ -191,7 +224,7 @@
   <div class="container">
     <nav class="top" aria-label="Main">
       <a class="name" href="index.html">Juliana Donovan Agudelo</a>
-      <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul>
+      <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="#contact">Contact</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé<span class="pdf-tag" aria-hidden="true">&nbsp;PDF</span></a></li></ul>
     </nav>
     <div class="hero-inner" id="main">
       <div class="hero-grid">
@@ -216,8 +249,7 @@
         <h2 id="approach-h">Looking beyond the interface.</h2>
       </div>
       <div class="text">
-        <p>I believe good design starts with understanding more than what's on the screen. I'm interested in the people, processes, and systems behind a service, and how they all connect. By looking at the bigger picture, I can find opportunities to make experiences easier to understand, navigate, and use.</p>
-        <p>Accessibility and inclusion are part of that process from the beginning. People have different needs, speak different languages, and have different levels of comfort with technology. Good design should account for those differences and help remove barriers.</p>
+        <p>A digital experience is only one part of a service. I look at the people, processes, policies, and systems behind it to understand how everything connects, where challenges exist, and where there's room to improve. This broader perspective helps me design experiences that better meet people's needs.</p>
       </div>
     </div>
   </section>
@@ -225,27 +257,26 @@
   <section class="block" aria-labelledby="how-h">
     <div class="container">
       <p class="label">How I work</p>
-      <h2 id="how-h">Four things that guide my work.</h2>
+      <h2 id="how-h">Four principles that guide my work.</h2>
       <ul class="grid2">
-        <li><h3>Understand the problem first</h3><p>Before jumping into solutions, I take time to understand the problem and how things work today. Mapping workflows and talking with the people involved helps me see what's working, where things break down, and what needs to change.</p></li>
-        <li><h3>Consider different needs</h3><p>People have different needs, circumstances, and ways of using technology. I try to understand those differences and consider them throughout the design process, rather than assuming one solution works for everyone.</p></li>
-        <li><h3>Make it a team effort</h3><p>Good solutions come from different perspectives. I work closely with product, engineering, content, and operational teams to share ideas, understand challenges, and make sure what we design works in practice.</p></li>
-        <li><h3>Test, learn, and improve</h3><p>I use prototypes and usability testing to see how people interact with a design. Feedback helps me understand what's working, what isn't, and what I can improve before launch.</p></li>
+        <li><h3>1. Understand the problem before designing</h3><p>I take time to understand the problem, the existing experience, and how the service works today. Mapping workflows and talking with users and stakeholders helps me identify what's working, where the gaps are, and what needs to change.</p></li>
+        <li><h3>2. Design for different needs</h3><p>People have different needs, circumstances, and levels of comfort with technology. I consider those differences throughout the process and use accessibility principles to help make experiences work for everyone.</p></li>
+        <li><h3>3. Work across disciplines</h3><p>Good solutions take collaboration. I work closely with product, engineering, content, and operational teams to bring different perspectives together and make sure what we design is useful, feasible, and works in practice.</p></li>
+        <li><h3>4. Test, learn, and improve</h3><p>I use prototypes and usability testing to understand how people interact with a design. I bring feedback into the process early, using what I learn to refine decisions and improve the experience before launch.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="do-h">
+  <section class="block wid-sec" aria-labelledby="do-h">
     <div class="container">
-      <p class="label">What I do</p>
-      <h2 id="do-h">From early ideas to finished experiences.</h2>
+      <div class="wid-head"><p class="label">What I do</p>
+      <h2 id="do-h">From early ideas to finished experiences.</h2></div>
       <ul class="skills">
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><h3>Research and discovery</h3><p>Talking with users and stakeholders, understanding problems, and identifying opportunities to improve.</p></li>
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.2 8.2l4.6 7.6M17.8 8.2l-4.6 7.6"/></svg></span><h3>Service design</h3><p>Mapping workflows and understanding how people, processes, and systems connect.</p></li>
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><h3>Interaction and UI design</h3><p>Creating user flows, organizing information, and designing clear, easy-to-use interfaces.</p></li>
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 18.5 12 5 20.5z"/></svg></span><h3>Prototyping and testing</h3><p>Building interactive prototypes, testing ideas, and improving designs based on feedback.</p></li>
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg></span><h3>Accessibility and inclusion</h3><p>Applying accessibility principles throughout the design process.</p></li>
-        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><h3>Design systems</h3><p>Helping shape shared design systems that make digital services more consistent and easier to build and maintain.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 17.6a1.2 1.2 0 0 0 2.2.3l2.1-3.1 4.9 4.9a1.07 1.07 0 0 0 1.5 0l1-1a1.07 1.07 0 0 0 0-1.5l-4.9-4.9 3.1-2.1a1.2 1.2 0 0 0-.3-2.2L4 4z"/></svg></span><h3>UX and interaction design</h3><p>Structuring information, defining user flows, and designing interactions that make complex tasks easier to complete.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><h3>UI design</h3><p>Creating clear, consistent, and accessible interfaces that help people navigate digital services.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg></span><h3>Prototyping and usability testing</h3><p>Making ideas tangible, testing them with users, and refining designs based on feedback.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg></span><h3>Accessibility and inclusive design</h3><p>Applying accessibility principles throughout the design process to reduce barriers and support different ways of accessing services.</p></li>
+        <li><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><h3>Design systems</h3><p>Contributing to shared components and design patterns that make digital experiences more consistent, maintainable, and easier to build.</p></li>
       </ul>
     </div>
   </section>
@@ -255,15 +286,15 @@
       <p class="label">Where I've made an impact</p>
       <h2 id="impact-h">Services residents and employees use every day.</h2>
       <ul class="work">
-        <li><h3>AI-Powered Search</h3><p>Natural-language search across Boston.gov, connected to official sources.</p><a href="ai-search.html" aria-label="AI-Powered Search case study">Case study</a></li>
+        <li><h3>AI Search</h3><p>Natural-language search across Boston.gov, connected to official sources.</p><a href="ai-search.html" aria-label="AI Search case study">Case study</a></li>
         <li><h3>Chosen Name</h3><p>A self-service workflow that took a name change from weeks to about 40 seconds.</p><a href="chosen-name.html" aria-label="Chosen Name case study">Case study</a></li>
-        <li><h3>Sanitation Scheduling</h3><p>Online booking, rescheduling, and canceling for specialty pickups: 111,859 mattress bookings since launch.</p><a href="sanitation.html" aria-label="Sanitation Scheduling case study">Case study</a></li>
-        <li><h3>Boston Family Pass</h3><p>Self-service signup for free family access to the City's cultural institutions.</p><a href="https://www.boston.gov/family-days-signup" aria-label="Boston Family Pass live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><h3>Citywide Project Tracker</h3><p>One place to explore and follow City-led projects across Boston.</p><a href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="Citywide Project Tracker live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><h3>Boston Property Lookup</h3><p>Property data that's easier to search and understand.</p><a href="https://properties.boston.gov/" aria-label="Boston Property Lookup live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><h3>Property Tax Relief Calculator</h3><p>Helping homeowners see how proposed property tax relief would affect their bill, from just an address.</p><a href="https://www.boston.gov/departments/assessing/mayor-wus-2026-property-tax-relief-calculator" aria-label="Property Tax Relief Calculator live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><h3>Death Certificate Ordering</h3><p>Searching Boston death records and ordering certified copies online.</p><a href="https://registry.boston.gov/death" aria-label="Death Certificate Ordering live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><h3>Recycling Cart Requests</h3><p>Requesting a new, replacement, or pickup of a recycling cart online.</p><a href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts" aria-label="Recycling Cart Requests live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Sanitation Scheduling</h3><p>Online booking, rescheduling, and canceling for specialty pickups: 115,600 bookings since launch across all three services.</p><a href="sanitation.html" aria-label="Sanitation Scheduling case study">Case study</a></li>
+        <li><h3>Boston Family Pass</h3><p>Designed a self-service registration flow giving families free admission to City cultural institutions.</p><a href="https://www.boston.gov/family-days-signup" aria-label="Boston Family Pass live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Citywide Project Tracker</h3><p>Designed a central place for residents to explore City-led projects and follow their progress.</p><a href="https://www.boston.gov/departments/boston-digital-service/project-search" aria-label="Citywide Project Tracker live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Boston Property Lookup</h3><p>Designed a lookup that makes property assessments and taxes easier to find and understand.</p><a href="https://properties.boston.gov/" aria-label="Boston Property Lookup live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Property Tax Relief Calculator</h3><p>Designed a tool that estimates how proposed tax relief could affect a homeowner's bill.</p><a href="https://www.boston.gov/departments/assessing/mayor-wus-2026-property-tax-relief-calculator" aria-label="Property Tax Relief Calculator live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Registry Certificates</h3><p>Improved birth, death, and marriage certificate applications, adding status tracking and an optional Social Security number.</p><a href="https://registry.boston.gov/death" aria-label="Registry Certificates live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><h3>Recycling Cart Requests</h3><p>Designed an online flow for new, replacement, and pickup cart requests, built on reusable City components.</p><a href="https://www.boston.gov/departments/public-works/recycling-boston#/recycle_carts" aria-label="Recycling Cart Requests live service (opens Boston.gov)">View live service<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
       <div class="now">
         <p class="label">What I'm working on now</p>
@@ -285,7 +316,7 @@
     <div class="cgrid">
       <h2 id="contact-h"><span>Let’s work</span><span class="l2">together</span></h2>
       <div class="cbody">
-        <p>I'm open to full-time product design opportunities. If you're building meaningful products and looking for someone who brings clarity to complex problems, I'd love to connect.</p>
+        <p>I'm open to full-time product design opportunities. If you're building meaningful products and looking for a designer who brings clarity to complex problems, I'd love to connect.</p>
         <div class="mailrow"><a class="mail" href="mailto:jdonovanagudelo@gmail.com">jdonovanagudelo<wbr>@gmail.com</a><button type="button" class="copybtn" data-email="jdonovanagudelo@gmail.com">Copy email</button></div>
         <p class="copied" role="status" aria-live="polite"></p>
         <ul class="meta-links" aria-label="Other ways to connect"><li><a href="https://www.linkedin.com/in/julianadonovana" rel="noopener">LinkedIn</a></li></ul>

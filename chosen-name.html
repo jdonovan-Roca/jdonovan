@@ -268,6 +268,104 @@
   .o-high b{font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
   .o-high p{margin:0;color:#434F62;line-height:1.6;max-width:44ch}
   @media (max-width:760px){.o-high{grid-template-columns:minmax(0,1fr)}}
+  /* Closing Impact: navy band (Dec 4) */
+  article section#result{background:#0F2444;color:#fff;border-radius:20px;border-top:0!important;padding:clamp(32px,5vw,56px)!important;margin:clamp(40px,5vw,64px) 0}
+  article section#result + section{border-top:0}
+  #result .label{color:#9DB2FF!important}
+  #result h2{color:#fff!important}
+  #result .text p{color:#CBD3E1!important}
+  #result ul.results,#result ul.o-high{list-style:none;margin:28px 0 0!important;padding:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #2C3A55;border-bottom:0}
+  #result ul.results li,#result ul.o-high li{background:none!important;border:0!important;border-radius:0!important;overflow:visible;padding:24px 24px 24px 0!important;display:flex;flex-direction:column;gap:6px;min-width:0}
+  #result ul.results li::before{display:none!important}
+  #result ul.results li:nth-child(even),#result ul.o-high li:nth-child(even){padding-left:24px!important;border-left:1px solid #2C3A55!important}
+  #result ul.results li:nth-child(n+3),#result ul.o-high li:nth-child(n+3){border-top:1px solid #2C3A55!important}
+  #result ul.results strong,#result ul.o-high strong{color:#fff!important;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.25rem)!important;line-height:1.1;letter-spacing:-.02em;margin:0}
+  #result ul.results p,#result ul.o-high p{color:#CBD3E1!important;font-size:.98rem;line-height:1.5;margin:0!important;max-width:40ch}
+  #result ul.results .r-title,#result ul.o-high b{color:#fff!important;font-weight:700;font-family:"Manrope",system-ui,sans-serif}
+  #result ul.outcomes{list-style:none;margin:0!important;padding:24px 0 0;border-top:1px solid #2C3A55;display:grid;gap:12px}
+  #result ul.outcomes li{color:#CBD3E1;line-height:1.6;padding-left:22px;position:relative}
+  #result ul.outcomes li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#9DB2FF}
+  #result ul.outcomes strong{color:#fff}
+  @media (max-width:640px){
+    #result ul.results,#result ul.o-high{grid-template-columns:minmax(0,1fr)!important}
+    #result ul.results li:nth-child(n),#result ul.o-high li:nth-child(n){padding:20px 0!important;border-left:0!important}
+    #result ul.results li:nth-child(n+2),#result ul.o-high li:nth-child(n+2){border-top:1px solid #2C3A55!important}
+  }
+  /* Screenshots sit directly on the page, without the light-blue box (Dec 4) */
+  .panel:has(img){background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+  .panel:has(img) > figcaption,.panel:has(img) figcaption{margin-top:14px!important;color:#434F62}
+  .mob-panel{gap:clamp(24px,5vw,64px)!important}
+  /* Page background #FBFCFD (Dec 4, near white) */
+  :root{--bg:#FBFCFD}
+  html,body{background:#FBFCFD!important}
+  .site,.hero,header.hero,.work,.other{background:#FBFCFD!important}
+  /* Quick fixes (Dec 4): tap targets, résumé label, end-of-case-study links */
+  nav.top ul a{display:inline-block;padding:10px 2px;margin:-10px -2px}
+  nav.top .name{display:inline-block;padding:10px 0;margin:-10px 0}
+  .pdf-tag{font-size:.78em;font-weight:600;color:#434F62}
+  .next .next-more{margin:18px 0 0!important;font-size:1rem;color:#CBD3E1}
+  .next .next-more a{color:#fff!important;font-size:1rem!important;font-weight:600;text-decoration:underline;text-decoration-color:#9DB2FF;text-underline-offset:4px;text-decoration-thickness:2px}
+  .next .next-more a:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px;border-radius:2px}
+  .next .next-more span{margin:0 10px;color:#7F8BA3}
+  /* Intro screenshots: matching browser frames (Dec 4) */
+  .flow3{align-items:start}
+  .bframe{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #DCE2EA,0 10px 24px rgba(15,36,68,.08)}
+  .bbar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#F7F8FA;border-bottom:1px solid #E6EAF0}
+  .bbar i{width:8px;height:8px;border-radius:50%;background:#C9D1DD}
+  .bview{aspect-ratio:16 / 11;background:#fff;overflow:hidden}
+  .bview img.screen{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;border-radius:0!important;box-shadow:none!important;border:0!important}
+  .flow3 p{margin-top:14px!important}
+  /* New interactions (Dec 4): enlarge screenshots, phone section menu, back to top, reading time */
+  .cs-readline{margin:14px 0 0;font-size:.95rem;color:#434F62;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .cs-readline a{font-weight:700;color:#0F2444;text-underline-offset:4px;text-decoration-color:#2445DB;text-decoration-thickness:2px}
+  .cs-readline .dot{color:#A9B4C7}
+  main img.screen.zoomable{cursor:zoom-in}
+  main img.screen.zoomable:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  .lb{border:0;padding:0;margin:auto;background:transparent;max-width:min(1400px,94vw);max-height:92vh;overflow:visible}
+  .lb::backdrop{background:rgba(15,36,68,.88)}
+  .lb-inner{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .lb img{display:block;max-width:min(1400px,94vw);max-height:calc(92vh - 70px);width:auto;height:auto;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lb-cap{margin:0;color:#E6EAF0;font-size:.95rem;line-height:1.5;max-width:70ch;text-align:center}
+  .lb-close{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0F2444;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .lb-close:focus-visible{outline:3px solid #9DB2FF;outline-offset:3px}
+  @media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbIn .18s ease-out}@keyframes lbIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}}
+  .mtoc{display:none}
+  @media (max-width:1060px){
+    .mtoc{display:block;position:sticky;top:0;z-index:20;margin:0;padding:0 20px;background:rgba(251,252,253,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid #DCE2EA}
+    .mtoc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;font-family:"Manrope",system-ui,sans-serif;font-weight:700;color:#0F2444}
+    .mtoc summary::-webkit-details-marker{display:none}
+    .mtoc summary .lbl{white-space:nowrap;flex:none}.mtoc summary .cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#434F62;margin-left:-4px}.mtoc summary::after{flex:none;margin-right:4px}
+    .mtoc summary::after{content:"";width:9px;height:9px;border-right:2px solid #0F2444;border-bottom:2px solid #0F2444;transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+    .mtoc[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+    .mtoc summary:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+    .mtoc ol{list-style:none;margin:0;padding:4px 0 12px}
+    .mtoc a{display:block;padding:12px 4px;border-top:1px solid #E6EAF0;color:#0F2444;text-decoration:none;font-weight:600}
+    .mtoc a[aria-current="true"]{color:#1C39BD}
+    .mtoc a:focus-visible{outline:3px solid #2445DB;outline-offset:-3px;border-radius:6px}
+  }
+  .totop{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:#0F2444;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(15,36,68,.25);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .totop.show{opacity:1;visibility:visible}
+  .totop svg{width:20px;height:20px}
+  .totop:hover{background:#1A35B0}
+  .totop:focus-visible{outline:3px solid #2445DB;outline-offset:3px}
+  html{scroll-padding-top:72px}
+
+/* scannability preview */
+section > .label{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#1C39BD;font-weight:700}
+section > .label .ln{display:inline-block;margin-right:10px;padding-right:10px;border-right:1.5px solid currentColor;opacity:.85;font-variant-numeric:tabular-nums}
+.cs-result .label,#result .label{color:#9DB2FF}
+.insight{margin:28px 0;padding:6px 0 6px 20px;border-left:3px solid #2445DB;font-family:var(--head);font-weight:700;font-size:1.15rem;line-height:1.5;color:#0F2444;max-width:42em}
+.toc > ol{border-left:0}
+.toc .tg{margin:0 0 16px}
+.toc .tg-h{display:block;font-family:var(--head);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62;margin:0 0 6px}
+.toc a .n,.mtoc a .n{display:inline-block;min-width:1.9em;font-size:.82em;font-weight:600;color:#434F62;font-variant-numeric:tabular-nums}
+.toc a[aria-current="true"] .n{color:#1C39BD}
+.mtoc .tg-h{display:block;padding:14px 4px 4px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#434F62}
+.mtoc ol ol{padding:0}
+
+/* intro band (Dec 4) */
+header.hero{background:#F3F5F8!important;padding-bottom:clamp(48px,6vw,80px)!important;border-bottom:1px solid #E3E8EF}
+body > div.container:first-of-type{background:#F3F5F8;box-shadow:0 0 0 100vmax #F3F5F8;clip-path:inset(0 -100vmax)}
 </style>
 </head>
 <body>
@@ -276,7 +374,7 @@
 <div class="container">
   <nav class="top" aria-label="Main">
     <a class="name" href="index.html">Juliana Donovan Agudelo</a>
-    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf">Résumé</a></li></ul>
+    <ul><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé<span class="pdf-tag" aria-hidden="true">&nbsp;PDF</span></a></li></ul>
   </nav>
 </div>
 
@@ -286,12 +384,13 @@
       <a class="back" href="index.html#work">Back to all work</a>
       <h1>Simplifying the chosen-name update experience</h1>
       <p class="lede">Turning a manual, fragmented process into a simple self-service experience for City of Boston employees.</p>
+      <p class="cs-readline"><span>8 min read</span><span class="dot" aria-hidden="true">·</span><a href="#final">Jump to final design</a></p>
 
       <div class="panel">
         <ol class="flow3" aria-label="The workflow in three screens">
-          <li><img class="screen" src="images/chosen-name/welcome.jpg" width="1440" height="960" alt="Welcome to Chosen Name screen explaining what a chosen name is, what is changing (chosen name and email address), what is not changing (legal name), and a note that changes apply across City systems"><p>1. <span>Learn what changes</span></p></li>
-          <li><img class="screen" src="images/chosen-name/name.jpg" width="1440" height="960" alt="Update Chosen Name screen showing the current name, Juliana Donovan, with required fields for chosen first and last name, a support documentation link, and Clear and Continue buttons"><p>2. <span>Enter a chosen name</span></p></li>
-          <li><img class="screen" src="images/chosen-name/email.jpg" width="1440" height="960" alt="Email choice screen showing the chosen name with an Edit button, two options, Use new email (camila.donovan@boston.gov) or Keep current email (juliana.donovan@boston.gov, selected), and a consent checkbox"><p>3. <span>Choose an email</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/chosen-name/welcome.jpg" width="1440" height="960" alt="Welcome to Chosen Name screen explaining what a chosen name is, what is changing (chosen name and email address), what is not changing (legal name), and a note that changes apply across City systems"></div></div><p>1. <span>Learn what changes</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/chosen-name/name.jpg" width="1440" height="960" alt="Update Chosen Name screen showing the current name, Juliana Donovan, with required fields for chosen first and last name, a support documentation link, and Clear and Continue buttons"></div></div><p>2. <span>Enter a chosen name</span></p></li>
+          <li><div class="bframe"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i></span><div class="bview"><img class="screen" src="images/chosen-name/email.jpg" width="1440" height="960" alt="Email choice screen showing the chosen name with an Edit button, two options, Use new email (camila.donovan@boston.gov) or Keep current email (juliana.donovan@boston.gov, selected), and a consent checkbox"></div></div><p>3. <span>Choose an email</span></p></li>
         </ol>
       </div>
 
@@ -320,23 +419,12 @@
   <div class="container layout">
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#problem">The problem</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#system">Mapping the system</a></li>
-        <li><a href="#paths">Two workflows</a></li>
-        <li><a href="#wireframes">Wireframes</a></li>
-        <li><a href="#testing">Testing</a></li>
-        <li><a href="#final">Final design</a></li>
-        <li><a href="#result">Impact</a></li>
-        <li><a href="#learned">What I learned</a></li>
-      </ol>
+      <ol><li class="tg"><span class="tg-h" id="tg-discover">Discover</span><ol aria-labelledby="tg-discover"><li><a href="#overview"><span class="n">01</span> Overview</a></li><li><a href="#problem"><span class="n">02</span> The problem</a></li><li><a href="#research"><span class="n">03</span> Research</a></li><li><a href="#system"><span class="n">04</span> Mapping the system</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-design">Design</span><ol aria-labelledby="tg-design"><li><a href="#paths"><span class="n">05</span> Two workflows</a></li><li><a href="#wireframes"><span class="n">06</span> Wireframes</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-test">Test</span><ol aria-labelledby="tg-test"><li><a href="#testing"><span class="n">07</span> Testing</a></li></ol></li><li class="tg"><span class="tg-h" id="tg-outcome">Outcome</span><ol aria-labelledby="tg-outcome"><li><a href="#final"><span class="n">08</span> Final design</a></li><li><a href="#result"><span class="n">09</span> Impact</a></li><li><a href="#learned"><span class="n">10</span> What I learned</a></li></ol></li></ol>
     </nav>
 
     <article>
       <section id="overview" aria-labelledby="overview-h">
-        <p class="label" id="overview-h">Overview</p>
+        <p class="label" id="overview-h"><span class="ln">01</span>Overview</p>
         <figure>
           <div class="panel"><img class="screen" src="images/chosen-name/email.jpg" width="1440" height="960" alt="Email choice screen showing the chosen name with an Edit button, two options, Use new email (camila.donovan@boston.gov) or Keep current email (juliana.donovan@boston.gov, selected), and a consent checkbox"></div>
           <figcaption>Employees choose between a new email that matches their chosen name or keeping their current one. Here, the employee keeps their current email.</figcaption>
@@ -347,7 +435,7 @@
       </section>
 
       <section id="problem" aria-labelledby="problem-h">
-        <p class="label">The problem</p>
+        <p class="label"><span class="ln">02</span>The problem</p>
         <h2 id="problem-h">A simple change had become a complex process.</h2>
         <div class="text"><p>Employees who wanted to update their chosen name often had to navigate a manual process involving service desk requests, HR, application owners, and multiple internal systems.</p><p>Everything happened over email. Employees submitted a ticket and waited for updates, while HR and IT teams coordinated changes across systems. A single name change could take <strong>weeks</strong>.</p></div>
         <div class="two">
@@ -365,7 +453,7 @@
       </section>
 
       <section id="research" aria-labelledby="research-h">
-        <p class="label">Understanding the current experience</p>
+        <p class="label"><span class="ln">03</span>Understanding the current experience</p>
         <h2 id="research-h">Finding where the process broke down.</h2>
         <div class="text">
           <p>With a short project timeline, I used rapid qualitative research to understand the existing experience. I spoke with employees who had previously tried to change their chosen name or email and asked them to walk me through the process. I also worked with HR, IT, and other stakeholders to understand the operational and technical constraints.</p>
@@ -388,9 +476,9 @@
       </section>
 
       <section id="system" aria-labelledby="system-h">
-        <p class="label">Mapping the system</p>
+        <p class="label"><span class="ln">04</span>Mapping the system</p>
         <h2 id="system-h">The interface was simple. The system behind it wasn't.</h2>
-        <div class="text"><p>I mapped the end-to-end process to understand what happened after an employee submitted a change. This included backend dependencies, system ownership, departmental differences, and potential points of failure.</p><p>The map gave design, product, engineering, and HR a shared view of how the process worked and where things could break down.</p></div>
+        <div class="text"><p>I mapped the end-to-end process to understand what happened after an employee submitted a change. This included backend dependencies, system ownership, departmental differences, and potential points of failure.</p><p class="insight">The map gave design, product, engineering, and HR a shared view of how the process worked and where things could break down.</p></div>
         <figure>
           <div class="panel"><img class="screen" src="images/chosen-name/workflow.jpg" width="2400" height="1440" alt="Workflow map for existing users with two paths. The main path goes from sign-in to a welcome screen, chosen name entry, a generated email with the chosen name, decisions to confirm the new email and update the name, then a confirmation screen and email. A second path for Boston Public Library and Boston Public Health Commission users updates the name only, with no email step."></div>
           <figcaption>Workflow for existing users, including the separate path for Boston Public Library and Boston Public Health Commission employees. Internal meeting notes are blurred. <a href="images/chosen-name/workflow.jpg">Open full size</a></figcaption>
@@ -410,11 +498,11 @@
       </section>
 
       <section id="paths" aria-labelledby="paths-h">
-        <p class="label">Designing for different system realities</p>
+        <p class="label"><span class="ln">05</span>Designing for different system realities</p>
         <h2 id="paths-h">One experience, two paths.</h2>
         <div class="text">
           <p>It was tempting to create one universal workflow, but not every department had the same system capabilities. Some employees could update their email automatically alongside their chosen name, while employees at Boston Public Library and Boston Public Health Commission had different identity-provider and system constraints.</p>
-          <p>Rather than offering an option that wouldn't work for everyone, I designed two paths. The only difference between them is whether employees see the email step.</p>
+          <p class="insight">Rather than offering an option that wouldn't work for everyone, I designed two paths. The only difference between them is whether employees see the email step.</p>
         </div>
         <div class="two">
           <div class="path"><span class="tag">Workflow A</span><h3>Name and email</h3><p>For employees whose systems supported it, the workflow included the option to update their email along with their chosen name.</p>
@@ -425,7 +513,7 @@
       </section>
 
       <section id="wireframes" aria-labelledby="wire-h">
-        <p class="label">From workflow to interface</p>
+        <p class="label"><span class="ln">06</span>From workflow to interface</p>
         <h2 id="wire-h">Structure and logic first, visual design second.</h2>
         <div class="text">
           <p>I started with low-fidelity wireframes to work through the structure, decision points, and system logic before moving into visual design. This helped align the team on what employees needed to know, where system differences affected the experience, and how to handle situations that didn't follow the standard path.</p>
@@ -449,11 +537,11 @@
       </section>
 
       <section id="testing" aria-labelledby="test-h">
-        <p class="label">Usability testing</p>
+        <p class="label"><span class="ln">07</span>Usability testing</p>
         <h2 id="test-h">Testing every step with real employees.</h2>
         <div class="text">
-          <p>Before launch, about 10 City employees tested the workflow in a staging version of Access Boston. Each participant was asked to complete one task: update their chosen name.</p>
-          <p>I created a 24-step script covering the full journey, from signing in and finding the workflow to submitting the change and logging back in to verify the result.</p>
+          <p>Before launch, <strong>about 10 City employees</strong> tested the workflow in a staging version of Access Boston. Each participant was asked to complete one task: update their chosen name.</p>
+          <p>I created a <strong>24-step script</strong> covering the full journey, from signing in and finding the workflow to submitting the change and logging back in to verify the result.</p>
           <p>At each step, participants marked whether the task worked and could leave comments. They also completed a short anonymous survey about their experience.</p>
         </div>
         <ul class="t-stats">
@@ -478,13 +566,13 @@
           <div class="t-copy">
             <p>Participants successfully completed most of the tested steps, including finding the workflow, understanding the welcome screen, and submitting their request.</p>
             <p>The issues that surfaced were concentrated around interactions between the interface and other systems, reinforcing the importance of designing for those dependencies.</p>
-            <p><strong>All issues identified during testing were addressed before launch.</strong></p>
+            <p class="insight">All issues identified during testing were addressed before launch.</p>
           </div>
         </div>
       </section>
 
       <section id="final" aria-labelledby="final-h">
-        <p class="label">The final experience</p>
+        <p class="label"><span class="ln">08</span>The final experience</p>
         <h2 id="final-h">Built into the Access Boston employee portal.</h2>
 
         <div class="step">
@@ -524,7 +612,7 @@
       </section>
 
       <section id="result" aria-labelledby="result-h">
-        <p class="label">The impact</p>
+        <p class="label"><span class="ln">09</span>Impact</p>
         <h2 id="result-h">From a fragmented manual process to self-service.</h2>
         <ul class="o-high">
           <li><strong>1,000+</strong><b>Employees reached</b><p>Employees have used the workflow to update their chosen name.</p></li>
@@ -535,7 +623,7 @@
       </section>
 
       <section id="learned" aria-labelledby="learn-h">
-        <p class="label" id="learn-h">What I learned</p>
+        <p class="label" id="learn-h"><span class="ln">10</span>What I learned</p>
         <div class="lessons">
           <div><h3>The visible experience is only part of the product.</h3><p>Simplifying the interface didn't mean eliminating complexity. It meant addressing it in the right places so the experience could feel simple without hiding how the underlying systems worked.</p></div>
           <div><h3>One experience doesn't always mean one workflow.</h3><p>Designing different paths around system capabilities created a clearer, more honest experience than forcing everyone through the same process.</p></div>
@@ -547,7 +635,7 @@
   </div>
 
   <section class="next" aria-label="Next case study">
-    <div class="container"><p>Next case study</p><a href="sanitation.html">Sanitation Scheduling</a></div>
+    <div class="container"><p>Next case study</p><a href="sanitation.html">Sanitation Scheduling</a><p class="next-more"><a href="index.html#contact">Get in touch</a><span aria-hidden="true">·</span><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé (PDF)</a></p></div>
   </section>
 </main>
 
@@ -560,6 +648,43 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true');}})},{rootMargin:'-30% 0px -60% 0px'});
     document.querySelectorAll('article section[id]').forEach(s=>io.observe(s));
   }
+</script>
+
+<dialog class="lb" aria-label="Enlarged screenshot"><button class="lb-close" type="button" aria-label="Close enlarged screenshot">&times;</button><div class="lb-inner"><img alt=""><p class="lb-cap"></p></div></dialog>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Enlarge screenshots */
+  const dlg=document.querySelector('.lb'), dImg=dlg.querySelector('img'), dCap=dlg.querySelector('.lb-cap');
+  const capFor=img=>{const fig=img.closest('figure');const fc=fig&&fig.querySelector('figcaption');if(fc)return fc.textContent.trim();const li=img.closest('li');const p=li&&li.querySelector(':scope > p');return p?p.textContent.trim():''};
+  document.querySelectorAll('main img.screen').forEach(img=>{
+    if(img.closest('a'))return;
+    img.classList.add('zoomable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
+    img.setAttribute('aria-label','Enlarge screenshot: '+(img.alt||capFor(img)));
+    const open=()=>{dImg.src=img.currentSrc||img.src;dImg.alt=img.alt;const c=capFor(img);dCap.textContent=c;dCap.hidden=!c;dlg.showModal();};
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  dlg.querySelector('.lb-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  /* Phone section menu */
+  const toc=document.querySelector('.toc ol'), layout=document.querySelector('.layout');
+  if(toc&&layout){
+    const d=document.createElement('details');d.className='mtoc';
+    d.innerHTML='<summary><span class="lbl">On this page</span><span class="cur"></span></summary>';
+    const ol=toc.cloneNode(true);d.appendChild(ol);
+    layout.parentNode.insertBefore(d,layout);
+    ol.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.open=false;}));
+    const cur=d.querySelector('.cur');
+    const sync=()=>{const a=document.querySelector('.toc a[aria-current="true"]');ol.querySelectorAll('a').forEach(x=>x.toggleAttribute('aria-current',false));if(a){const m=ol.querySelector('a[href="'+a.getAttribute('href')+'"]');if(m)m.setAttribute('aria-current','true');cur.textContent='· '+a.textContent;}else cur.textContent='';};
+    new MutationObserver(sync).observe(toc,{subtree:true,attributes:true,attributeFilter:['aria-current']});sync();
+  }
+  /* Back to top */
+  const top=document.querySelector('.totop');
+  const onScroll=()=>top.classList.toggle('show',scrollY>1200);addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}});
+})();
 </script>
 </body>
 </html>
